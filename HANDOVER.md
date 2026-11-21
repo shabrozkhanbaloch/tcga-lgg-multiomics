@@ -42,6 +42,7 @@ The environment is fully set up and the data download (Step 2) has started. No a
 9. `scripts/00_config.R` and `scripts/01_download.R` were written.
 10. `README.md` and `HANDOVER.md` were written.
 11. A git repository was started (branch `main`) and the work so far was committed.
+12. A private GitHub repository was created and the work was pushed to it.
 
 ## How the project is worked on
 
@@ -52,7 +53,8 @@ These are the working rules agreed for this project.
 - **Scripts use the full power of the computer.** Every script starts with `source("scripts/00_config.R")`, which turns on all 16 CPU cores.
 - **Everything is documented.** When a step is finished, the status tables in this file and in `README.md` are updated.
 - **Raw data is never edited by hand.** All changes are made by scripts.
-- **Work is saved in git.** Scripts, documents, and `renv.lock` are committed. Data files (`data/`, `*.rds`, `*.hdf5`) are not, because they are large and the scripts can rebuild them. The rules are in `.gitignore`. The repository is local only; no remote is set up.
+- **Work is saved in git.** Scripts, documents, and `renv.lock` are committed. Data files (`data/`, `*.rds`, `*.hdf5`) are not, because they are large and the scripts can rebuild them. The rules are in `.gitignore`.
+- **The repository is on GitHub.** It is private: `https://github.com/shabrozkhanbaloch/tcga-lgg-multiomics`. After each finished step, the work is committed and pushed to the `main` branch.
 
 ## Changes from the original plan
 
