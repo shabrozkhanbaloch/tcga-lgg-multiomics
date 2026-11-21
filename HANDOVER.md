@@ -6,7 +6,7 @@ This file is for anyone who takes over or continues this project. It says where 
 
 ## Status in one line
 
-The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7). MOFA+ is done as well (Step 8): two shared factors separate the three groups. DIABLO is done too (Step 9, test accuracy 98.7%), and so is the comparison (Step 10): both methods found the same two axes. The survival analysis is done (Step 11): Factor 1 and Factor 6 are linked to survival in training and test. All 13 steps of the plan are finished, and so are three add-ons: networks with Cytoscape (`11_network.R`), six publication-style figures (`12_figures.R`), and a guide to all results (`results/README.md`). The report is `report/report.md`. One thing is still open: the 14 references in the report were written from memory and must be checked against the papers.
+The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7). MOFA+ is done as well (Step 8): two shared factors separate the three groups. DIABLO is done too (Step 9, test accuracy 98.7%), and so is the comparison (Step 10): both methods found the same two axes. The survival analysis is done (Step 11): Factor 1 and Factor 6 are linked to survival in training and test. All 13 steps of the plan are finished, and so are three add-ons: networks with Cytoscape (`11_network.R`), six publication-style figures (`12_figures.R`), and a guide to all results (`results/README.md`). The report is `report/report.md`. The 14 references in the report were checked against the Crossref database on 21 Nov 2026.
 
 ## Progress by step
 
@@ -25,7 +25,7 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 | 10 | Compare MOFA+ and DIABLO | Done | Factor 1 matches component 1, Factor 3 matches component 2 (0.88 to 0.98). Factors 2, 4 and 6 are not about the group |
 | 11 | Survival analysis | Done | Factor 1: HR 2.24 (training), 2.31 (test), but nothing beyond the group. Factor 6: HR 0.51 and 0.48, and 0.63 and 0.67 after age, grade and group |
 | 12 | Pathway analysis | Done | Factor 1: inflammation up, methylation down (G-CIMP). Factor 3: genes on 1p and 19q down. Factor 6: cell division down |
-| 13 | IMRaD write-up | Done, references to check | `report/report.md`, with six figures from `results/figures/main/`. The references must be checked against the papers |
+| 13 | IMRaD write-up | Done | `report/report.md`, with six figures from `results/figures/main/`. References checked against Crossref |
 | Add-on | Networks with Cytoscape | Done | `11_network.R`. 383 links in the DIABLO network (two clusters), 694 STRING links for Factor 6. Cytoscape session saved |
 | Add-on | Publication-style figures | Done | `12_figures.R` makes six figures (PDF and PNG) in `results/figures/main/` |
 | Add-on | Guide to the results | Written | `results/README.md` explains every figure and table |
@@ -76,6 +76,7 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 40. The working plots were moved from `results/figures/` to `results/figures/working/`, and all scripts and documents were updated to the new path.
 41. Figure 1 (patient flow) is now drawn by `12_figures.R` from `results/patient_flow.csv` and the split, in the same style as the other figures. The hand-made SVG was removed, so no number in a figure is typed by hand.
 42. The owner ran `12_figures.R` again. All twelve files (six figures as PDF and PNG) were checked. Step 13 was marked as done, and everything since Step 12 was committed and pushed in one commit, as the owner had asked.
+43. The 14 references of the report were checked against the Crossref database, one by one, by DOI: authors, title, journal, year, volume and pages. All 14 matched. Two details were added: the page range of reference 5 ends in "416.e11", and reference 10 is version 3 of a preprint (posted 2021; the first version is from 2016). Issue numbers and DOIs were added to every reference.
 
 ## How the project is worked on
 
@@ -183,9 +184,8 @@ These come from the plan and must appear in the Discussion section.
 
 ## Next steps
 
-1. Check the 14 references in `report/report.md` against the papers (year, volume, pages).
-2. Read the Discussion of the report with a critical eye. The statements about known marker genes are background knowledge, not results of this analysis.
-3. Possible follow-up work is listed in section 4.5 of the report.
+1. Read the Discussion of the report with a critical eye. The statements about known marker genes are background knowledge, not results of this analysis, and have no reference yet.
+2. Possible follow-up work is listed in section 4.5 of the report.
 
 ## Where things are
 
