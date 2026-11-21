@@ -111,7 +111,7 @@ Every script starts with a header that says what it does, what it needs, and wha
 | `08_diablo.R` | 9 | DIABLO tuning, fit, test accuracy, and a leakage check | Done |
 | `08b_compare.R` | 10 | Puts MOFA+ and DIABLO side by side: same axes, same features | Done |
 | `09_survival.R` | 11 | Cox regression and Kaplan-Meier, training and test, OS and PFI | Done |
-| `10_pathways.R` | 12 | GSEA on RNA, gometh on methylation | Not written |
+| `10_pathways.R` | 12 | GSEA on RNA (Hallmark and chromosome bands), gometh on methylation | Written, not run yet |
 
 Plan step 13 (the write-up) does not have a script. It is a document in `report/`.
 

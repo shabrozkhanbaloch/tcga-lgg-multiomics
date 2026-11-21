@@ -6,7 +6,7 @@ This file is for anyone who takes over or continues this project. It says where 
 
 ## Status in one line
 
-The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7). MOFA+ is done as well (Step 8): two shared factors separate the three groups. DIABLO is done too (Step 9, test accuracy 98.7%), and so is the comparison (Step 10): both methods found the same two axes. The survival analysis is done (Step 11): Factor 1 and Factor 6 are linked to survival in training and test. The next step is the pathway analysis (Step 12).
+The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7). MOFA+ is done as well (Step 8): two shared factors separate the three groups. DIABLO is done too (Step 9, test accuracy 98.7%), and so is the comparison (Step 10): both methods found the same two axes. The survival analysis is done (Step 11): Factor 1 and Factor 6 are linked to survival in training and test. The script for the pathway analysis (Step 12) is written and tested, but the owner has not run it yet.
 
 ## Progress by step
 
@@ -24,7 +24,7 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 | 9 | DIABLO | Done | 150 of 152 test patients in the right group (98.7%). 26.3% with shuffled labels, so no sign of leakage |
 | 10 | Compare MOFA+ and DIABLO | Done | Factor 1 matches component 1, Factor 3 matches component 2 (0.88 to 0.98). Factors 2, 4 and 6 are not about the group |
 | 11 | Survival analysis | Done | Factor 1: HR 2.24 (training), 2.31 (test), but nothing beyond the group. Factor 6: HR 0.51 and 0.48, and 0.63 and 0.67 after age, grade and group |
-| 12 | Pathway analysis | Not started | |
+| 12 | Pathway analysis | Script ready | `10_pathways.R` is written and passed a test run (about 3 minutes) |
 | 13 | IMRaD write-up | Not started | |
 
 ## What was done so far
@@ -62,6 +62,7 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 29. Steps 9 and 10 were finished. The owner ran `08_diablo.R` and `08b_compare.R`. Part 5 of the DIABLO script first stopped with an error, because MOFA2 was still loaded and hides `predict()`; the script now calls `stats::predict()`. The outputs were checked: 16 files, the same patients and order as the split, and all numbers the same as in the test runs.
 30. `scripts/09_survival.R` (Step 11) was written and tested with its output sent to a temporary folder. In the test, Factor 1 and Factor 6 were linked to overall survival in training (hazard ratio 2.24 and 0.51 per standard deviation) and in test (2.31 and 0.48). With age, grade and group in the model, Factor 6 kept its link (0.63 in training, 0.67 in test) and Factor 1 did not (0.86 in test). The proportional hazards check failed for Factor 1 (p = 0.004).
 31. Step 11 was finished. The owner ran `09_survival.R`. The outputs were checked: 8 files, 120 rows in the Cox table, and all numbers the same as in the test run.
+32. `scripts/10_pathways.R` (Step 12) was written and tested with its output sent to a temporary folder. In the test, Factor 1 went up with inflammation and mesenchymal gene sets and all of its top 500 CpGs had a negative weight; Factor 3 went down with the genes on chromosome arms 1p and 19q; Factor 6 went down with the cell division gene sets (E2F targets, G2M checkpoint). The GO test on the top CpGs found terms for Factor 3 only.
 
 ## How the project is worked on
 
@@ -105,6 +106,10 @@ The original plan is the document "TCGA-LGG Multi-omics Mini Project: Locked Pla
 | Step 11 scales every factor to sd 1 (with training numbers) and gives times in years | The hazard ratios of the ten factors can then be compared, and the plots are easier to read |
 | Step 11 runs all three models for all ten factors, in training and test, for OS and PFI, and looks closely at Factor 1 and Factor 6 | The plan wrote the code for Factor 1 only. Factor 6 is the second factor with an FDR below 0.05, and it is not about the group |
 | Step 11 adds a forest plot and saves all tables and plots | The plan only drew the plots on screen |
+| Step 12 runs GSEA for Factors 1, 3, 6 and 2, on the training patients only | The plan wrote the code for Factor 1. These four are the factors that Steps 8 to 11 showed to matter |
+| Step 12 adds a GSEA with chromosome band gene sets (MSigDB C1) for Factor 3 | The plan expected lower expression of 1p and 19q genes for the codel factor. This tests it directly |
+| Step 12 counts the direction of the top 500 CpG weights per factor | To check the plan's G-CIMP expectation with a number |
+| Step 12 calls `msigdbr(collection = "H")` | The `category` argument of the plan's code is the old name |
 | The project folder is `TCGA-LGG multi-omics`, not `tcga-lgg-multiomics` | The folder already existed. The RStudio project file inside it uses the planned name |
 
 ## Computer
@@ -145,15 +150,17 @@ These come from the plan and must appear in the Discussion section.
 - LGG has few deaths, so the survival estimates will have wide confidence intervals.
 - The proportional hazards check fails for Factor 1 (p = 0.004): its effect is largest in the first years and gets smaller later. Its hazard ratio is an average over the follow-up time.
 - Factor 1 and the IDH/codel group carry almost the same information, so a model with both gives unstable numbers for Factor 1 (2.18 in training, 0.86 in test).
+- The GO test on methylation (gometh) found no terms for Factor 1 and Factor 6, and three development terms for Factor 3. The methylation layer gives a clear direction but no clear pathway.
+- The plan expected the cell division gene sets on the IDH-wildtype side. In this data they belong to a separate factor (Factor 6), not to Factor 1.
 - The link of Factor 6 with survival beyond age, grade and group is seen in training (FDR 0.002) and has the same size in test, but the test set has only 37 deaths and cannot confirm it on its own (p = 0.026, FDR 0.22).
 - Tumor samples also contain normal cells (tumor purity), which changes both expression and methylation.
 - The results are associations, not causes.
 
 ## Next steps
 
-1. Run `scripts/09_survival.R` in RStudio (Parts 1 to 10).
-2. Write and run `scripts/10_pathways.R` (Step 12). Factors 1, 3 and 6 are the ones to explain. Factor 2 is the largest factor that is not about the group.
-3. After each step, update the status tables in this file and in `README.md`, and the progress marks in `docs/workflow.svg`.
+1. Run `scripts/10_pathways.R` in RStudio (Parts 1 to 7). It needs internet the first time, to download the gene sets.
+2. Write the IMRaD report in `report/` (Step 13). The numbers are in `README.md` and in the tables in `results/`. The limitations are listed above.
+3. Update the status tables in this file and in `README.md`, and the progress marks in `docs/workflow.svg`.
 
 ## Where things are
 
