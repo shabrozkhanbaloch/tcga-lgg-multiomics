@@ -6,7 +6,7 @@ This file is for anyone who takes over or continues this project. It says where 
 
 ## Status in one line
 
-The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7). MOFA+ is done as well (Step 8): two shared factors separate the three groups. DIABLO is done too (Step 9, test accuracy 98.7%), and so is the comparison (Step 10): both methods found the same two axes. The survival analysis is done (Step 11): Factor 1 and Factor 6 are linked to survival in training and test. The script for the pathway analysis (Step 12) is written and tested, but the owner has not run it yet.
+The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7). MOFA+ is done as well (Step 8): two shared factors separate the three groups. DIABLO is done too (Step 9, test accuracy 98.7%), and so is the comparison (Step 10): both methods found the same two axes. The survival analysis is done (Step 11): Factor 1 and Factor 6 are linked to survival in training and test. The pathway analysis is done (Step 12). All analysis steps are finished. Only the report (Step 13) is left.
 
 ## Progress by step
 
@@ -24,7 +24,7 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 | 9 | DIABLO | Done | 150 of 152 test patients in the right group (98.7%). 26.3% with shuffled labels, so no sign of leakage |
 | 10 | Compare MOFA+ and DIABLO | Done | Factor 1 matches component 1, Factor 3 matches component 2 (0.88 to 0.98). Factors 2, 4 and 6 are not about the group |
 | 11 | Survival analysis | Done | Factor 1: HR 2.24 (training), 2.31 (test), but nothing beyond the group. Factor 6: HR 0.51 and 0.48, and 0.63 and 0.67 after age, grade and group |
-| 12 | Pathway analysis | Script ready | `10_pathways.R` is written and passed a test run (about 3 minutes) |
+| 12 | Pathway analysis | Done | Factor 1: inflammation up, methylation down (G-CIMP). Factor 3: genes on 1p and 19q down. Factor 6: cell division down |
 | 13 | IMRaD write-up | Not started | |
 
 ## What was done so far
@@ -63,6 +63,7 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 30. `scripts/09_survival.R` (Step 11) was written and tested with its output sent to a temporary folder. In the test, Factor 1 and Factor 6 were linked to overall survival in training (hazard ratio 2.24 and 0.51 per standard deviation) and in test (2.31 and 0.48). With age, grade and group in the model, Factor 6 kept its link (0.63 in training, 0.67 in test) and Factor 1 did not (0.86 in test). The proportional hazards check failed for Factor 1 (p = 0.004).
 31. Step 11 was finished. The owner ran `09_survival.R`. The outputs were checked: 8 files, 120 rows in the Cox table, and all numbers the same as in the test run.
 32. `scripts/10_pathways.R` (Step 12) was written and tested with its output sent to a temporary folder. In the test, Factor 1 went up with inflammation and mesenchymal gene sets and all of its top 500 CpGs had a negative weight; Factor 3 went down with the genes on chromosome arms 1p and 19q; Factor 6 went down with the cell division gene sets (E2F targets, G2M checkpoint). The GO test on the top CpGs found terms for Factor 3 only.
+33. Step 12 was finished. The owner ran `10_pathways.R`. The outputs were checked: 6 files, and all numbers the same as in the test run. The GO test gives 3 terms for Factor 3 after a rounding fix in the script.
 
 ## How the project is worked on
 
@@ -158,9 +159,8 @@ These come from the plan and must appear in the Discussion section.
 
 ## Next steps
 
-1. Run `scripts/10_pathways.R` in RStudio (Parts 1 to 7). It needs internet the first time, to download the gene sets.
-2. Write the IMRaD report in `report/` (Step 13). The numbers are in `README.md` and in the tables in `results/`. The limitations are listed above.
-3. Update the status tables in this file and in `README.md`, and the progress marks in `docs/workflow.svg`.
+1. Write the IMRaD report in `report/` (Step 13). The numbers are in `README.md` and in the tables in `results/`. The limitations are listed above.
+2. Update the status tables in this file and in `README.md`, and the progress marks in `docs/workflow.svg`.
 
 ## Where things are
 

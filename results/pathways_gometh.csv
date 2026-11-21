@@ -1,0 +1,61 @@
+"factor","go_id","ontology","term","genes_in_term","genes_hit","p","FDR"
+"Factor1","GO:0030178","BP","negative regulation of Wnt signaling pathway",157,12,0.000151,1
+"Factor1","GO:0048019","MF","receptor antagonist activity",18,4,0.000155,1
+"Factor1","GO:0002090","BP","regulation of receptor internalization",70,8,0.000229,1
+"Factor1","GO:0008625","BP","extrinsic apoptotic signaling pathway via death domain receptors",69,7,0.000376,1
+"Factor1","GO:0048030","MF","disaccharide binding",4,2,0.000594,1
+"Factor1","GO:1904238","BP","pericyte cell differentiation",7,3,0.000646,1
+"Factor1","GO:0110099","BP","negative regulation of calcium import into the mitochondrion",3,2,0.000727,1
+"Factor1","GO:0061061","BP","muscle structure development",553,23,0.00076,1
+"Factor1","GO:0004084","MF","branched-chain-amino-acid transaminase activity",2,2,0.000769,1
+"Factor1","GO:0009082","BP","branched-chain amino acid biosynthetic process",2,2,0.000769,1
+"Factor1","GO:0052654","MF","L-leucine-2-oxoglutarate transaminase activity",2,2,0.000769,1
+"Factor1","GO:0052655","MF","L-valine-2-oxoglutarate transaminase activity",2,2,0.000769,1
+"Factor1","GO:0052656","MF","L-isoleucine-2-oxoglutarate transaminase activity",2,2,0.000769,1
+"Factor1","GO:0008289","MF","lipid binding",823,28,0.00105,1
+"Factor1","GO:2001016","BP","positive regulation of skeletal muscle cell differentiation",9,3,0.0012,1
+"Factor1","GO:0023051","BP","regulation of signaling",3260,84,0.00131,1
+"Factor1","GO:0090131","BP","mesenchyme migration",4,2,0.00139,1
+"Factor1","GO:0010646","BP","regulation of cell communication",3269,84,0.00146,1
+"Factor1","GO:1904019","BP","epithelial cell apoptotic process",44,5,0.00153,1
+"Factor1","GO:0072359","BP","circulatory system development",960,33,0.00165,1
+"Factor3","GO:0009887","BP","animal organ morphogenesis",596,36,3.44e-07,0.00727
+"Factor3","GO:0007369","BP","gastrulation",118,13,3.76e-06,0.0398
+"Factor3","GO:0048598","BP","embryonic morphogenesis",342,24,7.05e-06,0.0497
+"Factor3","GO:0001707","BP","mesoderm formation",39,7,2.49e-05,0.113
+"Factor3","GO:0009653","BP","anatomical structure morphogenesis",2122,74,2.66e-05,0.113
+"Factor3","GO:0048332","BP","mesoderm morphogenesis",40,7,3.24e-05,0.114
+"Factor3","GO:0001704","BP","formation of primary germ layer",87,10,4.32e-05,0.13
+"Factor3","GO:0009790","BP","embryo development",603,31,5.3e-05,0.14
+"Factor3","GO:0003007","BP","heart morphogenesis",190,15,7.88e-05,0.185
+"Factor3","GO:0003700","MF","DNA-binding transcription factor activity",1320,48,9.03e-05,0.191
+"Factor3","GO:0000785","CC","chromatin",1313,49,0.000117,0.22
+"Factor3","GO:0009888","BP","tissue development",1488,52,0.000135,0.22
+"Factor3","GO:0003206","BP","cardiac chamber morphogenesis",92,10,0.000143,0.22
+"Factor3","GO:0000978","MF","RNA polymerase II cis-regulatory region sequence-specific DNA binding",1053,41,0.000153,0.22
+"Factor3","GO:0000981","MF","DNA-binding transcription factor activity, RNA polymerase II-specific",1227,45,0.00017,0.22
+"Factor3","GO:0032633","BP","interleukin-4 production",28,5,0.000177,0.22
+"Factor3","GO:0032673","BP","regulation of interleukin-4 production",28,5,0.000177,0.22
+"Factor3","GO:0060429","BP","epithelium development",834,33,0.000253,0.297
+"Factor3","GO:0000987","MF","cis-regulatory region sequence-specific DNA binding",1076,41,0.000268,0.298
+"Factor3","GO:0048729","BP","tissue morphogenesis",393,21,0.000311,0.328
+"Factor6","GO:0001704","BP","formation of primary germ layer",87,9,0.000243,1
+"Factor6","GO:0007517","BP","muscle organ development",243,15,0.000441,1
+"Factor6","GO:0007369","BP","gastrulation",118,10,0.000457,1
+"Factor6","GO:0048598","BP","embryonic morphogenesis",342,20,0.000462,1
+"Factor6","GO:0060602","BP","branch elongation of an epithelium",6,3,0.000511,1
+"Factor6","GO:0009887","BP","animal organ morphogenesis",596,28,0.000556,1
+"Factor6","GO:0009790","BP","embryo development",603,28,0.000663,1
+"Factor6","GO:0048030","MF","disaccharide binding",4,2,0.000733,1
+"Factor6","GO:0014036","BP","neural crest cell fate specification",2,2,0.00081,1
+"Factor6","GO:0048866","BP","stem cell fate specification",2,2,0.00081,1
+"Factor6","GO:0032753","BP","positive regulation of interleukin-4 production",23,4,0.000842,1
+"Factor6","GO:0060737","BP","prostate gland morphogenetic growth",2,2,0.00109,1
+"Factor6","GO:0048856","BP","anatomical structure development",4902,126,0.00123,1
+"Factor6","GO:0090596","BP","sensory organ morphogenesis",146,11,0.00131,1
+"Factor6","GO:0086005","BP","ventricular cardiac muscle cell action potential",36,5,0.00136,1
+"Factor6","GO:0000977","MF","RNA polymerase II transcription regulatory region sequence-specific DNA binding",1241,42,0.00166,1
+"Factor6","GO:0032502","BP","developmental process",5440,135,0.00173,1
+"Factor6","GO:0046637","BP","regulation of alpha-beta T cell differentiation",64,6,0.00178,1
+"Factor6","GO:0032633","BP","interleukin-4 production",28,4,0.0018,1
+"Factor6","GO:0032673","BP","regulation of interleukin-4 production",28,4,0.0018,1

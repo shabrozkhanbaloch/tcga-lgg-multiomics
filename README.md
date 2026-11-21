@@ -111,7 +111,7 @@ Every script starts with a header that says what it does, what it needs, and wha
 | `08_diablo.R` | 9 | DIABLO tuning, fit, test accuracy, and a leakage check | Done |
 | `08b_compare.R` | 10 | Puts MOFA+ and DIABLO side by side: same axes, same features | Done |
 | `09_survival.R` | 11 | Cox regression and Kaplan-Meier, training and test, OS and PFI | Done |
-| `10_pathways.R` | 12 | GSEA on RNA (Hallmark and chromosome bands), gometh on methylation | Written, not run yet |
+| `10_pathways.R` | 12 | GSEA on RNA (Hallmark and chromosome bands), gometh on methylation | Done |
 
 Plan step 13 (the write-up) does not have a script. It is a document in `report/`.
 
@@ -283,6 +283,25 @@ Factor 1 and Factor 6 are the only factors with an FDR below 0.05 when tested al
 - **The proportional hazards check fails for Factor 1** (p = 0.004). Its effect is largest in the first years, so its hazard ratio is an average over time.
 
 The Kaplan-Meier curves and the forest plot are in `results/figures/` and start with `survival_`.
+
+## Pathway result
+
+Step 12 asks what biology is behind the factors. All 16,585 genes were ranked by their correlation with each factor in the training patients, and GSEA was run on the 50 Hallmark gene sets. The tables are in `results/` and start with `pathways_`.
+
+| Factor | What it is | RNA: strongest gene sets (NES) | Methylation |
+| --- | --- | --- | --- |
+| 1 | High in IDH-wildtype | Up: interferon gamma response (2.96), epithelial mesenchymal transition (2.85), inflammatory response (2.48) | All 500 top CpGs have a negative weight (less methylation in IDH-wildtype, the G-CIMP pattern) |
+| 3 | High in codel | Down: genes on chromosome bands 19q13 (-3.45) and 1p36 (-3.57). All 9 bands found on 1p and the band on 19q go down | Three GO terms about development (FDR below 0.05) |
+| 6 | Linked to better survival, not about the group | Down: E2F targets (-3.69), G2M checkpoint (-3.58). Both are cell division sets | No GO term found |
+| 2 | RNA only, not about the group | Down: interferon gamma response (-3.39), E2F targets (-3.12) | Not tested (the factor is not seen in methylation) |
+
+Three things to note.
+
+- **Factor 3 is the codeletion itself.** MOFA+ did not know the groups or where a gene sits in the genome, and still found that the genes on 1p and 19q go down together.
+- **Factor 6 is cell division.** A high score means a tumor that divides less, which fits its link with better survival in Step 11.
+- **The methylation layer gives a clear direction but no clear pathway.** The GO test (gometh) found nothing for Factors 1 and 6.
+
+The plan expected the cell division gene sets on the IDH-wildtype side (Factor 1). In this data they form a separate factor (Factor 6).
 
 ## Main package versions
 
