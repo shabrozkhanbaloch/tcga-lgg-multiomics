@@ -87,7 +87,7 @@
   <g class="dot done"><circle cx="72"  cy="214" r="12"/><text x="72"  y="218" class="num">1</text></g>
   <g class="dot done"><circle cx="114" cy="214" r="12"/><text x="114" y="218" class="num">2</text></g>
   <g class="dot done"><circle cx="156" cy="214" r="12"/><text x="156" y="218" class="num">3</text></g>
-  <g class="dot todo"><circle cx="198" cy="214" r="12"/><text x="198" y="218" class="num">4</text></g>
+  <g class="dot done"><circle cx="198" cy="214" r="12"/><text x="198" y="218" class="num">4</text></g>
   <g class="dot todo"><circle cx="240" cy="214" r="12"/><text x="240" y="218" class="num">5</text></g>
   <g class="dot todo"><circle cx="282" cy="214" r="12"/><text x="282" y="218" class="num">6</text></g>
   <g class="dot todo"><circle cx="324" cy="214" r="12"/><text x="324" y="218" class="num">7</text></g>
@@ -97,7 +97,7 @@
   <g class="dot todo"><circle cx="492" cy="214" r="12"/><text x="492" y="218" class="num">11</text></g>
   <g class="dot todo"><circle cx="534" cy="214" r="12"/><text x="534" y="218" class="num">12</text></g>
   <g class="dot todo"><circle cx="576" cy="214" r="12"/><text x="576" y="218" class="num">13</text></g>
-  <text x="612" y="219" class="body">Steps 1 to 3 done · 10 steps to go</text>
+  <text x="612" y="219" class="body">Steps 1 to 4 done · 9 steps to go</text>
 
   <!-- ================= Row A: Step 2, download ================= -->
   <rect class="card" x="60" y="260" width="340" height="120" rx="16"/>
@@ -143,7 +143,7 @@
   <!-- ================= Row C: Steps 4, 5, 6, clean ================= -->
   <rect class="card" x="60" y="556" width="340" height="120" rx="16"/>
   <rect x="60" y="574" width="4" height="84" rx="2" class="sky"/>
-  <g class="todo"><circle cx="96" cy="594" r="18"/><text x="96" y="599" class="num">4</text></g>
+  <g class="done"><circle cx="96" cy="594" r="18"/><text x="96" y="599" class="num">4</text></g>
   <text x="126" y="586" class="kick sky">STEP 4 · CLEAN</text>
   <text x="126" y="609" class="title">Clean the RNA</text>
   <text x="84" y="639" class="body">Protein-coding genes, drop silent</text>

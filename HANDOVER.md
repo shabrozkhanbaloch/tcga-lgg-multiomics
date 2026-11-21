@@ -6,7 +6,7 @@ This file is for anyone who takes over or continues this project. It says where 
 
 ## Status in one line
 
-The data is downloaded and matched to 515 patients (Steps 0 to 3 are done). The script for Step 4 (RNA preprocessing) is written and tested, but the owner has not run it yet.
+The data is downloaded, matched to 515 patients, and the RNA is cleaned (Steps 0 to 4 are done). The script for Step 5 (methylation preprocessing) is written and tested, but the owner has not run it yet.
 
 ## Progress by step
 
@@ -16,8 +16,8 @@ The data is downloaded and matched to 515 patients (Steps 0 to 3 are done). The 
 | 1 | Set up the environment | Done | R 4.6.2, RStudio 2026.11.0, 19 packages, `renv.lock` written |
 | 2 | Download the data | Done | Five files in `data/raw/`, all opened and checked on 21 Nov 2026 |
 | 3 | Match samples | Done | 515 patients, same order in both layers. Flow: 534, 516, 516, 515 |
-| 4 | RNA preprocessing | Script ready | `03_preprocess_rna.R` is written and passed a test run. Expected result: 16,587 genes × 515 patients |
-| 5 | Methylation preprocessing | Not started | |
+| 4 | RNA preprocessing | Done | 16,587 genes × 515 patients after VST. No sign of a plate effect in the PCA |
+| 5 | Methylation preprocessing | Script ready | `04_preprocess_met.R` is written and passed a test run. Expected result: 399,449 CpGs × 515 patients |
 | 6 | Clean the clinical table | Not started | |
 | 7 | Train/test split and top 2,000 features | Not started | |
 | 8 | MOFA+ | Not started | |
@@ -49,6 +49,8 @@ The data is downloaded and matched to 515 patients (Steps 0 to 3 are done). The 
 16. `scripts/02_match_samples.R` (Step 3) was written and tested with its output sent to a temporary folder. It gave 515 matched patients and ran in under one minute.
 17. Step 3 was finished. The owner ran `02_match_samples.R`. The outputs were checked: 515 patients, no duplicates, all primary tumors, and the same patient order in RNA and methylation.
 18. `scripts/03_preprocess_rna.R` (Step 4) was written and tested with its output sent to a temporary folder. It gave 16,587 genes and ran in about 20 seconds. In the test, the PCA separated the three groups, and plate explained much less of PC1 and PC2 (R-squared 0.05 and 0.08) than group did (0.27 and 0.42).
+19. Step 4 was finished. The owner ran `03_preprocess_rna.R`. The outputs were checked: 16,587 genes × 515 patients, no missing values, the same patient order as the matched list, and the same PCA numbers as in the test.
+20. `scripts/04_preprocess_met.R` (Step 5) was written and tested with its output sent to a temporary folder. It gave 399,449 CpGs × 515 patients and ran in about 3 minutes. The test found a problem in the imputation, which the script now repairs (see "Things to know").
 
 ## How the project is worked on
 
@@ -76,6 +78,9 @@ The original plan is the document "TCGA-LGG Multi-omics Mini Project: Locked Pla
 | The TCGA-CDR Excel file is read with `na = "#N/A"` and `guess_max = 20000` | Without these, reading the file prints over 1,000 warnings |
 | Step 3 saves its results to `data/processed/` and writes `results/sample_flow.csv` | The plan kept the objects in memory only. Saving them lets each script start on its own, and the flow table is needed for Figure 1 |
 | Large processed files are saved with `compress = FALSE` | Much faster to write and read. Disk space is not a limit here |
+| Step 5 takes the chromosome of each probe from the data object itself (hg38), not from the `minfi` hg19 annotation package | The GDC data is on hg38 and already carries the probe positions, so no second annotation is needed. `minfi` is still installed but is not used so far |
+| Step 5 repairs false zeros after KNN imputation | `impute.knn()` filled 1,552 of 943,694 missing cells with exactly 0. They are replaced with the average of the probe. Details are in "Things to know" |
+| Step 5 saves a probe table, a probe count table, and the beta histogram | The plan only drew the histogram on screen |
 | Step 4 saves the PCA plots, a gene count table, and adds an R-squared number to the batch check | The plan only drew the plot on screen. With 19 plates, colors alone are hard to judge, so a number is added |
 | The project folder is `TCGA-LGG multi-omics`, not `tcga-lgg-multiomics` | The folder already existed. The RStudio project file inside it uses the planned name |
 
@@ -96,6 +101,7 @@ The original plan is the document "TCGA-LGG Multi-omics Mini Project: Locked Pla
 - **The plan's code is sample code.** The plan says it was not run before. Function names can differ between package versions, so each new script should be run on a small part first.
 - **The methylation download is slow.** It can take 1 to 3 hours. If it stops, run the same part again. Files that are already downloaded are skipped.
 - **Do not run a slow line together with the lines after it.** If R stops to ask a question, the next lines are taken as the answer. This happened once during Step 2.
+- **`impute.knn()` can fill a cell with exactly 0.** When it splits the matrix into groups, a probe can end up with no usable neighbors, and the function then writes 0 instead of a real guess. In this data that happened in 1,552 cells across 106 probes. A false 0 becomes a very low M-value and would make the probe look highly variable in Step 7. `04_preprocess_met.R` finds these cells and replaces them with the average of the probe. This should be mentioned in the Methods section.
 - **Three patients have no IDH/codel group.** They stay in the data after Step 3 and are removed in Step 6.
 - **`df.rds`, `results.rds`, and `MANIFEST.txt` in the project folder** were written by TCGAbiolinks during the download. They are not used by the scripts and are not in git.
 - **The download step cannot be sped up by the CPU.** Its speed depends on the internet connection and the GDC server.
@@ -115,9 +121,9 @@ These come from the plan and must appear in the Discussion section.
 
 ## Next steps
 
-1. Run `scripts/03_preprocess_rna.R` in RStudio (Parts 1 to 6). Expect 16,587 genes × 515 patients.
-2. Look at the two PCA plots in `results/figures/`. The groups should separate and the plates should be mixed.
-3. Write and run `scripts/04_preprocess_met.R` (Step 5 of the plan).
+1. Run `scripts/04_preprocess_met.R` in RStudio (Parts 1 to 8). Expect 399,449 CpGs × 515 patients, and 1,552 repaired cells in Part 5.
+2. Look at `results/figures/met_beta_hist.png`. It should have two peaks, one near 0 and one near 1.
+3. Write and run `scripts/05_clinical.R` (Step 6 of the plan).
 4. Update the status tables in this file and in `README.md`, and the progress marks in `docs/workflow.svg`.
 
 ## Where things are

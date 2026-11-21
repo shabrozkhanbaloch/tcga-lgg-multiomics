@@ -103,8 +103,8 @@ Every script starts with a header that says what it does, what it needs, and wha
 | `00_setup.R` | 1 | Installs all packages, checks they load, locks versions with renv | Done |
 | `01_download.R` | 2 | Downloads RNA counts, methylation beta values, clinical tables, and the TCGA-CDR survival table | Done |
 | `02_match_samples.R` | 3 | Keeps primary tumors and the patients present in every table | Done |
-| `03_preprocess_rna.R` | 4 | Protein-coding genes, low-expression filter, VST, batch check | Written, not run yet |
-| `04_preprocess_met.R` | 5 | Probe filters, KNN imputation, M-values | Not written |
+| `03_preprocess_rna.R` | 4 | Protein-coding genes, low-expression filter, VST, batch check | Done |
+| `04_preprocess_met.R` | 5 | Probe filters, KNN imputation, M-values | Written, not run yet |
 | `05_clinical.R` | 6 | Builds one clean table with group, survival, age, grade | Not written |
 | `06_split_features.R` | 7 | 70/30 split, top 2,000 features and scaling from training only | Not written |
 | `07_mofa.R` | 8 | MOFA+ with 10 factors | Not written |
@@ -153,6 +153,20 @@ Step 3 keeps the patients that can be used in every later step. The table is sav
 
 Of these 515 patients, 3 have no IDH/codel group. They are removed in Step 6.
 
+## RNA after preprocessing
+
+Step 4 gives a clean matrix of 16,587 genes × 515 patients. The table is saved in `results/rna_gene_flow.csv`.
+
+| Filter | Genes left |
+| --- | --- |
+| Downloaded | 60,660 |
+| Protein-coding only | 19,962 |
+| 10 or more reads in at least 10% of patients | 16,587 |
+
+After VST the values are on a log-like scale, from about 5 to 23.
+
+The batch check found no sign of a plate effect. In the PCA, the first two axes explain 19.5% and 13.3% of the variance. The IDH/codel group explains 27% of PC1 and 42% of PC2, while the lab plate explains 5% and 8%. The plots are `results/figures/rna_pca_group.png` and `results/figures/rna_pca_plate.png`.
+
 ## Main package versions
 
 The full list of 297 packages is in `renv.lock`. The main ones are below.
@@ -163,7 +177,7 @@ The full list of 297 packages is in `renv.lock`. The main ones are below.
 | SummarizedExperiment | 1.42.0 | Data container |
 | DESeq2 | 1.52.0 | RNA normalization (VST) |
 | sesame, sesameData | 1.30.1, 1.30.0 | Needed by TCGAbiolinks to build the methylation object |
-| minfi | 1.58.0 | CpG annotation |
+| minfi | 1.58.0 | CpG annotation (installed, not used so far) |
 | impute | 1.86.0 | KNN imputation |
 | MOFA2 | 1.22.1 | MOFA+ |
 | mixOmics | 6.36.0 | DIABLO |
