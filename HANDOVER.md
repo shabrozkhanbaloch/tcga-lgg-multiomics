@@ -6,7 +6,7 @@ This file is for anyone who takes over or continues this project. It says where 
 
 ## Status in one line
 
-The environment is fully set up and the data download (Step 2) has started. No analysis has been done yet.
+The environment is set up and all data is downloaded and checked (Steps 0 to 2). The script for Step 3 is written and tested, but the owner has not run it yet.
 
 ## Progress by step
 
@@ -14,8 +14,8 @@ The environment is fully set up and the data download (Step 2) has started. No a
 | --- | --- | --- | --- |
 | 0 | Write the question | Done | The question is in `README.md` |
 | 1 | Set up the environment | Done | R 4.6.2, RStudio 2026.11.0, 19 packages, `renv.lock` written |
-| 2 | Download the data | In progress | `01_download.R` is written. The download folder was created on 21 Nov 2026 |
-| 3 | Match samples | Not started | |
+| 2 | Download the data | Done | Five files in `data/raw/`, all opened and checked on 21 Nov 2026 |
+| 3 | Match samples | Script ready | `02_match_samples.R` is written and passed a test run. Expected result: 515 patients |
 | 4 | RNA preprocessing | Not started | |
 | 5 | Methylation preprocessing | Not started | |
 | 6 | Clean the clinical table | Not started | |
@@ -37,12 +37,16 @@ The environment is fully set up and the data download (Step 2) has started. No a
 4. A personal R package folder was created at `/home/home/R/x86_64-pc-linux-gnu-library/4.6`, because the system package folders are not writable without `sudo`.
 5. The project folders and `tcga-lgg-multiomics.Rproj` were created.
 6. All 19 packages were installed with `scripts/00_setup.R`, and every one loads.
-7. `renv::init()` was run. `renv.lock` records 287 packages, and `renv::status()` reports no issues.
+7. `renv::init()` was run. `renv.lock` recorded 287 packages at that point, and `renv::status()` reports no issues.
 8. OpenBLAS was installed, so R now uses the fast multi-core math library.
 9. `scripts/00_config.R` and `scripts/01_download.R` were written.
 10. `README.md` and `HANDOVER.md` were written.
 11. A git repository was started (branch `main`) and the work so far was committed.
 12. A private GitHub repository was created and the work was pushed to it.
+13. A workflow diagram was added to `README.md` (`docs/workflow.svg`).
+14. Step 2 was finished. `scripts/01_download.R` downloaded 534 RNA files and 534 methylation files (8.7 GB), and built `rna_se.rds`, `met_se.rds`, `clinical.rds`, `subtype.rds`, and the TCGA-CDR Excel file. All five were opened and checked. The numbers are in `README.md` under "What was downloaded".
+15. `sesameData` and `sesame` were installed, because the methylation step stopped without them. `renv.lock` was updated and now records 297 packages.
+16. `scripts/02_match_samples.R` (Step 3) was written and tested with its output sent to a temporary folder. It gave 515 matched patients and ran in under one minute.
 
 ## How the project is worked on
 
@@ -65,6 +69,11 @@ The original plan is the document "TCGA-LGG Multi-omics Mini Project: Locked Pla
 | `minfi` was added to the package list | The Step 5 code calls `minfi::getAnnotation()`, but the plan's install list did not include it |
 | The TCGA-CDR Excel file is downloaded by `01_download.R` | The plan said to download it by hand. The script does it from the public GDC link, so the step can be repeated |
 | `00_config.R` was added | To use all CPU cores. It is not in the plan |
+| `sesameData` and `sesame` were added to the package list | `GDCprepare()` needs them to build the methylation object. Without them it stops with "sesameData package is needed" |
+| `01_download.R` turns off the ExperimentHub "create directory?" question | The question stops the script and waits for an answer in the Console |
+| The TCGA-CDR Excel file is read with `na = "#N/A"` and `guess_max = 20000` | Without these, reading the file prints over 1,000 warnings |
+| Step 3 saves its results to `data/processed/` and writes `results/sample_flow.csv` | The plan kept the objects in memory only. Saving them lets each script start on its own, and the flow table is needed for Figure 1 |
+| Large processed files are saved with `compress = FALSE` | Much faster to write and read. Disk space is not a limit here |
 | The project folder is `TCGA-LGG multi-omics`, not `tcga-lgg-multiomics` | The folder already existed. The RStudio project file inside it uses the planned name |
 
 ## Computer
@@ -83,6 +92,9 @@ The original plan is the document "TCGA-LGG Multi-omics Mini Project: Locked Pla
 - **`sudo` needs the owner's password.** System installs must be run by the owner in a terminal.
 - **The plan's code is sample code.** The plan says it was not run before. Function names can differ between package versions, so each new script should be run on a small part first.
 - **The methylation download is slow.** It can take 1 to 3 hours. If it stops, run the same part again. Files that are already downloaded are skipped.
+- **Do not run a slow line together with the lines after it.** If R stops to ask a question, the next lines are taken as the answer. This happened once during Step 2.
+- **Three patients have no IDH/codel group.** They stay in the data after Step 3 and are removed in Step 6.
+- **`df.rds`, `results.rds`, and `MANIFEST.txt` in the project folder** were written by TCGAbiolinks during the download. They are not used by the scripts and are not in git.
 - **The download step cannot be sped up by the CPU.** Its speed depends on the internet connection and the GDC server.
 - **The GPU is not needed yet.** Only MOFA+ can use it, and the model here is small enough to train on the CPU in a few minutes.
 - **VS Code shows a false error on the R scripts.** Its R extension still looks in the old R 4.3 package folder. This does not affect the scripts or RStudio.
@@ -100,10 +112,10 @@ These come from the plan and must appear in the Discussion section.
 
 ## Next steps
 
-1. Finish running `scripts/01_download.R` in RStudio (Parts 1 to 5).
-2. Check the results: `rna_se.rds`, `met_se.rds`, `clinical.rds`, `subtype.rds`, and the TCGA-CDR Excel file must all be in `data/raw/`.
-3. Write and run `scripts/02_match_samples.R` (Step 3 of the plan).
-4. Update the status tables in this file and in `README.md`.
+1. Run `scripts/02_match_samples.R` in RStudio (Parts 1 to 7). The patient flow should be 534, 516, 516, 515.
+2. Check that the three files are in `data/processed/` and that `results/sample_flow.csv` exists.
+3. Write and run `scripts/03_preprocess_rna.R` (Step 4 of the plan).
+4. Update the status tables in this file and in `README.md`, and the progress marks in `docs/workflow.svg`.
 
 ## Where things are
 

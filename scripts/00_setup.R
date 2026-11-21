@@ -66,6 +66,8 @@ BiocManager::install(c(
   "IlluminaHumanMethylation450kanno.ilmn12.hg19",  # the annotation itself:
                            # which chromosome and gene each CpG belongs to
   "impute",                # fills in missing values (KNN imputation)
+  "sesameData", "sesame",  # needed by TCGAbiolinks to build the methylation
+                           # object: they give the position of each CpG probe
 
   # Integration
   "MOFA2",                 # MOFA+, the unsupervised method
@@ -97,6 +99,8 @@ library(edgeR)
 library(minfi)
 library(IlluminaHumanMethylation450kanno.ilmn12.hg19)
 library(impute)
+library(sesameData)
+library(sesame)
 library(MOFA2)
 library(mixOmics)
 library(fgsea)

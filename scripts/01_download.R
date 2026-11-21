@@ -73,6 +73,19 @@ q_met <- GDCquery(
 GDCdownload(q_met, directory = gdc_dir, files.per.chunk = 50)
 
 # This step needs a lot of memory and a few minutes. That is normal.
+# It uses the packages sesameData and sesame to look up where each CpG probe
+# sits in the genome. The first run downloads that lookup table (internet
+# needed) and keeps a copy, so later runs are faster.
+# If you see "sesameData package is needed", install both packages by typing
+# this in the Console, then run this part again:
+#   BiocManager::install(c("sesameData", "sesame"), update = FALSE)
+#
+# The lookup table is stored in a cache folder in your home directory.
+# By default R stops and asks "create directory? (yes/no)". The two lines
+# below answer yes in advance, so the script does not stop to ask.
+ExperimentHub::setExperimentHubOption("ASK", FALSE)
+AnnotationHub::setAnnotationHubOption("ASK", FALSE)
+
 met <- GDCprepare(q_met, directory = gdc_dir)
 
 saveRDS(met, "data/raw/met_se.rds")
@@ -122,7 +135,12 @@ if (!file.exists(cdr_file)) {
 }
 
 # Read the sheet that holds the main table.
-cdr <- readxl::read_excel(cdr_file, sheet = "TCGA-CDR")
+#   na = ...          the file uses the text "#N/A" for missing values.
+#   guess_max = 20000 lets read_excel() look at all rows before it decides
+#                     if a column holds numbers or text. Without this, R
+#                     prints over 1,000 harmless warnings.
+cdr <- readxl::read_excel(cdr_file, sheet = "TCGA-CDR",
+                          na = c("", "NA", "#N/A"), guess_max = 20000)
 
 # Check: the table covers all 33 cancer types, so expect about 11,000 rows.
 dim(cdr)

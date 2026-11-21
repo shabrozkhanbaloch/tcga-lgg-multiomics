@@ -101,8 +101,8 @@ Every script starts with a header that says what it does, what it needs, and wha
 | --- | --- | --- | --- |
 | `00_config.R` | | Shared settings: use all CPU cores, long download timeout. Loaded by every other script | Done |
 | `00_setup.R` | 1 | Installs all packages, checks they load, locks versions with renv | Done |
-| `01_download.R` | 2 | Downloads RNA counts, methylation beta values, clinical tables, and the TCGA-CDR survival table | Written, running |
-| `02_match_samples.R` | 3 | Keeps primary tumors and the patients present in every table | Not written |
+| `01_download.R` | 2 | Downloads RNA counts, methylation beta values, clinical tables, and the TCGA-CDR survival table | Done |
+| `02_match_samples.R` | 3 | Keeps primary tumors and the patients present in every table | Written, not run yet |
 | `03_preprocess_rna.R` | 4 | Protein-coding genes, low-expression filter, VST, batch check | Not written |
 | `04_preprocess_met.R` | 5 | Probe filters, KNN imputation, M-values | Not written |
 | `05_clinical.R` | 6 | Builds one clean table with group, survival, age, grade | Not written |
@@ -126,15 +126,30 @@ Plan step 10 (comparing MOFA+ and DIABLO) and step 13 (the write-up) do not have
 
 The data is public and has no access restrictions. Raw data is not edited by hand. Every change is made by a script, so the whole analysis can be run again from the start.
 
+## What was downloaded
+
+These numbers were checked after the download on 21 November 2026.
+
+| Data | Size | Notes |
+| --- | --- | --- |
+| RNA-seq | 60,660 genes × 534 samples | 19,962 protein-coding genes |
+| Methylation | 485,577 probes × 534 samples | 14.6% of values are missing (masked by the GDC pipeline) |
+| Clinical | 516 patients × 90 columns | |
+| Subtype | 516 patients × 51 columns | IDHmut-non-codel 250, IDHmut-codel 169, IDHwt 94, unknown 3 |
+| TCGA-CDR | 11,160 patients, 33 cancer types | 515 LGG patients, 125 deaths (OS), 192 progression events (PFI) |
+
+The 534 samples are 516 primary tumors and 18 recurrent tumors, from 516 patients.
+
 ## Main package versions
 
-The full list of 287 packages is in `renv.lock`. The main ones are below.
+The full list of 297 packages is in `renv.lock`. The main ones are below.
 
 | Package | Version | Used for |
 | --- | --- | --- |
 | TCGAbiolinks | 2.40.0 | Download |
 | SummarizedExperiment | 1.42.0 | Data container |
 | DESeq2 | 1.52.0 | RNA normalization (VST) |
+| sesame, sesameData | 1.30.1, 1.30.0 | Needed by TCGAbiolinks to build the methylation object |
 | minfi | 1.58.0 | CpG annotation |
 | impute | 1.86.0 | KNN imputation |
 | MOFA2 | 1.22.1 | MOFA+ |

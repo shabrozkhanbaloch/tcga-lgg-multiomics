@@ -85,8 +85,7 @@
   <!-- Progress row -->
   <line x1="72" y1="214" x2="576" y2="214" stroke="#27334f" stroke-width="2"/>
   <g class="dot done"><circle cx="72"  cy="214" r="12"/><text x="72"  y="218" class="num">1</text></g>
-  <circle class="pulse" cx="114" cy="214" r="12"/>
-  <g class="dot run"><circle cx="114" cy="214" r="12"/><text x="114" y="218" class="num">2</text></g>
+  <g class="dot done"><circle cx="114" cy="214" r="12"/><text x="114" y="218" class="num">2</text></g>
   <g class="dot todo"><circle cx="156" cy="214" r="12"/><text x="156" y="218" class="num">3</text></g>
   <g class="dot todo"><circle cx="198" cy="214" r="12"/><text x="198" y="218" class="num">4</text></g>
   <g class="dot todo"><circle cx="240" cy="214" r="12"/><text x="240" y="218" class="num">5</text></g>
@@ -98,13 +97,12 @@
   <g class="dot todo"><circle cx="492" cy="214" r="12"/><text x="492" y="218" class="num">11</text></g>
   <g class="dot todo"><circle cx="534" cy="214" r="12"/><text x="534" y="218" class="num">12</text></g>
   <g class="dot todo"><circle cx="576" cy="214" r="12"/><text x="576" y="218" class="num">13</text></g>
-  <text x="612" y="219" class="body">Step 1 done · Step 2 running · 11 steps to go</text>
+  <text x="612" y="219" class="body">Steps 1 and 2 done · 11 steps to go</text>
 
   <!-- ================= Row A: Step 2, download ================= -->
   <rect class="card" x="60" y="260" width="340" height="120" rx="16"/>
   <rect x="60" y="278" width="4" height="84" rx="2" class="sky"/>
-  <circle class="pulse" cx="96" cy="298" r="18"/>
-  <g class="run"><circle cx="96" cy="298" r="18"/><text x="96" y="303" class="num">2</text></g>
+  <g class="done"><circle cx="96" cy="298" r="18"/><text x="96" y="303" class="num">2</text></g>
   <text x="126" y="290" class="kick sky">STEP 2 · DOWNLOAD</text>
   <text x="126" y="313" class="title">RNA-seq counts</text>
   <text x="84" y="343" class="body">How active is each gene?</text>
@@ -112,8 +110,7 @@
 
   <rect class="card" x="430" y="260" width="340" height="120" rx="16"/>
   <rect x="430" y="278" width="4" height="84" rx="2" class="purple"/>
-  <circle class="pulse" cx="466" cy="298" r="18"/>
-  <g class="run"><circle cx="466" cy="298" r="18"/><text x="466" y="303" class="num">2</text></g>
+  <g class="done"><circle cx="466" cy="298" r="18"/><text x="466" y="303" class="num">2</text></g>
   <text x="496" y="290" class="kick purple">STEP 2 · DOWNLOAD</text>
   <text x="496" y="313" class="title">DNA methylation</text>
   <text x="454" y="343" class="body">How methylated is each CpG site?</text>
@@ -121,8 +118,7 @@
 
   <rect class="card" x="800" y="260" width="340" height="120" rx="16"/>
   <rect x="800" y="278" width="4" height="84" rx="2" class="amber"/>
-  <circle class="pulse" cx="836" cy="298" r="18"/>
-  <g class="run"><circle cx="836" cy="298" r="18"/><text x="836" y="303" class="num">2</text></g>
+  <g class="done"><circle cx="836" cy="298" r="18"/><text x="836" y="303" class="num">2</text></g>
   <text x="866" y="290" class="kick amber">STEP 2 · DOWNLOAD</text>
   <text x="866" y="313" class="title">Clinical tables</text>
   <text x="824" y="343" class="body">Age, grade, IDH/codel group,</text>
