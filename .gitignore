@@ -17,3 +17,6 @@ data/processed/*
 # Temporary files written by TCGAbiolinks during downloads
 MANIFEST.txt
 *.tar.gz
+
+# Plot file that R writes when a script runs outside RStudio
+Rplots.pdf
