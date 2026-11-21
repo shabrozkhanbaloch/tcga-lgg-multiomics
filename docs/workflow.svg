@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1470" width="1200" height="1470" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">TCGA-LGG multi-omics workflow</title>
+  <desc id="d">Thirteen steps. RNA-seq, DNA methylation and clinical tables are downloaded, matched to the same patients and cleaned. The patients are split into 70 percent training and 30 percent test. MOFA+ and DIABLO integrate the two data layers. The results are compared, linked to survival and pathways, and written up as an IMRaD report.</desc>
+
+  <!--
+    HOW TO UPDATE THE PROGRESS
+    Each step badge is a group with a status class: "done", "run" or "todo".
+    Change the class on the badge in the card AND on the matching dot in the
+    progress row. A "run" badge also has a <circle class="pulse"> in front of it.
+    Then edit the progress sentence next to the dots.
+  -->
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c1324"/>
+      <stop offset="1" stop-color="#111a30"/>
+    </linearGradient>
+    <linearGradient id="mix" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+    <radialGradient id="glowSky" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPurple" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#c084fc" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#c084fc" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame"><rect width="1200" height="1470" rx="28"/></clipPath>
+
+    <marker id="aSky" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0L10 5L0 10z" fill="#38bdf8"/></marker>
+    <marker id="aPurple" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c084fc"/></marker>
+    <marker id="aAmber" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+    <marker id="aMix" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8b9dff"/></marker>
+
+    <style>
+      .card   { fill: #151e33; stroke: #27334f; stroke-width: 1; }
+      .kick   { font-size: 11px; font-weight: 700; letter-spacing: 1.6px; }
+      .title  { font-size: 19px; font-weight: 700; fill: #f3f6fb; }
+      .big    { font-size: 26px; font-weight: 800; fill: #f3f6fb; }
+      .ask    { font-size: 16px; font-weight: 600; fill: #f3f6fb; }
+      .body   { font-size: 14px; fill: #aab5c9; }
+      .small  { font-size: 13px; fill: #aab5c9; }
+      .sky    { fill: #38bdf8; }
+      .purple { fill: #c084fc; }
+      .amber  { fill: #fbbf24; }
+      .mixc   { fill: #8b9dff; }
+
+      .num           { font-size: 14px; font-weight: 800; text-anchor: middle; }
+      .done circle   { fill: #34d399; }
+      .done .num     { fill: #052e1f; }
+      .run circle    { fill: #ffffff; }
+      .run .num      { fill: #0c1324; }
+      .todo circle   { fill: #151e33; stroke: #55637f; stroke-width: 1.5; }
+      .todo .num     { fill: #aab5c9; }
+      .dot .num      { font-size: 11px; }
+
+      .wire  { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 5 9; animation: flow 1.1s linear infinite; }
+      .wSky    { stroke: #38bdf8; }
+      .wPurple { stroke: #c084fc; }
+      .wAmber  { stroke: #fbbf24; stroke-dasharray: 2 8; }
+      .wMix    { stroke: #8b9dff; }
+      .pulse { fill: none; stroke: #ffffff; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-out infinite; }
+
+      @keyframes flow  { to { stroke-dashoffset: -14; } }
+      @keyframes pulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(1.9); opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .wire, .pulse { animation: none; } }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="1470" fill="url(#bg)"/>
+    <circle cx="120" cy="60" r="380" fill="url(#glowSky)"/>
+    <circle cx="1100" cy="120" r="400" fill="url(#glowPurple)"/>
+    <circle cx="600" cy="1000" r="520" fill="url(#glowPurple)" opacity="0.45"/>
+  </g>
+
+  <!-- Header -->
+  <text x="60" y="72" class="kick" fill="#aab5c9" style="font-size:13px; letter-spacing:2.4px">TCGA-LGG · MULTI-OMICS WORKFLOW</text>
+  <text x="60" y="124" font-size="42" font-weight="800" fill="#f3f6fb">From raw tumor data to <tspan fill="#c084fc">biology</tspan></text>
+  <text x="60" y="160" font-size="18" fill="#aab5c9">Two data layers, about 500 patients, one question: what do RNA and methylation share?</text>
+
+  <!-- Progress row -->
+  <line x1="72" y1="214" x2="576" y2="214" stroke="#27334f" stroke-width="2"/>
+  <g class="dot done"><circle cx="72"  cy="214" r="12"/><text x="72"  y="218" class="num">1</text></g>
+  <circle class="pulse" cx="114" cy="214" r="12"/>
+  <g class="dot run"><circle cx="114" cy="214" r="12"/><text x="114" y="218" class="num">2</text></g>
+  <g class="dot todo"><circle cx="156" cy="214" r="12"/><text x="156" y="218" class="num">3</text></g>
+  <g class="dot todo"><circle cx="198" cy="214" r="12"/><text x="198" y="218" class="num">4</text></g>
+  <g class="dot todo"><circle cx="240" cy="214" r="12"/><text x="240" y="218" class="num">5</text></g>
+  <g class="dot todo"><circle cx="282" cy="214" r="12"/><text x="282" y="218" class="num">6</text></g>
+  <g class="dot todo"><circle cx="324" cy="214" r="12"/><text x="324" y="218" class="num">7</text></g>
+  <g class="dot todo"><circle cx="366" cy="214" r="12"/><text x="366" y="218" class="num">8</text></g>
+  <g class="dot todo"><circle cx="408" cy="214" r="12"/><text x="408" y="218" class="num">9</text></g>
+  <g class="dot todo"><circle cx="450" cy="214" r="12"/><text x="450" y="218" class="num">10</text></g>
+  <g class="dot todo"><circle cx="492" cy="214" r="12"/><text x="492" y="218" class="num">11</text></g>
+  <g class="dot todo"><circle cx="534" cy="214" r="12"/><text x="534" y="218" class="num">12</text></g>
+  <g class="dot todo"><circle cx="576" cy="214" r="12"/><text x="576" y="218" class="num">13</text></g>
+  <text x="612" y="219" class="body">Step 1 done · Step 2 running · 11 steps to go</text>
+
+  <!-- ================= Row A: Step 2, download ================= -->
+  <rect class="card" x="60" y="260" width="340" height="120" rx="16"/>
+  <rect x="60" y="278" width="4" height="84" rx="2" class="sky"/>
+  <circle class="pulse" cx="96" cy="298" r="18"/>
+  <g class="run"><circle cx="96" cy="298" r="18"/><text x="96" y="303" class="num">2</text></g>
+  <text x="126" y="290" class="kick sky">STEP 2 · DOWNLOAD</text>
+  <text x="126" y="313" class="title">RNA-seq counts</text>
+  <text x="84" y="343" class="body">How active is each gene?</text>
+  <text x="84" y="363" class="body">About 60,000 genes</text>
+
+  <rect class="card" x="430" y="260" width="340" height="120" rx="16"/>
+  <rect x="430" y="278" width="4" height="84" rx="2" class="purple"/>
+  <circle class="pulse" cx="466" cy="298" r="18"/>
+  <g class="run"><circle cx="466" cy="298" r="18"/><text x="466" y="303" class="num">2</text></g>
+  <text x="496" y="290" class="kick purple">STEP 2 · DOWNLOAD</text>
+  <text x="496" y="313" class="title">DNA methylation</text>
+  <text x="454" y="343" class="body">How methylated is each CpG site?</text>
+  <text x="454" y="363" class="body">About 485,000 CpG sites</text>
+
+  <rect class="card" x="800" y="260" width="340" height="120" rx="16"/>
+  <rect x="800" y="278" width="4" height="84" rx="2" class="amber"/>
+  <circle class="pulse" cx="836" cy="298" r="18"/>
+  <g class="run"><circle cx="836" cy="298" r="18"/><text x="836" y="303" class="num">2</text></g>
+  <text x="866" y="290" class="kick amber">STEP 2 · DOWNLOAD</text>
+  <text x="866" y="313" class="title">Clinical tables</text>
+  <text x="824" y="343" class="body">Age, grade, IDH/codel group,</text>
+  <text x="824" y="363" class="body">and clean survival (TCGA-CDR)</text>
+
+  <line class="wire wSky"    x1="230" y1="382" x2="230" y2="416" marker-end="url(#aSky)"/>
+  <line class="wire wPurple" x1="600" y1="382" x2="600" y2="416" marker-end="url(#aPurple)"/>
+  <line class="wire wAmber"  x1="970" y1="382" x2="970" y2="416" marker-end="url(#aAmber)"/>
+
+  <!-- ================= Row B: Step 3, match ================= -->
+  <rect class="card" x="60" y="420" width="1080" height="96" rx="16"/>
+  <rect x="80" y="420" width="1040" height="3" rx="1.5" fill="url(#mix)"/>
+  <g class="todo"><circle cx="96" cy="458" r="18"/><text x="96" y="463" class="num">3</text></g>
+  <text x="126" y="450" class="kick mixc">STEP 3 · MATCH</text>
+  <text x="126" y="473" class="title">Same patients in every table</text>
+  <text x="84" y="500" class="body">Primary tumors only, one sample per patient. About 500 patients stay in.</text>
+
+  <line class="wire wSky"    x1="230" y1="518" x2="230" y2="552" marker-end="url(#aSky)"/>
+  <line class="wire wPurple" x1="600" y1="518" x2="600" y2="552" marker-end="url(#aPurple)"/>
+  <line class="wire wAmber"  x1="970" y1="518" x2="970" y2="552" marker-end="url(#aAmber)"/>
+
+  <!-- ================= Row C: Steps 4, 5, 6, clean ================= -->
+  <rect class="card" x="60" y="556" width="340" height="120" rx="16"/>
+  <rect x="60" y="574" width="4" height="84" rx="2" class="sky"/>
+  <g class="todo"><circle cx="96" cy="594" r="18"/><text x="96" y="599" class="num">4</text></g>
+  <text x="126" y="586" class="kick sky">STEP 4 · CLEAN</text>
+  <text x="126" y="609" class="title">Clean the RNA</text>
+  <text x="84" y="639" class="body">Protein-coding genes, drop silent</text>
+  <text x="84" y="659" class="body">genes, then VST normalization</text>
+
+  <rect class="card" x="430" y="556" width="340" height="120" rx="16"/>
+  <rect x="430" y="574" width="4" height="84" rx="2" class="purple"/>
+  <g class="todo"><circle cx="466" cy="594" r="18"/><text x="466" y="599" class="num">5</text></g>
+  <text x="496" y="586" class="kick purple">STEP 5 · CLEAN</text>
+  <text x="496" y="609" class="title">Clean the methylation</text>
+  <text x="454" y="639" class="body">Remove bad probes, fill missing</text>
+  <text x="454" y="659" class="body">values, convert to M-values</text>
+
+  <rect class="card" x="800" y="556" width="340" height="120" rx="16"/>
+  <rect x="800" y="574" width="4" height="84" rx="2" class="amber"/>
+  <g class="todo"><circle cx="836" cy="594" r="18"/><text x="836" y="599" class="num">6</text></g>
+  <text x="866" y="586" class="kick amber">STEP 6 · CLEAN</text>
+  <text x="866" y="609" class="title">Build the clinical table</text>
+  <text x="824" y="639" class="body">One row per patient: group,</text>
+  <text x="824" y="659" class="body">survival, age, grade</text>
+
+  <line class="wire wSky"    x1="230" y1="678" x2="230" y2="712" marker-end="url(#aSky)"/>
+  <line class="wire wPurple" x1="600" y1="678" x2="600" y2="712" marker-end="url(#aPurple)"/>
+  <line class="wire wAmber"  x1="970" y1="678" x2="970" y2="712" marker-end="url(#aAmber)"/>
+
+  <!-- ================= Row D: Step 7, split ================= -->
+  <rect class="card" x="60" y="716" width="1080" height="150" rx="16"/>
+  <rect x="80" y="716" width="1040" height="3" rx="1.5" fill="url(#mix)"/>
+  <g class="todo"><circle cx="96" cy="756" r="18"/><text x="96" y="761" class="num">7</text></g>
+  <text x="126" y="748" class="kick mixc">STEP 7 · SPLIT AND SELECT</text>
+  <text x="126" y="771" class="title">Hold back a test set the models never see</text>
+  <text x="84" y="806" class="body">Split is balanced across the three groups, with a fixed seed (2026).</text>
+  <text x="84" y="828" class="body">Top 2,000 genes + top 2,000 CpGs, picked from training only.</text>
+
+  <rect x="640" y="744" width="315" height="40" rx="10" fill="url(#mix)"/>
+  <text x="797" y="769" text-anchor="middle" font-size="14" font-weight="800" fill="#0c1324" letter-spacing="1">70% TRAINING</text>
+  <rect x="963" y="744" width="127" height="40" rx="10" fill="none" stroke="#8b9dff" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="1026" y="769" text-anchor="middle" font-size="14" font-weight="800" fill="#f3f6fb" letter-spacing="1">30% TEST</text>
+  <text x="797" y="806" text-anchor="middle" class="small">about 350 patients, models learn here</text>
+  <text x="1026" y="806" text-anchor="middle" class="small">about 150, kept hidden</text>
+  <text x="865" y="840" text-anchor="middle" class="small">The hidden 30% is only used at the end, to check the models.</text>
+
+  <line class="wire wMix" x1="322" y1="868" x2="322" y2="902" marker-end="url(#aMix)"/>
+  <line class="wire wMix" x1="878" y1="868" x2="878" y2="902" marker-end="url(#aMix)"/>
+
+  <!-- ================= Row E: Steps 8 and 9, integrate ================= -->
+  <rect class="card" x="60" y="906" width="525" height="150" rx="16"/>
+  <rect x="80" y="906" width="485" height="3" rx="1.5" fill="url(#mix)"/>
+  <g class="todo"><circle cx="96" cy="946" r="18"/><text x="96" y="951" class="num">8</text></g>
+  <text x="126" y="936" class="kick mixc">STEP 8 · NO LABELS (UNSUPERVISED)</text>
+  <text x="126" y="964" class="big">MOFA+</text>
+  <text x="84" y="1000" class="ask">Which patterns do both layers share?</text>
+  <text x="84" y="1024" class="body">Finds 10 hidden factors and shows how much</text>
+  <text x="84" y="1044" class="body">of each layer every factor explains.</text>
+
+  <rect class="card" x="615" y="906" width="525" height="150" rx="16"/>
+  <rect x="635" y="906" width="485" height="3" rx="1.5" fill="url(#mix)"/>
+  <g class="todo"><circle cx="651" cy="946" r="18"/><text x="651" y="951" class="num">9</text></g>
+  <text x="681" y="936" class="kick mixc">STEP 9 · WITH LABELS (SUPERVISED)</text>
+  <text x="681" y="964" class="big">DIABLO</text>
+  <text x="639" y="1000" class="ask">Can both layers predict the three groups?</text>
+  <text x="639" y="1024" class="body">Picks a short list of genes and CpGs, then is</text>
+  <text x="639" y="1044" class="body">scored on the hidden 30%.</text>
+  <rect x="1004" y="924" width="116" height="24" rx="12" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="1062" y="940" text-anchor="middle" font-size="12" font-weight="700" class="amber">group labels</text>
+
+  <path class="wire wMix" d="M322 1058 V1076 M878 1058 V1076 M230 1076 H970"/>
+  <line class="wire wMix" x1="230" y1="1076" x2="230" y2="1092" marker-end="url(#aMix)"/>
+  <line class="wire wMix" x1="600" y1="1076" x2="600" y2="1092" marker-end="url(#aMix)"/>
+  <line class="wire wMix" x1="970" y1="1076" x2="970" y2="1092" marker-end="url(#aMix)"/>
+
+  <!-- ================= Row F: Steps 10, 11, 12, explain ================= -->
+  <rect class="card" x="60" y="1096" width="340" height="130" rx="16"/>
+  <rect x="80" y="1096" width="300" height="3" rx="1.5" fill="url(#mix)"/>
+  <g class="todo"><circle cx="96" cy="1136" r="18"/><text x="96" y="1141" class="num">10</text></g>
+  <text x="126" y="1128" class="kick mixc">STEP 10 · COMPARE</text>
+  <text x="126" y="1151" class="title">Do the methods agree?</text>
+  <text x="84" y="1183" class="body">Do MOFA+ and DIABLO point to</text>
+  <text x="84" y="1203" class="body">the same genes and biology?</text>
+
+  <rect class="card" x="430" y="1096" width="340" height="130" rx="16"/>
+  <rect x="450" y="1096" width="300" height="3" rx="1.5" fill="url(#mix)"/>
+  <g class="todo"><circle cx="466" cy="1136" r="18"/><text x="466" y="1141" class="num">11</text></g>
+  <text x="496" y="1128" class="kick mixc">STEP 11 · SURVIVAL</text>
+  <text x="496" y="1151" class="title">Who lives longer?</text>
+  <text x="454" y="1183" class="body">Cox regression and Kaplan-Meier,</text>
+  <text x="454" y="1203" class="body">checked again on the hidden 30%</text>
+  <rect x="654" y="1110" width="104" height="22" rx="11" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="706" y="1125" text-anchor="middle" font-size="11" font-weight="700" class="amber">survival times</text>
+
+  <rect class="card" x="800" y="1096" width="340" height="130" rx="16"/>
+  <rect x="820" y="1096" width="300" height="3" rx="1.5" fill="url(#mix)"/>
+  <g class="todo"><circle cx="836" cy="1136" r="18"/><text x="836" y="1141" class="num">12</text></g>
+  <text x="866" y="1128" class="kick mixc">STEP 12 · PATHWAYS</text>
+  <text x="866" y="1151" class="title">What is the biology?</text>
+  <text x="824" y="1183" class="body">GSEA on RNA, gometh on methylation:</text>
+  <text x="824" y="1203" class="body">from gene lists to pathways</text>
+
+  <line class="wire wMix" x1="230" y1="1228" x2="230" y2="1262" marker-end="url(#aMix)"/>
+  <line class="wire wMix" x1="600" y1="1228" x2="600" y2="1262" marker-end="url(#aMix)"/>
+  <line class="wire wMix" x1="970" y1="1228" x2="970" y2="1262" marker-end="url(#aMix)"/>
+
+  <!-- ================= Row G: Step 13, report ================= -->
+  <rect x="60" y="1266" width="1080" height="100" rx="16" fill="#151e33" stroke="url(#mix)" stroke-width="2"/>
+  <g class="todo"><circle cx="96" cy="1306" r="18"/><text x="96" y="1311" class="num">13</text></g>
+  <text x="126" y="1298" class="kick mixc">STEP 13 · REPORT</text>
+  <text x="126" y="1321" class="title">IMRaD report</text>
+  <text x="84" y="1348" class="body">Figures, limitations and package versions. Results told as biology, not just clusters.</text>
+
+  <!-- ================= Legend ================= -->
+  <circle cx="68" cy="1408" r="6" class="sky"/>
+  <text x="82" y="1413" class="small">RNA</text>
+  <circle cx="134" cy="1408" r="6" class="purple"/>
+  <text x="148" y="1413" class="small">Methylation</text>
+  <circle cx="250" cy="1408" r="6" class="mixc"/>
+  <text x="264" y="1413" class="small">Both layers together</text>
+  <circle cx="420" cy="1408" r="6" class="amber"/>
+  <text x="434" y="1413" class="small">Clinical data: used for labels and survival only, never as model input</text>
+
+  <g class="done"><circle cx="68" cy="1440" r="8"/></g>
+  <text x="84" y="1445" class="small">Done</text>
+  <g class="run"><circle cx="140" cy="1440" r="8"/></g>
+  <text x="156" y="1445" class="small">Running</text>
+  <g class="todo"><circle cx="232" cy="1440" r="8"/></g>
+  <text x="248" y="1445" class="small">Not started</text>
+</svg>

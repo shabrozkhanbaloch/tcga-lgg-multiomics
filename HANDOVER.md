@@ -51,7 +51,7 @@ These are the working rules agreed for this project.
 - **The owner runs every script in RStudio**, one part at a time, and checks the result of each part before moving on.
 - **Scripts are written in simple English and are well commented.** Each script has a header (what it does, what it needs, what it produces, how to run it), a comment before each step that says what and why, and check lines with the expected result.
 - **Scripts use the full power of the computer.** Every script starts with `source("scripts/00_config.R")`, which turns on all 16 CPU cores.
-- **Everything is documented.** When a step is finished, the status tables in this file and in `README.md` are updated.
+- **Everything is documented.** When a step is finished, the status tables in this file and in `README.md` are updated, and so is the workflow diagram `docs/workflow.svg`. A comment at the top of that file explains how to change the progress marks.
 - **Raw data is never edited by hand.** All changes are made by scripts.
 - **Work is saved in git.** Scripts, documents, and `renv.lock` are committed. Data files (`data/`, `*.rds`, `*.hdf5`) are not, because they are large and the scripts can rebuild them. The rules are in `.gitignore`.
 - **The repository is on GitHub.** It is private: `https://github.com/shabrozkhanbaloch/tcga-lgg-multiomics`. After each finished step, the work is committed and pushed to the `main` branch.
