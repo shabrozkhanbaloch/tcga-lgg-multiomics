@@ -1,0 +1,4 @@
+"group","patients","deaths","progression","median_age","grade_G2","grade_G3","female","male"
+"IDHmut-codel",166,21,39,45,91,75,74,92
+"IDHmut-non-codel",248,52,86,36,132,115,111,137
+"IDHwt",94,50,65,57,21,73,42,52

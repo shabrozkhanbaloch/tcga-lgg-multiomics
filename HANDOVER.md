@@ -6,7 +6,7 @@ This file is for anyone who takes over or continues this project. It says where 
 
 ## Status in one line
 
-The data is downloaded, matched to 515 patients, and the RNA is cleaned (Steps 0 to 4 are done). The script for Step 5 (methylation preprocessing) is written and tested, but the owner has not run it yet.
+All data is downloaded and cleaned, and the final set is 508 patients (Steps 0 to 6 are done). The script for Step 7 (train/test split and feature selection) is written and tested, but the owner has not run it yet.
 
 ## Progress by step
 
@@ -17,9 +17,9 @@ The data is downloaded, matched to 515 patients, and the RNA is cleaned (Steps 0
 | 2 | Download the data | Done | Five files in `data/raw/`, all opened and checked on 21 Nov 2026 |
 | 3 | Match samples | Done | 515 patients, same order in both layers. Flow: 534, 516, 516, 515 |
 | 4 | RNA preprocessing | Done | 16,587 genes × 515 patients after VST. No sign of a plate effect in the PCA |
-| 5 | Methylation preprocessing | Script ready | `04_preprocess_met.R` is written and passed a test run. Expected result: 399,449 CpGs × 515 patients |
-| 6 | Clean the clinical table | Not started | |
-| 7 | Train/test split and top 2,000 features | Not started | |
+| 5 | Methylation preprocessing | Done | 399,449 CpGs × 515 patients, M-values, no missing values |
+| 6 | Clean the clinical table | Done | 508 patients: IDHmut-codel 166, IDHmut-non-codel 248, IDHwt 94. 123 deaths |
+| 7 | Train/test split and top 2,000 features | Script ready | `06_split_features.R` is written and passed a test run. Expected result: 356 training and 152 test patients |
 | 8 | MOFA+ | Not started | |
 | 9 | DIABLO | Not started | |
 | 10 | Compare MOFA+ and DIABLO | Not started | |
@@ -51,6 +51,9 @@ The data is downloaded, matched to 515 patients, and the RNA is cleaned (Steps 0
 18. `scripts/03_preprocess_rna.R` (Step 4) was written and tested with its output sent to a temporary folder. It gave 16,587 genes and ran in about 20 seconds. In the test, the PCA separated the three groups, and plate explained much less of PC1 and PC2 (R-squared 0.05 and 0.08) than group did (0.27 and 0.42).
 19. Step 4 was finished. The owner ran `03_preprocess_rna.R`. The outputs were checked: 16,587 genes × 515 patients, no missing values, the same patient order as the matched list, and the same PCA numbers as in the test.
 20. `scripts/04_preprocess_met.R` (Step 5) was written and tested with its output sent to a temporary folder. It gave 399,449 CpGs × 515 patients and ran in about 3 minutes. The test found a problem in the imputation, which the script now repairs (see "Things to know").
+21. Step 5 was finished. The owner ran `04_preprocess_met.R`. The outputs were checked: 399,449 CpGs × 515 patients, no missing or infinite values, no values left at the false-zero floor, all probes on chromosomes 1 to 22, and the same patient order as the RNA matrix. One row of `results/met_probe_flow.csv` was written twice because a part was run twice; the repeated row was removed, and the scripts now drop repeated rows before saving.
+22. Step 6 was finished. The owner ran `05_clinical.R`. The outputs were checked: 508 patients, no duplicates, all present in both data layers. One patient with the grade "[Discrepancy]" has the grade set to missing.
+23. `scripts/06_split_features.R` (Step 7) was written and tested with its output sent to a temporary folder. The first test showed that 11 chrY genes and 89 chrX genes were among the top 2,000 RNA genes. The owner decided to leave chrX and chrY genes out of the RNA feature selection (see "Changes from the original plan"). After that change, no selected feature in either layer is linked to gender (largest R-squared 0.04).
 
 ## How the project is worked on
 
@@ -78,6 +81,9 @@ The original plan is the document "TCGA-LGG Multi-omics Mini Project: Locked Pla
 | The TCGA-CDR Excel file is read with `na = "#N/A"` and `guess_max = 20000` | Without these, reading the file prints over 1,000 warnings |
 | Step 3 saves its results to `data/processed/` and writes `results/sample_flow.csv` | The plan kept the objects in memory only. Saving them lets each script start on its own, and the flow table is needed for Figure 1 |
 | Large processed files are saved with `compress = FALSE` | Much faster to write and read. Disk space is not a limit here |
+| Genes on chrX and chrY are left out when the top 2,000 RNA genes are picked (Step 7) | Decided by the owner on 21 Nov 2026. The plan removed chrX and chrY from methylation so that the model does not learn the sex of the patient, but it did not do the same for RNA. Without this, 11 male-only chrY genes were among the most variable genes. 627 genes are left out (615 on chrX, 12 on chrY), and 15,960 remain to choose from. The full RNA matrix on disk keeps all genes, because the pathway analysis needs them |
+| Step 6 does not cut the RNA and methylation files down to the final patients. Step 7 does it when it reads them | Earlier output files are never overwritten |
+| Step 6 sets the grade "[Discrepancy]" to missing and saves a summary table per group | One patient has that value. It is not a real grade. The summary table can be Table 1 of the report |
 | Step 5 takes the chromosome of each probe from the data object itself (hg38), not from the `minfi` hg19 annotation package | The GDC data is on hg38 and already carries the probe positions, so no second annotation is needed. `minfi` is still installed but is not used so far |
 | Step 5 repairs false zeros after KNN imputation | `impute.knn()` filled 1,552 of 943,694 missing cells with exactly 0. They are replaced with the average of the probe. Details are in "Things to know" |
 | Step 5 saves a probe table, a probe count table, and the beta histogram | The plan only drew the histogram on screen |
@@ -121,10 +127,9 @@ These come from the plan and must appear in the Discussion section.
 
 ## Next steps
 
-1. Run `scripts/04_preprocess_met.R` in RStudio (Parts 1 to 8). Expect 399,449 CpGs × 515 patients, and 1,552 repaired cells in Part 5.
-2. Look at `results/figures/met_beta_hist.png`. It should have two peaks, one near 0 and one near 1.
-3. Write and run `scripts/05_clinical.R` (Step 6 of the plan).
-4. Update the status tables in this file and in `README.md`, and the progress marks in `docs/workflow.svg`.
+1. Run `scripts/06_split_features.R` in RStudio (Parts 1 to 7). Expect 356 training and 152 test patients, and 2,000 features per layer.
+2. Write and run `scripts/07_mofa.R` (Step 8 of the plan).
+3. Update the status tables in this file and in `README.md`, and the progress marks in `docs/workflow.svg`.
 
 ## Where things are
 

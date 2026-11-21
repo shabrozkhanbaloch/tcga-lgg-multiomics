@@ -1,0 +1,5 @@
+"step","probes"
+"Downloaded (all probes)",485577
+"CpG probes only (cg)",482421
+"Missing in <= 20% of patients",408743
+"Not on chrX or chrY",399449

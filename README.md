@@ -39,7 +39,7 @@ These choices are fixed for the whole project.
 | Cancer | TCGA-LGG |
 | Data layers | RNA-seq (STAR counts) and DNA methylation (450k array) |
 | Clinical data | Age, grade, survival, IDH/codel group. Used for labels and survival only, never inside the models |
-| Features | Top 2,000 most variable features from each layer |
+| Features | Top 2,000 most variable features from each layer. Features on chrX and chrY are left out in both layers |
 | Validation | 70% training, 30% test, stratified by group |
 | Random seed | 2026 |
 | Survival endpoint | Overall survival (OS), with progression-free interval (PFI) as a check |
@@ -104,9 +104,9 @@ Every script starts with a header that says what it does, what it needs, and wha
 | `01_download.R` | 2 | Downloads RNA counts, methylation beta values, clinical tables, and the TCGA-CDR survival table | Done |
 | `02_match_samples.R` | 3 | Keeps primary tumors and the patients present in every table | Done |
 | `03_preprocess_rna.R` | 4 | Protein-coding genes, low-expression filter, VST, batch check | Done |
-| `04_preprocess_met.R` | 5 | Probe filters, KNN imputation, M-values | Written, not run yet |
-| `05_clinical.R` | 6 | Builds one clean table with group, survival, age, grade | Not written |
-| `06_split_features.R` | 7 | 70/30 split, top 2,000 features and scaling from training only | Not written |
+| `04_preprocess_met.R` | 5 | Probe filters, KNN imputation, M-values | Done |
+| `05_clinical.R` | 6 | Builds one clean table with group, survival, age, grade | Done |
+| `06_split_features.R` | 7 | 70/30 split, top 2,000 features and scaling from training only | Written, not run yet |
 | `07_mofa.R` | 8 | MOFA+ with 10 factors | Not written |
 | `08_diablo.R` | 9 | DIABLO tuning, fit, and test accuracy | Not written |
 | `09_survival.R` | 11 | Cox regression and Kaplan-Meier, training and test | Not written |
@@ -166,6 +166,38 @@ Step 4 gives a clean matrix of 16,587 genes × 515 patients. The table is saved 
 After VST the values are on a log-like scale, from about 5 to 23.
 
 The batch check found no sign of a plate effect. In the PCA, the first two axes explain 19.5% and 13.3% of the variance. The IDH/codel group explains 27% of PC1 and 42% of PC2, while the lab plate explains 5% and 8%. The plots are `results/figures/rna_pca_group.png` and `results/figures/rna_pca_plate.png`.
+
+## Methylation after preprocessing
+
+Step 5 gives a clean matrix of M-values, 399,449 CpGs × 515 patients. The table is saved in `results/met_probe_flow.csv`.
+
+| Filter | Probes left |
+| --- | --- |
+| Downloaded | 485,577 |
+| CpG probes only (names starting with "cg") | 482,421 |
+| Missing in at most 20% of patients | 408,743 |
+| Not on chrX or chrY | 399,449 |
+
+After these filters, 0.46% of the values were still missing and were filled in with KNN imputation. `impute.knn()` filled 1,552 of those cells (in 106 probes) with exactly 0, which is a known weak spot of the function. These cells were replaced with the average of their probe. The M-values run from about -7.8 to 7.8.
+
+## Final patients
+
+Step 6 builds the clinical table and gives the final number of patients: 508. The full flow is saved in `results/patient_flow.csv`, and the table below is saved in `results/clinical_summary.csv`.
+
+| Filter | Patients left |
+| --- | --- |
+| Present in all four tables | 515 |
+| Has an IDH/codel group | 512 |
+| Has a survival time above 0 days | 508 |
+
+| Group | Patients | Deaths (OS) | Progression (PFI) | Median age | Grade 2 | Grade 3 |
+| --- | --- | --- | --- | --- | --- | --- |
+| IDHmut-codel | 166 | 21 | 39 | 45 | 91 | 75 |
+| IDHmut-non-codel | 248 | 52 | 86 | 36 | 132 | 115 |
+| IDHwt | 94 | 50 | 65 | 57 | 21 | 73 |
+| Total | 508 | 123 | 190 | | 244 | 263 |
+
+One patient has no usable grade (the records disagreed), so the grade columns add up to 507.
 
 ## Main package versions
 

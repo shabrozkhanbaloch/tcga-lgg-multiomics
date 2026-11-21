@@ -80,7 +80,7 @@
   <!-- Header -->
   <text x="60" y="72" class="kick" fill="#aab5c9" style="font-size:13px; letter-spacing:2.4px">TCGA-LGG · MULTI-OMICS WORKFLOW</text>
   <text x="60" y="124" font-size="42" font-weight="800" fill="#f3f6fb">From raw tumor data to <tspan fill="#c084fc">biology</tspan></text>
-  <text x="60" y="160" font-size="18" fill="#aab5c9">Two data layers, about 500 patients, one question: what do RNA and methylation share?</text>
+  <text x="60" y="160" font-size="18" fill="#aab5c9">Two data layers, 508 patients, one question: what do RNA and methylation share?</text>
 
   <!-- Progress row -->
   <line x1="72" y1="214" x2="576" y2="214" stroke="#27334f" stroke-width="2"/>
@@ -88,8 +88,8 @@
   <g class="dot done"><circle cx="114" cy="214" r="12"/><text x="114" y="218" class="num">2</text></g>
   <g class="dot done"><circle cx="156" cy="214" r="12"/><text x="156" y="218" class="num">3</text></g>
   <g class="dot done"><circle cx="198" cy="214" r="12"/><text x="198" y="218" class="num">4</text></g>
-  <g class="dot todo"><circle cx="240" cy="214" r="12"/><text x="240" y="218" class="num">5</text></g>
-  <g class="dot todo"><circle cx="282" cy="214" r="12"/><text x="282" y="218" class="num">6</text></g>
+  <g class="dot done"><circle cx="240" cy="214" r="12"/><text x="240" y="218" class="num">5</text></g>
+  <g class="dot done"><circle cx="282" cy="214" r="12"/><text x="282" y="218" class="num">6</text></g>
   <g class="dot todo"><circle cx="324" cy="214" r="12"/><text x="324" y="218" class="num">7</text></g>
   <g class="dot todo"><circle cx="366" cy="214" r="12"/><text x="366" y="218" class="num">8</text></g>
   <g class="dot todo"><circle cx="408" cy="214" r="12"/><text x="408" y="218" class="num">9</text></g>
@@ -97,7 +97,7 @@
   <g class="dot todo"><circle cx="492" cy="214" r="12"/><text x="492" y="218" class="num">11</text></g>
   <g class="dot todo"><circle cx="534" cy="214" r="12"/><text x="534" y="218" class="num">12</text></g>
   <g class="dot todo"><circle cx="576" cy="214" r="12"/><text x="576" y="218" class="num">13</text></g>
-  <text x="612" y="219" class="body">Steps 1 to 4 done · 9 steps to go</text>
+  <text x="612" y="219" class="body">Steps 1 to 6 done · 7 steps to go</text>
 
   <!-- ================= Row A: Step 2, download ================= -->
   <rect class="card" x="60" y="260" width="340" height="120" rx="16"/>
@@ -151,7 +151,7 @@
 
   <rect class="card" x="430" y="556" width="340" height="120" rx="16"/>
   <rect x="430" y="574" width="4" height="84" rx="2" class="purple"/>
-  <g class="todo"><circle cx="466" cy="594" r="18"/><text x="466" y="599" class="num">5</text></g>
+  <g class="done"><circle cx="466" cy="594" r="18"/><text x="466" y="599" class="num">5</text></g>
   <text x="496" y="586" class="kick purple">STEP 5 · CLEAN</text>
   <text x="496" y="609" class="title">Clean the methylation</text>
   <text x="454" y="639" class="body">Remove bad probes, fill missing</text>
@@ -159,7 +159,7 @@
 
   <rect class="card" x="800" y="556" width="340" height="120" rx="16"/>
   <rect x="800" y="574" width="4" height="84" rx="2" class="amber"/>
-  <g class="todo"><circle cx="836" cy="594" r="18"/><text x="836" y="599" class="num">6</text></g>
+  <g class="done"><circle cx="836" cy="594" r="18"/><text x="836" y="599" class="num">6</text></g>
   <text x="866" y="586" class="kick amber">STEP 6 · CLEAN</text>
   <text x="866" y="609" class="title">Build the clinical table</text>
   <text x="824" y="639" class="body">One row per patient: group,</text>
@@ -182,8 +182,8 @@
   <text x="797" y="769" text-anchor="middle" font-size="14" font-weight="800" fill="#0c1324" letter-spacing="1">70% TRAINING</text>
   <rect x="963" y="744" width="127" height="40" rx="10" fill="none" stroke="#8b9dff" stroke-width="2" stroke-dasharray="6 5"/>
   <text x="1026" y="769" text-anchor="middle" font-size="14" font-weight="800" fill="#f3f6fb" letter-spacing="1">30% TEST</text>
-  <text x="797" y="806" text-anchor="middle" class="small">about 350 patients, models learn here</text>
-  <text x="1026" y="806" text-anchor="middle" class="small">about 150, kept hidden</text>
+  <text x="797" y="806" text-anchor="middle" class="small">356 patients, models learn here</text>
+  <text x="1026" y="806" text-anchor="middle" class="small">152, kept hidden</text>
   <text x="865" y="840" text-anchor="middle" class="small">The hidden 30% is only used at the end, to check the models.</text>
 
   <line class="wire wMix" x1="322" y1="868" x2="322" y2="902" marker-end="url(#aMix)"/>

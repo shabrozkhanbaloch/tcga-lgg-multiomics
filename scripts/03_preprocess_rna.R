@@ -124,6 +124,8 @@ summary(as.vector(rna_vst))
 saveRDS(rna_vst, "data/processed/rna_vst.rds", compress = FALSE)
 saveRDS(info[, c("gene_id", "gene_name", "gene_type")],
         "data/processed/rna_gene_info.rds")
+# unique() drops repeated rows. They appear if a part above was run twice.
+gene_flow <- unique(gene_flow)
 write.csv(gene_flow, "results/rna_gene_flow.csv", row.names = FALSE)
 
 gene_flow

@@ -255,6 +255,8 @@ probe_info <- data.frame(
 )
 saveRDS(probe_info, "data/processed/met_probe_info.rds")
 
+# unique() drops repeated rows. They appear if a part above was run twice.
+probe_flow <- unique(probe_flow)
 write.csv(probe_flow, "results/met_probe_flow.csv", row.names = FALSE)
 
 # Show the probe flow. Expect 485,577 -> 482,421 -> 408,743 -> 399,449.
