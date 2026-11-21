@@ -6,7 +6,7 @@ This file is for anyone who takes over or continues this project. It says where 
 
 ## Status in one line
 
-The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7). MOFA+ is done as well (Step 8): two shared factors separate the three groups. DIABLO is done too (Step 9, test accuracy 98.7%), and so is the comparison (Step 10): both methods found the same two axes. The next step is the survival analysis (Step 11).
+The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7). MOFA+ is done as well (Step 8): two shared factors separate the three groups. DIABLO is done too (Step 9, test accuracy 98.7%), and so is the comparison (Step 10): both methods found the same two axes. The script for the survival analysis (Step 11) is written and tested, but the owner has not run it yet.
 
 ## Progress by step
 
@@ -23,7 +23,7 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 | 8 | MOFA+ | Done | 10 factors. Factor 1 (IDH-wildtype or not) and Factor 3 (codel or not) are shared by both layers. Test scores saved in `mofa_factors.rds` |
 | 9 | DIABLO | Done | 150 of 152 test patients in the right group (98.7%). 26.3% with shuffled labels, so no sign of leakage |
 | 10 | Compare MOFA+ and DIABLO | Done | Factor 1 matches component 1, Factor 3 matches component 2 (0.88 to 0.98). Factors 2, 4 and 6 are not about the group |
-| 11 | Survival analysis | Not started | |
+| 11 | Survival analysis | Script ready | `09_survival.R` is written and passed a test run (about 10 seconds) |
 | 12 | Pathway analysis | Not started | |
 | 13 | IMRaD write-up | Not started | |
 
@@ -60,6 +60,7 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 27. `scripts/08_diablo.R` (Step 9) was written and tested with its output sent to a temporary folder. In the test, tuning chose 50 and 25 genes and 50 and 50 CpGs, and the model put 150 of 152 test patients in the right group (accuracy 0.987). With shuffled training labels the accuracy fell to 0.26, so the high result is not caused by leakage. The first test showed that the tuning gave a different answer on every run; this was fixed (see "Things to know").
 28. `scripts/08b_compare.R` (Step 10) was written and tested the same way. In the test, MOFA+ Factor 1 matched DIABLO component 1 and Factor 3 matched component 2 (correlations 0.92 to 0.98 in training, 0.88 to 0.97 in test), and almost all features kept by DIABLO were in the MOFA+ top 100.
 29. Steps 9 and 10 were finished. The owner ran `08_diablo.R` and `08b_compare.R`. Part 5 of the DIABLO script first stopped with an error, because MOFA2 was still loaded and hides `predict()`; the script now calls `stats::predict()`. The outputs were checked: 16 files, the same patients and order as the split, and all numbers the same as in the test runs.
+30. `scripts/09_survival.R` (Step 11) was written and tested with its output sent to a temporary folder. In the test, Factor 1 and Factor 6 were linked to overall survival in training (hazard ratio 2.24 and 0.51 per standard deviation) and in test (2.31 and 0.48). With age, grade and group in the model, Factor 6 kept its link (0.63 in training, 0.67 in test) and Factor 1 did not (0.86 in test). The proportional hazards check failed for Factor 1 (p = 0.004).
 
 ## How the project is worked on
 
@@ -100,6 +101,9 @@ The original plan is the document "TCGA-LGG Multi-omics Mini Project: Locked Pla
 | Step 9 gives the seed to `tune.block.splsda()` through its `seed` argument and runs the tuning on all cores | `set.seed()` does not reach the worker processes, so the tuning result changed from run to run |
 | Step 9 adds a shuffled-label check, the accuracy of each layer alone, and saves all plots and tables | The plan asked to check for leakage if the accuracy is near 100% but had no code for it |
 | Step 10 has its own script, `08b_compare.R` | The plan gave three code lines but no script name. The script also repeats the comparison on the test patients and looks at the factors that are not about the group |
+| Step 11 scales every factor to sd 1 (with training numbers) and gives times in years | The hazard ratios of the ten factors can then be compared, and the plots are easier to read |
+| Step 11 runs all three models for all ten factors, in training and test, for OS and PFI, and looks closely at Factor 1 and Factor 6 | The plan wrote the code for Factor 1 only. Factor 6 is the second factor with an FDR below 0.05, and it is not about the group |
+| Step 11 adds a forest plot and saves all tables and plots | The plan only drew the plots on screen |
 | The project folder is `TCGA-LGG multi-omics`, not `tcga-lgg-multiomics` | The folder already existed. The RStudio project file inside it uses the planned name |
 
 ## Computer
@@ -138,13 +142,16 @@ These come from the plan and must appear in the Discussion section.
 - Only one dataset (TCGA) is used. There is no external validation.
 - VST and KNN imputation are run on all patients before the split. This is a small data leak.
 - LGG has few deaths, so the survival estimates will have wide confidence intervals.
+- The proportional hazards check fails for Factor 1 (p = 0.004): its effect is largest in the first years and gets smaller later. Its hazard ratio is an average over the follow-up time.
+- Factor 1 and the IDH/codel group carry almost the same information, so a model with both gives unstable numbers for Factor 1 (2.18 in training, 0.86 in test).
+- The link of Factor 6 with survival beyond age, grade and group is seen in training (FDR 0.002) and has the same size in test, but the test set has only 37 deaths and cannot confirm it on its own (p = 0.026, FDR 0.22).
 - Tumor samples also contain normal cells (tumor purity), which changes both expression and methylation.
 - The results are associations, not causes.
 
 ## Next steps
 
-1. Write and run `scripts/09_survival.R` (Step 11). The factor scores for training and test are in `data/processed/mofa_factors.rds`.
-2. Write and run `scripts/10_pathways.R` (Step 12).
+1. Run `scripts/09_survival.R` in RStudio (Parts 1 to 10).
+2. Write and run `scripts/10_pathways.R` (Step 12). Factors 1, 3 and 6 are the ones to explain. Factor 2 is the largest factor that is not about the group.
 3. After each step, update the status tables in this file and in `README.md`, and the progress marks in `docs/workflow.svg`.
 
 ## Where things are

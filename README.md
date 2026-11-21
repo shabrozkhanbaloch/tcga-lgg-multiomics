@@ -110,7 +110,7 @@ Every script starts with a header that says what it does, what it needs, and wha
 | `07_mofa.R` | 8 | MOFA+ with 10 factors, test scores from the training weights, seed check | Done |
 | `08_diablo.R` | 9 | DIABLO tuning, fit, test accuracy, and a leakage check | Done |
 | `08b_compare.R` | 10 | Puts MOFA+ and DIABLO side by side: same axes, same features | Done |
-| `09_survival.R` | 11 | Cox regression and Kaplan-Meier, training and test | Not written |
+| `09_survival.R` | 11 | Cox regression and Kaplan-Meier, training and test, OS and PFI | Written, not run yet |
 | `10_pathways.R` | 12 | GSEA on RNA, gometh on methylation | Not written |
 
 Plan step 13 (the write-up) does not have a script. It is a document in `report/`.
