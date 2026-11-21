@@ -6,7 +6,7 @@ This file is for anyone who takes over or continues this project. It says where 
 
 ## Status in one line
 
-The environment is set up and all data is downloaded and checked (Steps 0 to 2). The script for Step 3 is written and tested, but the owner has not run it yet.
+The data is downloaded and matched to 515 patients (Steps 0 to 3 are done). The script for Step 4 (RNA preprocessing) is written and tested, but the owner has not run it yet.
 
 ## Progress by step
 
@@ -15,8 +15,8 @@ The environment is set up and all data is downloaded and checked (Steps 0 to 2).
 | 0 | Write the question | Done | The question is in `README.md` |
 | 1 | Set up the environment | Done | R 4.6.2, RStudio 2026.11.0, 19 packages, `renv.lock` written |
 | 2 | Download the data | Done | Five files in `data/raw/`, all opened and checked on 21 Nov 2026 |
-| 3 | Match samples | Script ready | `02_match_samples.R` is written and passed a test run. Expected result: 515 patients |
-| 4 | RNA preprocessing | Not started | |
+| 3 | Match samples | Done | 515 patients, same order in both layers. Flow: 534, 516, 516, 515 |
+| 4 | RNA preprocessing | Script ready | `03_preprocess_rna.R` is written and passed a test run. Expected result: 16,587 genes × 515 patients |
 | 5 | Methylation preprocessing | Not started | |
 | 6 | Clean the clinical table | Not started | |
 | 7 | Train/test split and top 2,000 features | Not started | |
@@ -47,6 +47,8 @@ The environment is set up and all data is downloaded and checked (Steps 0 to 2).
 14. Step 2 was finished. `scripts/01_download.R` downloaded 534 RNA files and 534 methylation files (8.7 GB), and built `rna_se.rds`, `met_se.rds`, `clinical.rds`, `subtype.rds`, and the TCGA-CDR Excel file. All five were opened and checked. The numbers are in `README.md` under "What was downloaded".
 15. `sesameData` and `sesame` were installed, because the methylation step stopped without them. `renv.lock` was updated and now records 297 packages.
 16. `scripts/02_match_samples.R` (Step 3) was written and tested with its output sent to a temporary folder. It gave 515 matched patients and ran in under one minute.
+17. Step 3 was finished. The owner ran `02_match_samples.R`. The outputs were checked: 515 patients, no duplicates, all primary tumors, and the same patient order in RNA and methylation.
+18. `scripts/03_preprocess_rna.R` (Step 4) was written and tested with its output sent to a temporary folder. It gave 16,587 genes and ran in about 20 seconds. In the test, the PCA separated the three groups, and plate explained much less of PC1 and PC2 (R-squared 0.05 and 0.08) than group did (0.27 and 0.42).
 
 ## How the project is worked on
 
@@ -74,6 +76,7 @@ The original plan is the document "TCGA-LGG Multi-omics Mini Project: Locked Pla
 | The TCGA-CDR Excel file is read with `na = "#N/A"` and `guess_max = 20000` | Without these, reading the file prints over 1,000 warnings |
 | Step 3 saves its results to `data/processed/` and writes `results/sample_flow.csv` | The plan kept the objects in memory only. Saving them lets each script start on its own, and the flow table is needed for Figure 1 |
 | Large processed files are saved with `compress = FALSE` | Much faster to write and read. Disk space is not a limit here |
+| Step 4 saves the PCA plots, a gene count table, and adds an R-squared number to the batch check | The plan only drew the plot on screen. With 19 plates, colors alone are hard to judge, so a number is added |
 | The project folder is `TCGA-LGG multi-omics`, not `tcga-lgg-multiomics` | The folder already existed. The RStudio project file inside it uses the planned name |
 
 ## Computer
@@ -112,9 +115,9 @@ These come from the plan and must appear in the Discussion section.
 
 ## Next steps
 
-1. Run `scripts/02_match_samples.R` in RStudio (Parts 1 to 7). The patient flow should be 534, 516, 516, 515.
-2. Check that the three files are in `data/processed/` and that `results/sample_flow.csv` exists.
-3. Write and run `scripts/03_preprocess_rna.R` (Step 4 of the plan).
+1. Run `scripts/03_preprocess_rna.R` in RStudio (Parts 1 to 6). Expect 16,587 genes × 515 patients.
+2. Look at the two PCA plots in `results/figures/`. The groups should separate and the plates should be mixed.
+3. Write and run `scripts/04_preprocess_met.R` (Step 5 of the plan).
 4. Update the status tables in this file and in `README.md`, and the progress marks in `docs/workflow.svg`.
 
 ## Where things are

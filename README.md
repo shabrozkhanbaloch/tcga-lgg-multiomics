@@ -102,8 +102,8 @@ Every script starts with a header that says what it does, what it needs, and wha
 | `00_config.R` | | Shared settings: use all CPU cores, long download timeout. Loaded by every other script | Done |
 | `00_setup.R` | 1 | Installs all packages, checks they load, locks versions with renv | Done |
 | `01_download.R` | 2 | Downloads RNA counts, methylation beta values, clinical tables, and the TCGA-CDR survival table | Done |
-| `02_match_samples.R` | 3 | Keeps primary tumors and the patients present in every table | Written, not run yet |
-| `03_preprocess_rna.R` | 4 | Protein-coding genes, low-expression filter, VST, batch check | Not written |
+| `02_match_samples.R` | 3 | Keeps primary tumors and the patients present in every table | Done |
+| `03_preprocess_rna.R` | 4 | Protein-coding genes, low-expression filter, VST, batch check | Written, not run yet |
 | `04_preprocess_met.R` | 5 | Probe filters, KNN imputation, M-values | Not written |
 | `05_clinical.R` | 6 | Builds one clean table with group, survival, age, grade | Not written |
 | `06_split_features.R` | 7 | 70/30 split, top 2,000 features and scaling from training only | Not written |
@@ -139,6 +139,19 @@ These numbers were checked after the download on 21 November 2026.
 | TCGA-CDR | 11,160 patients, 33 cancer types | 515 LGG patients, 125 deaths (OS), 192 progression events (PFI) |
 
 The 534 samples are 516 primary tumors and 18 recurrent tumors, from 516 patients.
+
+## Patients after matching
+
+Step 3 keeps the patients that can be used in every later step. The table is saved in `results/sample_flow.csv`.
+
+| Filter | Samples left |
+| --- | --- |
+| Downloaded | 534 |
+| Primary tumor only | 516 |
+| One sample per patient | 516 |
+| Present in all four tables (RNA, methylation, subtype, survival) | 515 |
+
+Of these 515 patients, 3 have no IDH/codel group. They are removed in Step 6.
 
 ## Main package versions
 
