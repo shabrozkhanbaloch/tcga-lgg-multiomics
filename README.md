@@ -191,6 +191,8 @@ After these filters, 0.46% of the values were still missing and were filled in w
 
 ## Final patients
 
+![Flow diagram: 534 samples become 508 patients, split into 356 training and 152 test patients](results/figures/main/Figure1_patient_flow.png)
+
 Step 6 builds the clinical table and gives the final number of patients: 508. The full flow is saved in `results/patient_flow.csv`, and the table below is saved in `results/clinical_summary.csv`.
 
 | Filter | Patients left |
@@ -223,6 +225,8 @@ The 2,000 most variable genes and the 2,000 most variable CpGs were picked from 
 
 ## MOFA+ result
 
+![MOFA+ result: variance explained, the patients on Factor 1 and Factor 3 in three clouds, the link of each factor with the group, and a heatmap of the top features](results/figures/main/Figure2_mofa.png)
+
 Step 8 trained MOFA+ with 10 factors on the 356 training patients, without any labels. Together the factors explain 63.8% of the RNA layer and 59.4% of the methylation layer. The full tables are `results/mofa_variance_explained.csv` and `results/mofa_factor_links.csv`.
 
 | Factor | RNA explained | Methylation explained | Kind | Explained by group, training | Explained by group, test |
@@ -236,6 +240,8 @@ Two factors are shared by both layers, and they are the two that know the groups
 The test patients were scored with the training weights, and the two factors separate the groups there almost as well. All ten factors came back when the model was trained again with two other seeds (`results/mofa_seed_check.csv`). The figures are in `results/figures/working/` and start with `mofa_`.
 
 ## DIABLO result
+
+![DIABLO result: the patients on the two components, the test confusion matrix, test accuracy, and the agreement with MOFA+](results/figures/main/Figure3_diablo.png)
 
 Step 9 trained DIABLO on the 356 training patients, with the group as the label. Tuning (5-fold cross-validation, 5 repeats) chose 50 and 25 genes and 50 and 50 CpGs for components 1 and 2. The chosen features are in `results/diablo_selected_features.csv`.
 
@@ -272,6 +278,8 @@ MOFA+ also found patterns that are not about the group, which DIABLO cannot show
 
 ## Survival result
 
+![Survival result: Kaplan-Meier curves for Factor 1 and Factor 6 in training and test, and hazard ratios of all ten factors](results/figures/main/Figure4_survival.png)
+
 Step 11 tests every MOFA+ factor against overall survival (OS) with Cox regression. Hazard ratios are per one standard deviation of the factor. The training set has 86 deaths and the test set has 37. The full table, with all ten factors and with PFI, is `results/survival_cox.csv`.
 
 | Factor | Model | Training HR (95% CI) | Test HR (95% CI) |
@@ -294,6 +302,8 @@ The Kaplan-Meier curves and the forest plot are in `results/figures/working/` an
 
 ## Pathway result
 
+![Pathway result: gene sets linked to the factors, Factor 3 along the genome with dips at 1p and 19q, Factor 6 against MKI67, and methylation by group](results/figures/main/Figure5_biology.png)
+
 Step 12 asks what biology is behind the factors. All 16,585 genes were ranked by their correlation with each factor in the training patients, and GSEA was run on the 50 Hallmark gene sets. The tables are in `results/` and start with `pathways_`.
 
 | Factor | What it is | RNA: strongest gene sets (NES) | Methylation |
@@ -310,6 +320,21 @@ Three things to note.
 - **The methylation layer gives a clear direction but no clear pathway.** The GO test (gometh) found nothing for Factors 1 and 6.
 
 The plan expected the cell division gene sets on the IDH-wildtype side (Factor 1). In this data they form a separate factor (Factor 6).
+
+## Network result
+
+![Two networks: genes and CpGs chosen by DIABLO in two clusters, and the Factor 6 genes in the STRING protein network](results/figures/main/Figure6_networks.png)
+
+`11_network.R` turns two results into networks. The tables and a Cytoscape session are in `results/network/`.
+
+| Network | Nodes | Links | What it shows |
+| --- | --- | --- | --- |
+| Genes and CpGs chosen by DIABLO | 149 of 175 features have a link | 383 (311 negative, 72 positive correlations) | Two separate clusters: the IDH pattern around *AQP5* and *RAB34*, and the codeletion pattern around *TRIM67* |
+| The 80 top genes of Factor 6, linked through the STRING protein database | 56 have a link | 694, against 26 expected by chance | 47 of the 50 genes that go down with Factor 6 form one cell division cluster (*CDK1*, *CDC20*, *AURKB*, *BUB1*, *TOP2A*) |
+
+No CpG in the first network lies in or next to a gene of that network. The links show features that change together, not CpGs that switch single genes off.
+
+The figures in this file are explained panel by panel in `results/README.md`.
 
 ## Main package versions
 
