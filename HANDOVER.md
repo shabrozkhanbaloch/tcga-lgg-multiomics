@@ -6,7 +6,7 @@ This file is for anyone who takes over or continues this project. It says where 
 
 ## Status in one line
 
-All data is downloaded and cleaned, and the final set is 508 patients (Steps 0 to 6 are done). The script for Step 7 (train/test split and feature selection) is written and tested, but the owner has not run it yet.
+The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7 are done). The next step is MOFA+ (Step 8).
 
 ## Progress by step
 
@@ -19,7 +19,7 @@ All data is downloaded and cleaned, and the final set is 508 patients (Steps 0 t
 | 4 | RNA preprocessing | Done | 16,587 genes × 515 patients after VST. No sign of a plate effect in the PCA |
 | 5 | Methylation preprocessing | Done | 399,449 CpGs × 515 patients, M-values, no missing values |
 | 6 | Clean the clinical table | Done | 508 patients: IDHmut-codel 166, IDHmut-non-codel 248, IDHwt 94. 123 deaths |
-| 7 | Train/test split and top 2,000 features | Script ready | `06_split_features.R` is written and passed a test run. Expected result: 356 training and 152 test patients |
+| 7 | Train/test split and top 2,000 features | Done | 356 training (116 / 174 / 66) and 152 test (50 / 74 / 28) patients. 2,000 genes and 2,000 CpGs, scaled with training numbers |
 | 8 | MOFA+ | Not started | |
 | 9 | DIABLO | Not started | |
 | 10 | Compare MOFA+ and DIABLO | Not started | |
@@ -54,6 +54,7 @@ All data is downloaded and cleaned, and the final set is 508 patients (Steps 0 t
 21. Step 5 was finished. The owner ran `04_preprocess_met.R`. The outputs were checked: 399,449 CpGs × 515 patients, no missing or infinite values, no values left at the false-zero floor, all probes on chromosomes 1 to 22, and the same patient order as the RNA matrix. One row of `results/met_probe_flow.csv` was written twice because a part was run twice; the repeated row was removed, and the scripts now drop repeated rows before saving.
 22. Step 6 was finished. The owner ran `05_clinical.R`. The outputs were checked: 508 patients, no duplicates, all present in both data layers. One patient with the grade "[Discrepancy]" has the grade set to missing.
 23. `scripts/06_split_features.R` (Step 7) was written and tested with its output sent to a temporary folder. The first test showed that 11 chrY genes and 89 chrX genes were among the top 2,000 RNA genes. The owner decided to leave chrX and chrY genes out of the RNA feature selection (see "Changes from the original plan"). After that change, no selected feature in either layer is linked to gender (largest R-squared 0.04).
+24. Step 7 was finished. The owner ran `06_split_features.R`. The outputs were checked: 356 training and 152 test patients with no overlap, the same split when it is built again from seed 2026, 2,000 features per layer with none on chrX or chrY, training means of 0 and sds of 1, and no missing values.
 
 ## How the project is worked on
 
@@ -127,9 +128,9 @@ These come from the plan and must appear in the Discussion section.
 
 ## Next steps
 
-1. Run `scripts/06_split_features.R` in RStudio (Parts 1 to 7). Expect 356 training and 152 test patients, and 2,000 features per layer.
-2. Write and run `scripts/07_mofa.R` (Step 8 of the plan).
-3. Update the status tables in this file and in `README.md`, and the progress marks in `docs/workflow.svg`.
+1. Write and run `scripts/07_mofa.R` (Step 8 of the plan). It reads `data/processed/split.rds`.
+2. Write and run `scripts/08_diablo.R` (Step 9).
+3. After each step, update the status tables in this file and in `README.md`, and the progress marks in `docs/workflow.svg`.
 
 ## Where things are
 

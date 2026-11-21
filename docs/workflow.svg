@@ -90,14 +90,14 @@
   <g class="dot done"><circle cx="198" cy="214" r="12"/><text x="198" y="218" class="num">4</text></g>
   <g class="dot done"><circle cx="240" cy="214" r="12"/><text x="240" y="218" class="num">5</text></g>
   <g class="dot done"><circle cx="282" cy="214" r="12"/><text x="282" y="218" class="num">6</text></g>
-  <g class="dot todo"><circle cx="324" cy="214" r="12"/><text x="324" y="218" class="num">7</text></g>
+  <g class="dot done"><circle cx="324" cy="214" r="12"/><text x="324" y="218" class="num">7</text></g>
   <g class="dot todo"><circle cx="366" cy="214" r="12"/><text x="366" y="218" class="num">8</text></g>
   <g class="dot todo"><circle cx="408" cy="214" r="12"/><text x="408" y="218" class="num">9</text></g>
   <g class="dot todo"><circle cx="450" cy="214" r="12"/><text x="450" y="218" class="num">10</text></g>
   <g class="dot todo"><circle cx="492" cy="214" r="12"/><text x="492" y="218" class="num">11</text></g>
   <g class="dot todo"><circle cx="534" cy="214" r="12"/><text x="534" y="218" class="num">12</text></g>
   <g class="dot todo"><circle cx="576" cy="214" r="12"/><text x="576" y="218" class="num">13</text></g>
-  <text x="612" y="219" class="body">Steps 1 to 6 done · 7 steps to go</text>
+  <text x="612" y="219" class="body">Steps 1 to 7 done · 6 steps to go</text>
 
   <!-- ================= Row A: Step 2, download ================= -->
   <rect class="card" x="60" y="260" width="340" height="120" rx="16"/>
@@ -172,7 +172,7 @@
   <!-- ================= Row D: Step 7, split ================= -->
   <rect class="card" x="60" y="716" width="1080" height="150" rx="16"/>
   <rect x="80" y="716" width="1040" height="3" rx="1.5" fill="url(#mix)"/>
-  <g class="todo"><circle cx="96" cy="756" r="18"/><text x="96" y="761" class="num">7</text></g>
+  <g class="done"><circle cx="96" cy="756" r="18"/><text x="96" y="761" class="num">7</text></g>
   <text x="126" y="748" class="kick mixc">STEP 7 · SPLIT AND SELECT</text>
   <text x="126" y="771" class="title">Hold back a test set the models never see</text>
   <text x="84" y="806" class="body">Split is balanced across the three groups, with a fixed seed (2026).</text>

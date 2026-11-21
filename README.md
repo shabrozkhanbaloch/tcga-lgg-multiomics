@@ -106,7 +106,7 @@ Every script starts with a header that says what it does, what it needs, and wha
 | `03_preprocess_rna.R` | 4 | Protein-coding genes, low-expression filter, VST, batch check | Done |
 | `04_preprocess_met.R` | 5 | Probe filters, KNN imputation, M-values | Done |
 | `05_clinical.R` | 6 | Builds one clean table with group, survival, age, grade | Done |
-| `06_split_features.R` | 7 | 70/30 split, top 2,000 features and scaling from training only | Written, not run yet |
+| `06_split_features.R` | 7 | 70/30 split, top 2,000 features and scaling from training only | Done |
 | `07_mofa.R` | 8 | MOFA+ with 10 factors | Not written |
 | `08_diablo.R` | 9 | DIABLO tuning, fit, and test accuracy | Not written |
 | `09_survival.R` | 11 | Cox regression and Kaplan-Meier, training and test | Not written |
@@ -198,6 +198,19 @@ Step 6 builds the clinical table and gives the final number of patients: 508. Th
 | Total | 508 | 123 | 190 | | 244 | 263 |
 
 One patient has no usable grade (the records disagreed), so the grade columns add up to 507.
+
+## Training and test sets
+
+Step 7 splits the 508 patients into 70% training and 30% test, group by group, with seed 2026. The table is saved in `results/split_summary.csv`.
+
+| Group | Training | Test |
+| --- | --- | --- |
+| IDHmut-codel | 116 | 50 |
+| IDHmut-non-codel | 174 | 74 |
+| IDHwt | 66 | 28 |
+| Total | 356 | 152 |
+
+The 2,000 most variable genes and the 2,000 most variable CpGs were picked from the training patients only. For RNA, the 627 genes on chrX and chrY were left out first, so 15,960 genes could be picked. Every feature was then scaled with the mean and sd of the training patients. The picked features are listed in `results/selected_genes.csv` and `results/selected_cpgs.csv`, and the model-ready data is in `data/processed/split.rds`.
 
 ## Main package versions
 
