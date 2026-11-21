@@ -78,7 +78,7 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 42. The owner ran `12_figures.R` again. All twelve files (six figures as PDF and PNG) were checked. Step 13 was marked as done, and everything since Step 12 was committed and pushed in one commit, as the owner had asked.
 43. The 14 references of the report were checked against the Crossref database, one by one, by DOI: authors, title, journal, year, volume and pages. All 14 matched. Two details were added: the page range of reference 5 ends in "416.e11", and reference 10 is version 3 of a preprint (posted 2021; the first version is from 2016). Issue numbers and DOIs were added to every reference.
 44. The figures were embedded in `README.md` and in `results/README.md`, which before only named the files. The documents were rendered with the GitHub markdown service to check that the images appear.
-45. An Acknowledgements section was added to `README.md` and to the report: thanks to Dr Aammar Tufail and Codanics, the standard TCGA data statement, and the software used.
+45. An Acknowledgements section was added to `README.md` and to the report: thanks to the owner's teacher, Dr Aammar Tufail of Codanics, and his one-year course Bioinformatics Ka Chilla (40 topics); the standard TCGA data statement; the public data resources; and every tool used, in the order of the work. The tool list was checked against the `library()` and `::` calls in the scripts.
 
 ## How the project is worked on
 
