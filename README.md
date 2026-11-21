@@ -18,6 +18,75 @@ The question has three parts, and each part uses a different method.
 
 The three groups are IDH-mutant codel, IDH-mutant non-codel, and IDH-wildtype.
 
+## Workflow
+
+The diagram shows how the data moves through the project, from download to the report. Each box is one step of the plan.
+
+```mermaid
+flowchart TD
+    SETUP["Steps 0 and 1 · Question and environment<br/>R 4.6.2, 19 packages, renv.lock"]
+
+    subgraph DL["Step 2 · Download from GDC"]
+        RNA0["RNA-seq raw counts<br/>about 60,000 genes"]
+        MET0["Methylation beta values<br/>about 485,000 CpGs"]
+        CLIN0["Clinical, subtype and<br/>TCGA-CDR survival tables"]
+    end
+
+    MATCH["Step 3 · Match samples<br/>primary tumors only, patients present in every table<br/>about 500 patients"]
+
+    RNA1["Step 4 · RNA preprocessing<br/>protein-coding genes, low-expression filter, VST"]
+    MET1["Step 5 · Methylation preprocessing<br/>probe filters, KNN imputation, M-values"]
+    CLIN1["Step 6 · Clinical table<br/>IDH/codel group, survival, age, grade"]
+
+    SPLIT["Step 7 · Split and select features<br/>70% training, 30% test, stratified by group<br/>top 2,000 features per layer, chosen from training only"]
+
+    MOFA["Step 8 · MOFA+<br/>unsupervised, 10 factors<br/>finds shared patterns without labels"]
+    DIABLO["Step 9 · DIABLO<br/>supervised<br/>predicts the three groups, tested on the 30%"]
+
+    CMP["Step 10 · Compare MOFA+ and DIABLO<br/>do both find the same biology?"]
+    SURV["Step 11 · Survival<br/>Cox regression, Kaplan-Meier<br/>training and test"]
+    PATH["Step 12 · Pathways<br/>GSEA on RNA, gometh on methylation"]
+
+    REPORT["Step 13 · IMRaD report<br/>six figures, limitations, package versions"]
+
+    SETUP --> DL
+    RNA0 --> MATCH
+    MET0 --> MATCH
+    CLIN0 --> MATCH
+    MATCH --> RNA1
+    MATCH --> MET1
+    MATCH --> CLIN1
+    RNA1 --> SPLIT
+    MET1 --> SPLIT
+    CLIN1 -. "groups for the split" .-> SPLIT
+    SPLIT --> MOFA
+    SPLIT --> DIABLO
+    CLIN1 -. "group labels" .-> DIABLO
+    MOFA --> CMP
+    DIABLO --> CMP
+    MOFA --> SURV
+    MOFA --> PATH
+    CLIN1 -. "survival times" .-> SURV
+    CMP --> REPORT
+    SURV --> REPORT
+    PATH --> REPORT
+
+    classDef done fill:#2e7d32,stroke:#1b5e20,color:#ffffff
+    classDef progress fill:#f9a825,stroke:#c17900,color:#000000
+    classDef todo fill:#eceff1,stroke:#90a4ae,color:#263238
+
+    class SETUP done
+    class RNA0,MET0,CLIN0 progress
+    class MATCH,RNA1,MET1,CLIN1,SPLIT,MOFA,DIABLO,CMP,SURV,PATH,REPORT todo
+```
+
+How to read it:
+
+- **Colors show progress.** Green is done, yellow is in progress, grey is not started. The colors are updated when a step is finished.
+- **Solid arrows carry the data** that goes into the models.
+- **Dotted arrows carry clinical information.** It is used for group labels and survival only, never as model input.
+- **The 30% test set is held back at Step 7.** MOFA+ and DIABLO learn from the training set only, and the test set is used to check them.
+
 ## Locked decisions
 
 These choices are fixed for the whole project.
