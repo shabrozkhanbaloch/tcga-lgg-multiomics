@@ -107,7 +107,7 @@ Every script starts with a header that says what it does, what it needs, and wha
 | `04_preprocess_met.R` | 5 | Probe filters, KNN imputation, M-values | Done |
 | `05_clinical.R` | 6 | Builds one clean table with group, survival, age, grade | Done |
 | `06_split_features.R` | 7 | 70/30 split, top 2,000 features and scaling from training only | Done |
-| `07_mofa.R` | 8 | MOFA+ with 10 factors, test scores from the training weights, seed check | Written, not run yet |
+| `07_mofa.R` | 8 | MOFA+ with 10 factors, test scores from the training weights, seed check | Done |
 | `08_diablo.R` | 9 | DIABLO tuning, fit, and test accuracy | Not written |
 | `09_survival.R` | 11 | Cox regression and Kaplan-Meier, training and test | Not written |
 | `10_pathways.R` | 12 | GSEA on RNA, gometh on methylation | Not written |
@@ -211,6 +211,20 @@ Step 7 splits the 508 patients into 70% training and 30% test, group by group, w
 | Total | 356 | 152 |
 
 The 2,000 most variable genes and the 2,000 most variable CpGs were picked from the training patients only. For RNA, the 627 genes on chrX and chrY were left out first, so 15,960 genes could be picked. Every feature was then scaled with the mean and sd of the training patients. The picked features are listed in `results/selected_genes.csv` and `results/selected_cpgs.csv`, and the model-ready data is in `data/processed/split.rds`.
+
+## MOFA+ result
+
+Step 8 trained MOFA+ with 10 factors on the 356 training patients, without any labels. Together the factors explain 63.8% of the RNA layer and 59.4% of the methylation layer. The full tables are `results/mofa_variance_explained.csv` and `results/mofa_factor_links.csv`.
+
+| Factor | RNA explained | Methylation explained | Kind | Explained by group, training | Explained by group, test |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 13.3% | 49.0% | Shared | 0.90 | 0.84 |
+| 2 | 21.5% | 0.3% | RNA only | 0.07 | 0.06 |
+| 3 | 6.4% | 5.9% | Shared | 0.83 | 0.83 |
+
+Two factors are shared by both layers, and they are the two that know the groups. Factor 1 separates IDH-wildtype from the two IDH-mutant groups. Factor 3 separates codel from non-codel. The other factors are smaller, are mostly seen in RNA only, and are not linked to the group. No factor is linked to gender.
+
+The test patients were scored with the training weights, and the two factors separate the groups there almost as well. All ten factors came back when the model was trained again with two other seeds (`results/mofa_seed_check.csv`). The figures are in `results/figures/` and start with `mofa_`.
 
 ## Main package versions
 

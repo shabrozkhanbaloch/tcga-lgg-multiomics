@@ -91,13 +91,13 @@
   <g class="dot done"><circle cx="240" cy="214" r="12"/><text x="240" y="218" class="num">5</text></g>
   <g class="dot done"><circle cx="282" cy="214" r="12"/><text x="282" y="218" class="num">6</text></g>
   <g class="dot done"><circle cx="324" cy="214" r="12"/><text x="324" y="218" class="num">7</text></g>
-  <g class="dot todo"><circle cx="366" cy="214" r="12"/><text x="366" y="218" class="num">8</text></g>
+  <g class="dot done"><circle cx="366" cy="214" r="12"/><text x="366" y="218" class="num">8</text></g>
   <g class="dot todo"><circle cx="408" cy="214" r="12"/><text x="408" y="218" class="num">9</text></g>
   <g class="dot todo"><circle cx="450" cy="214" r="12"/><text x="450" y="218" class="num">10</text></g>
   <g class="dot todo"><circle cx="492" cy="214" r="12"/><text x="492" y="218" class="num">11</text></g>
   <g class="dot todo"><circle cx="534" cy="214" r="12"/><text x="534" y="218" class="num">12</text></g>
   <g class="dot todo"><circle cx="576" cy="214" r="12"/><text x="576" y="218" class="num">13</text></g>
-  <text x="612" y="219" class="body">Steps 1 to 7 done · 6 steps to go</text>
+  <text x="612" y="219" class="body">Steps 1 to 8 done · 5 steps to go</text>
 
   <!-- ================= Row A: Step 2, download ================= -->
   <rect class="card" x="60" y="260" width="340" height="120" rx="16"/>
@@ -192,7 +192,7 @@
   <!-- ================= Row E: Steps 8 and 9, integrate ================= -->
   <rect class="card" x="60" y="906" width="525" height="150" rx="16"/>
   <rect x="80" y="906" width="485" height="3" rx="1.5" fill="url(#mix)"/>
-  <g class="todo"><circle cx="96" cy="946" r="18"/><text x="96" y="951" class="num">8</text></g>
+  <g class="done"><circle cx="96" cy="946" r="18"/><text x="96" y="951" class="num">8</text></g>
   <text x="126" y="936" class="kick mixc">STEP 8 · NO LABELS (UNSUPERVISED)</text>
   <text x="126" y="964" class="big">MOFA+</text>
   <text x="84" y="1000" class="ask">Which patterns do both layers share?</text>

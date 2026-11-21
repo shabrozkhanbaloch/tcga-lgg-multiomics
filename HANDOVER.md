@@ -6,7 +6,7 @@ This file is for anyone who takes over or continues this project. It says where 
 
 ## Status in one line
 
-The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7 are done). The script for Step 8 (MOFA+) is written and tested, but the owner has not run it yet.
+The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7). MOFA+ is done as well (Step 8): two shared factors separate the three groups. The next step is DIABLO (Step 9).
 
 ## Progress by step
 
@@ -20,7 +20,7 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 | 5 | Methylation preprocessing | Done | 399,449 CpGs × 515 patients, M-values, no missing values |
 | 6 | Clean the clinical table | Done | 508 patients: IDHmut-codel 166, IDHmut-non-codel 248, IDHwt 94. 123 deaths |
 | 7 | Train/test split and top 2,000 features | Done | 356 training (116 / 174 / 66) and 152 test (50 / 74 / 28) patients. 2,000 genes and 2,000 CpGs, scaled with training numbers |
-| 8 | MOFA+ | Script ready | `07_mofa.R` is written and passed a test run (about 2 minutes) |
+| 8 | MOFA+ | Done | 10 factors. Factor 1 (IDH-wildtype or not) and Factor 3 (codel or not) are shared by both layers. Test scores saved in `mofa_factors.rds` |
 | 9 | DIABLO | Not started | |
 | 10 | Compare MOFA+ and DIABLO | Not started | |
 | 11 | Survival analysis | Not started | |
@@ -56,6 +56,7 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 23. `scripts/06_split_features.R` (Step 7) was written and tested with its output sent to a temporary folder. The first test showed that 11 chrY genes and 89 chrX genes were among the top 2,000 RNA genes. The owner decided to leave chrX and chrY genes out of the RNA feature selection (see "Changes from the original plan"). After that change, no selected feature in either layer is linked to gender (largest R-squared 0.04).
 24. Step 7 was finished. The owner ran `06_split_features.R`. The outputs were checked: 356 training and 152 test patients with no overlap, the same split when it is built again from seed 2026, 2,000 features per layer with none on chrX or chrY, training means of 0 and sds of 1, and no missing values.
 25. `scripts/07_mofa.R` (Step 8) was written and tested with its output sent to a temporary folder. The Python part of MOFA2 was set up on this computer during the test (see "Things to know"). In the test, Factor 1 and Factor 3 were shared by both layers and separated the groups (R-squared 0.90 and 0.83 in training, 0.84 and 0.83 in test), and all ten factors came back with two other seeds.
+26. Step 8 was finished. The owner ran `07_mofa.R`. The outputs were checked: 11 files, factor scores for 356 training and 152 test patients with no missing values, the saved model file gives the same scores as the saved table, and all numbers are the same as in the test run.
 
 ## How the project is worked on
 
@@ -134,8 +135,8 @@ These come from the plan and must appear in the Discussion section.
 
 ## Next steps
 
-1. Run `scripts/07_mofa.R` in RStudio (Parts 1 to 10). It reads `data/processed/split.rds`.
-2. Write and run `scripts/08_diablo.R` (Step 9).
+1. Write and run `scripts/08_diablo.R` (Step 9 of the plan). It reads `data/processed/split.rds`.
+2. Compare MOFA+ and DIABLO (Step 10). The MOFA+ scores and weights are in `data/processed/mofa_factors.rds`.
 3. After each step, update the status tables in this file and in `README.md`, and the progress marks in `docs/workflow.svg`.
 
 ## Where things are
