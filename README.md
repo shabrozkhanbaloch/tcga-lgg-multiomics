@@ -108,11 +108,12 @@ Every script starts with a header that says what it does, what it needs, and wha
 | `05_clinical.R` | 6 | Builds one clean table with group, survival, age, grade | Done |
 | `06_split_features.R` | 7 | 70/30 split, top 2,000 features and scaling from training only | Done |
 | `07_mofa.R` | 8 | MOFA+ with 10 factors, test scores from the training weights, seed check | Done |
-| `08_diablo.R` | 9 | DIABLO tuning, fit, and test accuracy | Not written |
+| `08_diablo.R` | 9 | DIABLO tuning, fit, test accuracy, and a leakage check | Written, not run yet |
+| `08b_compare.R` | 10 | Puts MOFA+ and DIABLO side by side: same axes, same features | Written, not run yet |
 | `09_survival.R` | 11 | Cox regression and Kaplan-Meier, training and test | Not written |
 | `10_pathways.R` | 12 | GSEA on RNA, gometh on methylation | Not written |
 
-Plan step 10 (comparing MOFA+ and DIABLO) and step 13 (the write-up) do not have their own script yet.
+Plan step 13 (the write-up) does not have a script. It is a document in `report/`.
 
 ## Data sources
 

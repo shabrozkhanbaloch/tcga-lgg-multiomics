@@ -6,7 +6,7 @@ This file is for anyone who takes over or continues this project. It says where 
 
 ## Status in one line
 
-The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7). MOFA+ is done as well (Step 8): two shared factors separate the three groups. The next step is DIABLO (Step 9).
+The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7). MOFA+ is done as well (Step 8): two shared factors separate the three groups. The scripts for DIABLO (Step 9) and the comparison (Step 10) are written and tested, but the owner has not run them yet.
 
 ## Progress by step
 
@@ -21,8 +21,8 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 | 6 | Clean the clinical table | Done | 508 patients: IDHmut-codel 166, IDHmut-non-codel 248, IDHwt 94. 123 deaths |
 | 7 | Train/test split and top 2,000 features | Done | 356 training (116 / 174 / 66) and 152 test (50 / 74 / 28) patients. 2,000 genes and 2,000 CpGs, scaled with training numbers |
 | 8 | MOFA+ | Done | 10 factors. Factor 1 (IDH-wildtype or not) and Factor 3 (codel or not) are shared by both layers. Test scores saved in `mofa_factors.rds` |
-| 9 | DIABLO | Not started | |
-| 10 | Compare MOFA+ and DIABLO | Not started | |
+| 9 | DIABLO | Script ready | `08_diablo.R` is written and passed a test run (about 30 seconds) |
+| 10 | Compare MOFA+ and DIABLO | Script ready | `08b_compare.R` is written and passed a test run (a few seconds) |
 | 11 | Survival analysis | Not started | |
 | 12 | Pathway analysis | Not started | |
 | 13 | IMRaD write-up | Not started | |
@@ -57,6 +57,8 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 24. Step 7 was finished. The owner ran `06_split_features.R`. The outputs were checked: 356 training and 152 test patients with no overlap, the same split when it is built again from seed 2026, 2,000 features per layer with none on chrX or chrY, training means of 0 and sds of 1, and no missing values.
 25. `scripts/07_mofa.R` (Step 8) was written and tested with its output sent to a temporary folder. The Python part of MOFA2 was set up on this computer during the test (see "Things to know"). In the test, Factor 1 and Factor 3 were shared by both layers and separated the groups (R-squared 0.90 and 0.83 in training, 0.84 and 0.83 in test), and all ten factors came back with two other seeds.
 26. Step 8 was finished. The owner ran `07_mofa.R`. The outputs were checked: 11 files, factor scores for 356 training and 152 test patients with no missing values, the saved model file gives the same scores as the saved table, and all numbers are the same as in the test run.
+27. `scripts/08_diablo.R` (Step 9) was written and tested with its output sent to a temporary folder. In the test, tuning chose 50 and 25 genes and 50 and 50 CpGs, and the model put 150 of 152 test patients in the right group (accuracy 0.987). With shuffled training labels the accuracy fell to 0.26, so the high result is not caused by leakage. The first test showed that the tuning gave a different answer on every run; this was fixed (see "Things to know").
+28. `scripts/08b_compare.R` (Step 10) was written and tested the same way. In the test, MOFA+ Factor 1 matched DIABLO component 1 and Factor 3 matched component 2 (correlations 0.92 to 0.98 in training, 0.88 to 0.97 in test), and almost all features kept by DIABLO were in the MOFA+ top 100.
 
 ## How the project is worked on
 
@@ -94,6 +96,9 @@ The original plan is the document "TCGA-LGG Multi-omics Mini Project: Locked Pla
 | Step 8 uses `convergence_mode = "medium"`, sets no data options by hand, and saves tables and figures | "medium" is stricter than the default and still fast. The plan only drew the plots on screen |
 | Step 8 checks the test-score formula on the training patients and compares the group separation in training and test | The plan gave the formula without a check |
 | Step 8 runs the model with two more seeds inside the script | The plan asked for this check but had no code for it |
+| Step 9 gives the seed to `tune.block.splsda()` through its `seed` argument and runs the tuning on all cores | `set.seed()` does not reach the worker processes, so the tuning result changed from run to run |
+| Step 9 adds a shuffled-label check, the accuracy of each layer alone, and saves all plots and tables | The plan asked to check for leakage if the accuracy is near 100% but had no code for it |
+| Step 10 has its own script, `08b_compare.R` | The plan gave three code lines but no script name. The script also repeats the comparison on the test patients and looks at the factors that are not about the group |
 | The project folder is `TCGA-LGG multi-omics`, not `tcga-lgg-multiomics` | The folder already existed. The RStudio project file inside it uses the planned name |
 
 ## Computer
@@ -119,6 +124,7 @@ The original plan is the document "TCGA-LGG Multi-omics Mini Project: Locked Pla
 - **The download step cannot be sped up by the CPU.** Its speed depends on the internet connection and the GDC server.
 - **MOFA2 needs Python, and sets it up by itself.** The first call of `run_mofa(use_basilisk = TRUE)` builds Python 3.12 and installs `mofapy2` in `~/.cache/R/basilisk/`. This took about 8 minutes and was done on 21 Nov 2026, so later runs start at once. On a new computer, expect that wait once.
 - **MOFA+ warns that Factors 1 and 2 follow the average level of the features.** This is expected here. IDH-mutant tumors have more methylation across the genome (G-CIMP), and Factor 1 is that pattern.
+- **In mixOmics, give the seed to the function, not to `set.seed()`.** The tuning runs on 16 worker processes, and `set.seed()` (or `RNGseed` in the BiocParallel settings) does not fix their random numbers. `tune.block.splsda(..., seed = 2026)` does.
 - **The GPU is not needed yet.** Only MOFA+ can use it, and the model here is small enough to train on the CPU in a few minutes.
 - **VS Code shows a false error on the R scripts.** Its R extension still looks in the old R 4.3 package folder. This does not affect the scripts or RStudio.
 - **The folder name has a space in it.** This has caused no problem so far. Paths inside the scripts are relative to the project folder, so they are not affected.
@@ -135,8 +141,8 @@ These come from the plan and must appear in the Discussion section.
 
 ## Next steps
 
-1. Write and run `scripts/08_diablo.R` (Step 9 of the plan). It reads `data/processed/split.rds`.
-2. Compare MOFA+ and DIABLO (Step 10). The MOFA+ scores and weights are in `data/processed/mofa_factors.rds`.
+1. Run `scripts/08_diablo.R` in RStudio (Parts 1 to 8), then `scripts/08b_compare.R` (Parts 1 to 7).
+2. Write and run `scripts/09_survival.R` (Step 11). The factor scores for training and test are in `data/processed/mofa_factors.rds`.
 3. After each step, update the status tables in this file and in `README.md`, and the progress marks in `docs/workflow.svg`.
 
 ## Where things are
