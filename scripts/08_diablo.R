@@ -249,7 +249,12 @@ dev.off()
 
 # predict() gives the model the RNA and methylation of the test patients,
 # but NOT their group. The model has to guess the group.
-pred <- predict(diablo, newdata = X_test)
+#
+# We write stats::predict(), not just predict(). The MOFA2 package has its
+# own function called predict(). If MOFA2 is still loaded from Step 8, R
+# would pick that one and stop with "unused argument (newdata = X_test)".
+# stats:: tells R exactly which one we mean.
+pred <- stats::predict(diablo, newdata = X_test)
 
 # Each layer makes its own guess. "WeightedVote" combines the two guesses;
 # the layer that fits the groups better gets more say. We use the guess
@@ -310,7 +315,7 @@ Y_shuffled <- sample(Y_train)
 
 diablo_shuffled <- block.splsda(X_train, Y_shuffled, ncomp = ncomp,
                                 keepX = tune$choice.keepX, design = design)
-pred_shuffled <- predict(diablo_shuffled, newdata = X_test)
+pred_shuffled <- stats::predict(diablo_shuffled, newdata = X_test)
 
 accuracy_shuffled <- mean(pred_shuffled$WeightedVote$centroids.dist[, 2] == Y_test)
 round(accuracy_shuffled, 3)
