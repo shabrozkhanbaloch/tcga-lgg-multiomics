@@ -1,0 +1,19 @@
+# RStudio session files
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Data is large and can be downloaded again with scripts/01_download.R
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# R objects and trained models (large, rebuilt by the scripts)
+*.rds
+*.hdf5
+
+# Temporary files written by TCGAbiolinks during downloads
+MANIFEST.txt
+*.tar.gz
