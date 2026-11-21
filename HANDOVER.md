@@ -6,7 +6,7 @@ This file is for anyone who takes over or continues this project. It says where 
 
 ## Status in one line
 
-The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7). MOFA+ is done as well (Step 8): two shared factors separate the three groups. DIABLO is done too (Step 9, test accuracy 98.7%), and so is the comparison (Step 10): both methods found the same two axes. The survival analysis is done (Step 11): Factor 1 and Factor 6 are linked to survival in training and test. The pathway analysis is done (Step 12). All analysis steps are finished. Only the report (Step 13) is left.
+The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7). MOFA+ is done as well (Step 8): two shared factors separate the three groups. DIABLO is done too (Step 9, test accuracy 98.7%), and so is the comparison (Step 10): both methods found the same two axes. The survival analysis is done (Step 11): Factor 1 and Factor 6 are linked to survival in training and test. All 13 steps of the plan are finished, and so are three add-ons: networks with Cytoscape (`11_network.R`), six publication-style figures (`12_figures.R`), and a guide to all results (`results/README.md`). The report is `report/report.md`. One thing is still open: the 14 references in the report were written from memory and must be checked against the papers.
 
 ## Progress by step
 
@@ -25,7 +25,10 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 | 10 | Compare MOFA+ and DIABLO | Done | Factor 1 matches component 1, Factor 3 matches component 2 (0.88 to 0.98). Factors 2, 4 and 6 are not about the group |
 | 11 | Survival analysis | Done | Factor 1: HR 2.24 (training), 2.31 (test), but nothing beyond the group. Factor 6: HR 0.51 and 0.48, and 0.63 and 0.67 after age, grade and group |
 | 12 | Pathway analysis | Done | Factor 1: inflammation up, methylation down (G-CIMP). Factor 3: genes on 1p and 19q down. Factor 6: cell division down |
-| 13 | IMRaD write-up | Not started | |
+| 13 | IMRaD write-up | Done, references to check | `report/report.md`, with six figures from `results/figures/main/`. The references must be checked against the papers |
+| Add-on | Networks with Cytoscape | Done | `11_network.R`. 383 links in the DIABLO network (two clusters), 694 STRING links for Factor 6. Cytoscape session saved |
+| Add-on | Publication-style figures | Done | `12_figures.R` makes six figures (PDF and PNG) in `results/figures/main/` |
+| Add-on | Guide to the results | Written | `results/README.md` explains every figure and table |
 
 ## What was done so far
 
@@ -64,6 +67,15 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 31. Step 11 was finished. The owner ran `09_survival.R`. The outputs were checked: 8 files, 120 rows in the Cox table, and all numbers the same as in the test run.
 32. `scripts/10_pathways.R` (Step 12) was written and tested with its output sent to a temporary folder. In the test, Factor 1 went up with inflammation and mesenchymal gene sets and all of its top 500 CpGs had a negative weight; Factor 3 went down with the genes on chromosome arms 1p and 19q; Factor 6 went down with the cell division gene sets (E2F targets, G2M checkpoint). The GO test on the top CpGs found terms for Factor 3 only.
 33. Step 12 was finished. The owner ran `10_pathways.R`. The outputs were checked: 6 files, and all numbers the same as in the test run. The GO test gives 3 terms for Factor 3 after a rounding fix in the script.
+34. A first draft of the IMRaD report was written (`report/report.md`), with a hand-made patient flow diagram. That diagram was later replaced by Figure 1 of `12_figures.R` (see item 41).
+35. The owner asked for a Cytoscape add-on. `scripts/11_network.R` was written. It builds two networks: the genes and CpGs chosen by DIABLO, linked by correlation, and the 80 top genes of Factor 6, linked through the STRING database. Parts 1 to 5 were tested with the output sent to a temporary folder: 383 links in the first network, in two separate clusters; 694 STRING links in the second, against 26 expected by chance. Cytoscape 3.10.5 was downloaded and unpacked to `~/cytoscape-unix-3.10.5`. Part 6, which sends the networks to Cytoscape, could not be tested, because Cytoscape was not running.
+36. The owner asked whether the figures are ready for publication. They were not: each package drew in its own style. `scripts/12_figures.R` was written. It draws the main results again as five multi-panel figures with one color set, one font and journal sizes, as PDF and PNG. It was tested the same way and all five figures were looked at.
+37. `results/README.md` was written. It explains every figure and every table for a reader who has not followed the analysis.
+38. `patchwork`, `ggrepel`, `igraph` and `RCy3` were added to `00_setup.R`, and `patchwork` and `RCy3` were installed. `renv.lock` now records 310 packages.
+39. The owner ran `11_network.R` and `12_figures.R`. The outputs were checked. Part 6 of the network script was tested against a running Cytoscape and fixed: each call now names its network, and the script waits before it saves an image. Cytoscape 3.10 needs Java 17, so Java 17 was unpacked inside the Cytoscape folder.
+40. The working plots were moved from `results/figures/` to `results/figures/working/`, and all scripts and documents were updated to the new path.
+41. Figure 1 (patient flow) is now drawn by `12_figures.R` from `results/patient_flow.csv` and the split, in the same style as the other figures. The hand-made SVG was removed, so no number in a figure is typed by hand.
+42. The owner ran `12_figures.R` again. All twelve files (six figures as PDF and PNG) were checked. Step 13 was marked as done, and everything since Step 12 was committed and pushed in one commit, as the owner had asked.
 
 ## How the project is worked on
 
@@ -111,6 +123,13 @@ The original plan is the document "TCGA-LGG Multi-omics Mini Project: Locked Pla
 | Step 12 adds a GSEA with chromosome band gene sets (MSigDB C1) for Factor 3 | The plan expected lower expression of 1p and 19q genes for the codel factor. This tests it directly |
 | Step 12 counts the direction of the top 500 CpG weights per factor | To check the plan's G-CIMP expectation with a number |
 | Step 12 calls `msigdbr(collection = "H")` | The `category` argument of the plan's code is the old name |
+| A network add-on with Cytoscape was added (`11_network.R`) | Asked for by the owner on 21 Nov 2026. It is not in the plan |
+| In the DIABLO network, a link is drawn if the correlation is 0.6 or more and it is among the three strongest links of the gene or of the CpG | The plan's circos plot uses a cut-off of 0.7 only, which gives about 2,500 links and cannot be read |
+| The STRING links are fetched from the STRING web service inside the script | It needs no extra package and no manual steps in Cytoscape. Only the 80 gene names are sent |
+| Publication-style figures were added (`12_figures.R`) and the report uses them | Asked for by the owner. The plan's six figures were single plots in package default styles |
+| The report shows Factor 1 against Factor 3, not Factor 1 against Factor 2 as the plan listed | Factors 1 and 3 are the two shared factors and show all three groups. The plot of Factor 1 against Factor 2 is still in `results/figures/working/` |
+| The report has a seventh result section and a sixth figure for the networks | For the Cytoscape add-on |
+| Figures are kept in two folders: `results/figures/working/` and `results/figures/main/` | The plan had one folder. Working plots and finished figures are kept apart, so that a reader knows which ones to look at. `00_config.R` creates the folders |
 | The project folder is `TCGA-LGG multi-omics`, not `tcga-lgg-multiomics` | The folder already existed. The RStudio project file inside it uses the planned name |
 
 ## Computer
@@ -138,6 +157,11 @@ The original plan is the document "TCGA-LGG Multi-omics Mini Project: Locked Pla
 - **MOFA+ warns that Factors 1 and 2 follow the average level of the features.** This is expected here. IDH-mutant tumors have more methylation across the genome (G-CIMP), and Factor 1 is that pattern.
 - **In mixOmics, give the seed to the function, not to `set.seed()`.** The tuning runs on 16 worker processes, and `set.seed()` (or `RNGseed` in the BiocParallel settings) does not fix their random numbers. `tune.block.splsda(..., seed = 2026)` does.
 - **MOFA2 hides `predict()`.** MOFA2 has its own function called `predict()`. If MOFA2 is loaded in the same R session, `predict(diablo, newdata = ...)` stops with "unused argument (newdata = X_test)". `08_diablo.R` uses `stats::predict()` to avoid this. The owner hit this error in Part 5 on 21 Nov 2026, because RStudio still had MOFA2 loaded from Step 8.
+- **Cytoscape needs Java 17.** This computer has Java 21, so Java 17 was unpacked inside the Cytoscape folder, and `start_cytoscape.sh` starts Cytoscape with it. `cytoscapePing()` stops with "object 'res' not found" when Cytoscape is not open or still loading.
+- **Cytoscape is in the home folder.** Start it from a terminal with `~/cytoscape-unix-3.10.5/start_cytoscape.sh` and wait until the window is loaded. Part 6 of `11_network.R` only works while Cytoscape is open. The download (`~/Cytoscape_dl/cytoscape.tar.gz`, 364 MB) can be deleted.
+- **Do not use Cytoscape from two places at once.** Two runs of Part 6 at the same time write into the same Cytoscape and spoil each other's images. This happened once on 21 Nov 2026.
+- **`12_figures.R` needs the tables of `11_network.R`.** Run Parts 1 to 5 of the network script first.
+- **The figures use the font Arial.** It is installed on this computer. On a computer without it, R falls back to another font and prints warnings.
 - **The GPU is not needed yet.** Only MOFA+ can use it, and the model here is small enough to train on the CPU in a few minutes.
 - **VS Code shows a false error on the R scripts.** Its R extension still looks in the old R 4.3 package folder. This does not affect the scripts or RStudio.
 - **The folder name has a space in it.** This has caused no problem so far. Paths inside the scripts are relative to the project folder, so they are not affected.
@@ -159,8 +183,9 @@ These come from the plan and must appear in the Discussion section.
 
 ## Next steps
 
-1. Write the IMRaD report in `report/` (Step 13). The numbers are in `README.md` and in the tables in `results/`. The limitations are listed above.
-2. Update the status tables in this file and in `README.md`, and the progress marks in `docs/workflow.svg`.
+1. Check the 14 references in `report/report.md` against the papers (year, volume, pages).
+2. Read the Discussion of the report with a critical eye. The statements about known marker genes are background knowledge, not results of this analysis.
+3. Possible follow-up work is listed in section 4.5 of the report.
 
 ## Where things are
 
@@ -171,5 +196,7 @@ These come from the plan and must appear in the Discussion section.
 | Package versions | `renv.lock` |
 | Raw data | `data/raw/` |
 | Processed data | `data/processed/` |
-| Figures | `results/figures/` |
-| Report | `report/` |
+| Figures | `results/figures/main/` (finished figures for the report) and `results/figures/working/` (one plot per result, for checking) |
+| Guide to all figures and tables | `results/README.md` |
+| Network tables and Cytoscape session | `results/network/` |
+| Report | `report/report.md` |

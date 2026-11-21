@@ -37,11 +37,11 @@
 #   results/survival_ph_check.csv     check of the Cox assumption
 #   results/survival_km_groups.csv    patients and events in the High and
 #                                     Low halves
-#   results/figures/survival_km_factor1_train.png   Kaplan-Meier, Factor 1
-#   results/figures/survival_km_factor1_test.png
-#   results/figures/survival_km_factor6_train.png   Kaplan-Meier, Factor 6
-#   results/figures/survival_km_factor6_test.png
-#   results/figures/survival_forest.png             all hazard ratios in one plot
+#   results/figures/working/survival_km_factor1_train.png   Kaplan-Meier, Factor 1
+#   results/figures/working/survival_km_factor1_test.png
+#   results/figures/working/survival_km_factor6_train.png   Kaplan-Meier, Factor 6
+#   results/figures/working/survival_km_factor6_test.png
+#   results/figures/working/survival_forest.png             all hazard ratios in one plot
 #
 # How to run:
 #   Run one part at a time. Select the lines of a part and press Ctrl+Enter.
@@ -297,13 +297,13 @@ km_plot <- function(data, group_col, time, event, title, file) {
 # (61 deaths in the High half against 25 in the Low half.)
 km_plot(df_train, "F1", "OS.years", "OS",
         "Factor 1 and overall survival (training patients)",
-        "results/figures/survival_km_factor1_train.png")
+        "results/figures/working/survival_km_factor1_train.png")
 
 # Factor 6. Expect the opposite: the Low curve (blue) falls faster.
 # (59 deaths in the Low half against 27 in the High half.)
 km_plot(df_train, "F6", "OS.years", "OS",
         "Factor 6 and overall survival (training patients)",
-        "results/figures/survival_km_factor6_train.png")
+        "results/figures/working/survival_km_factor6_train.png")
 
 
 # ---- Part 6: The honest test: the same analysis in the test patients ---------
@@ -351,11 +351,11 @@ df_test$F6 <- split_high_low(df_test$Factor6, cut_f6)
 
 km_plot(df_test, "F1", "OS.years", "OS",
         "Factor 1 and overall survival (test patients)",
-        "results/figures/survival_km_factor1_test.png")
+        "results/figures/working/survival_km_factor1_test.png")
 
 km_plot(df_test, "F6", "OS.years", "OS",
         "Factor 6 and overall survival (test patients)",
-        "results/figures/survival_km_factor6_test.png")
+        "results/figures/working/survival_km_factor6_test.png")
 
 # Patients and deaths in each half, for the report.
 km_groups <- rbind(
@@ -429,7 +429,7 @@ p_forest <- ggplot(forest_df, aes(HR, factor, color = set)) +
   theme(legend.position = "bottom")
 p_forest
 
-ggsave("results/figures/survival_forest.png", p_forest, width = 11, height = 6, dpi = 300)
+ggsave("results/figures/working/survival_forest.png", p_forest, width = 11, height = 6, dpi = 300)
 
 
 # ---- Part 9: Save the results ------------------------------------------------
@@ -460,9 +460,9 @@ write.csv(km_groups, "results/survival_km_groups.csv", row.names = FALSE)
 files <- c("results/survival_cox.csv",
            "results/survival_ph_check.csv",
            "results/survival_km_groups.csv",
-           "results/figures/survival_km_factor1_train.png",
-           "results/figures/survival_km_factor1_test.png",
-           "results/figures/survival_km_factor6_train.png",
-           "results/figures/survival_km_factor6_test.png",
-           "results/figures/survival_forest.png")
+           "results/figures/working/survival_km_factor1_train.png",
+           "results/figures/working/survival_km_factor1_test.png",
+           "results/figures/working/survival_km_factor6_train.png",
+           "results/figures/working/survival_km_factor6_test.png",
+           "results/figures/working/survival_forest.png")
 data.frame(file = files, exists = file.exists(files))

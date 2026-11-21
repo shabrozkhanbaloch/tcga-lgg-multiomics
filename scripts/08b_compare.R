@@ -35,8 +35,8 @@
 #   results/compare_correlation.csv       factors against components
 #   results/compare_feature_overlap.csv   shared top genes and CpGs
 #   results/compare_other_factors.csv     factors that are not about the group
-#   results/figures/compare_correlation.png   heatmap, factors x components
-#   results/figures/compare_scatter.png       Factor 1 against component 1,
+#   results/figures/working/compare_correlation.png   heatmap, factors x components
+#   results/figures/working/compare_scatter.png       Factor 1 against component 1,
 #                                             Factor 3 against component 2
 #
 # How to run:
@@ -160,7 +160,7 @@ p_heat <- ggplot(heat_df, aes(component, factor, fill = cor)) +
   theme(axis.text.x = element_text(angle = 30, hjust = 1))
 p_heat
 
-ggsave("results/figures/compare_correlation.png", p_heat, width = 7, height = 6, dpi = 300)
+ggsave("results/figures/working/compare_correlation.png", p_heat, width = 7, height = 6, dpi = 300)
 
 # Plot 2: the two matching pairs as scatter plots, training and test
 # patients together. Each dot is a patient.
@@ -191,7 +191,7 @@ p_scatter <- ggplot(scatter_df, aes(mofa, diablo, color = group, shape = set)) +
   theme_bw()
 p_scatter
 
-ggsave("results/figures/compare_scatter.png", p_scatter, width = 11, height = 5, dpi = 300)
+ggsave("results/figures/working/compare_scatter.png", p_scatter, width = 11, height = 5, dpi = 300)
 
 
 # ---- Part 4: Check 3: did both methods pick the same features? ---------------
@@ -301,6 +301,6 @@ files <- c("results/compare_factor_group.csv",
            "results/compare_correlation.csv",
            "results/compare_feature_overlap.csv",
            "results/compare_other_factors.csv",
-           "results/figures/compare_correlation.png",
-           "results/figures/compare_scatter.png")
+           "results/figures/working/compare_correlation.png",
+           "results/figures/working/compare_scatter.png")
 data.frame(file = files, exists = file.exists(files))

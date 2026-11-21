@@ -31,11 +31,11 @@
 #   results/diablo_selected_features.csv   the chosen genes and CpGs
 #   results/diablo_confusion_test.csv      true group against predicted group
 #   results/diablo_performance.csv         accuracy and error rates
-#   results/figures/diablo_samples.png     patients on the two components
-#   results/figures/diablo_agreement.png   RNA against methylation, component 1
-#   results/figures/diablo_loadings_c1.png chosen features of component 1
-#   results/figures/diablo_loadings_c2.png chosen features of component 2
-#   results/figures/diablo_circos.png      links between genes and CpGs
+#   results/figures/working/diablo_samples.png     patients on the two components
+#   results/figures/working/diablo_agreement.png   RNA against methylation, component 1
+#   results/figures/working/diablo_loadings_c1.png chosen features of component 1
+#   results/figures/working/diablo_loadings_c2.png chosen features of component 2
+#   results/figures/working/diablo_circos.png      links between genes and CpGs
 #
 # How to run:
 #   Run one part at a time. Select the lines of a part and press Ctrl+Enter.
@@ -198,7 +198,7 @@ var_names  <- list(RNA = gene_names, Methylation = colnames(X_train$Methylation)
 plotIndiv(diablo, legend = TRUE, ellipse = TRUE, ind.names = FALSE,
           title = "DIABLO: training patients")
 
-png("results/figures/diablo_samples.png", width = 3000, height = 1500, res = 300)
+png("results/figures/working/diablo_samples.png", width = 3000, height = 1500, res = 300)
 plotIndiv(diablo, legend = TRUE, ellipse = TRUE, ind.names = FALSE,
           title = "DIABLO: training patients")
 dev.off()
@@ -209,7 +209,7 @@ dev.off()
 # means: RNA and methylation tell the same story about these patients.
 plotDiablo(diablo, ncomp = 1)
 
-png("results/figures/diablo_agreement.png", width = 2000, height = 2000, res = 300)
+png("results/figures/working/diablo_agreement.png", width = 2000, height = 2000, res = 300)
 plotDiablo(diablo, ncomp = 1)
 dev.off()
 
@@ -225,12 +225,12 @@ round(c(component_1 = cor(diablo$variates$RNA[, 1], diablo$variates$Methylation[
 plotLoadings(diablo, comp = 1, contrib = "max", method = "median",
              name.var = var_names, size.name = 0.6)
 
-png("results/figures/diablo_loadings_c1.png", width = 3600, height = 2400, res = 300)
+png("results/figures/working/diablo_loadings_c1.png", width = 3600, height = 2400, res = 300)
 plotLoadings(diablo, comp = 1, contrib = "max", method = "median",
              name.var = var_names, size.name = 0.6)
 dev.off()
 
-png("results/figures/diablo_loadings_c2.png", width = 3600, height = 2400, res = 300)
+png("results/figures/working/diablo_loadings_c2.png", width = 3600, height = 2400, res = 300)
 plotLoadings(diablo, comp = 2, contrib = "max", method = "median",
              name.var = var_names, size.name = 0.6)
 dev.off()
@@ -240,7 +240,7 @@ dev.off()
 # (or below -0.7) are drawn.
 circosPlot(diablo, cutoff = 0.7, var.names = var_names, size.variables = 0.5)
 
-png("results/figures/diablo_circos.png", width = 2700, height = 2700, res = 300)
+png("results/figures/working/diablo_circos.png", width = 2700, height = 2700, res = 300)
 circosPlot(diablo, cutoff = 0.7, var.names = var_names, size.variables = 0.5)
 dev.off()
 
@@ -360,9 +360,9 @@ files <- c("data/processed/diablo.rds",
            "results/diablo_selected_features.csv",
            "results/diablo_confusion_test.csv",
            "results/diablo_performance.csv",
-           "results/figures/diablo_samples.png",
-           "results/figures/diablo_agreement.png",
-           "results/figures/diablo_loadings_c1.png",
-           "results/figures/diablo_loadings_c2.png",
-           "results/figures/diablo_circos.png")
+           "results/figures/working/diablo_samples.png",
+           "results/figures/working/diablo_agreement.png",
+           "results/figures/working/diablo_loadings_c1.png",
+           "results/figures/working/diablo_loadings_c2.png",
+           "results/figures/working/diablo_circos.png")
 data.frame(file = files, exists = file.exists(files))

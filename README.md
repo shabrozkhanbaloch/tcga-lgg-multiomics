@@ -60,7 +60,11 @@ TCGA-LGG multi-omics/
 │   ├── raw/                     downloaded data, never edited by hand
 │   └── processed/               cleaned data made by the scripts
 ├── results/
-│   └── figures/                 plots for the report
+│   ├── README.md                explains every figure and table
+│   ├── figures/
+│   │   ├── main/                the finished figures for the report (PDF and PNG)
+│   │   └── working/             one plot per result, as each script made it
+│   └── network/                 node and edge tables, Cytoscape session
 └── report/                      the IMRaD write-up
 ```
 
@@ -112,8 +116,12 @@ Every script starts with a header that says what it does, what it needs, and wha
 | `08b_compare.R` | 10 | Puts MOFA+ and DIABLO side by side: same axes, same features | Done |
 | `09_survival.R` | 11 | Cox regression and Kaplan-Meier, training and test, OS and PFI | Done |
 | `10_pathways.R` | 12 | GSEA on RNA (Hallmark and chromosome bands), gometh on methylation | Done |
+| `11_network.R` | Add-on | Two networks (DIABLO genes and CpGs; Factor 6 genes in STRING), sent to Cytoscape | Done |
+| `12_figures.R` | Add-on | Draws the six main figures in one publication style, from the saved tables | Done |
 
-Plan step 13 (the write-up) does not have a script. It is a document in `report/`.
+Plan step 13 (the write-up) does not have a script. It is the document `report/report.md`, which is written.
+
+**To understand the results, read `results/README.md`.** It explains every figure and every table for a reader who has not followed the analysis.
 
 ## Data sources
 
@@ -166,7 +174,7 @@ Step 4 gives a clean matrix of 16,587 genes × 515 patients. The table is saved 
 
 After VST the values are on a log-like scale, from about 5 to 23.
 
-The batch check found no sign of a plate effect. In the PCA, the first two axes explain 19.5% and 13.3% of the variance. The IDH/codel group explains 27% of PC1 and 42% of PC2, while the lab plate explains 5% and 8%. The plots are `results/figures/rna_pca_group.png` and `results/figures/rna_pca_plate.png`.
+The batch check found no sign of a plate effect. In the PCA, the first two axes explain 19.5% and 13.3% of the variance. The IDH/codel group explains 27% of PC1 and 42% of PC2, while the lab plate explains 5% and 8%. The plots are `results/figures/working/rna_pca_group.png` and `results/figures/working/rna_pca_plate.png`.
 
 ## Methylation after preprocessing
 
@@ -225,7 +233,7 @@ Step 8 trained MOFA+ with 10 factors on the 356 training patients, without any l
 
 Two factors are shared by both layers, and they are the two that know the groups. Factor 1 separates IDH-wildtype from the two IDH-mutant groups. Factor 3 separates codel from non-codel. The other factors are smaller, are mostly seen in RNA only, and are not linked to the group. No factor is linked to gender.
 
-The test patients were scored with the training weights, and the two factors separate the groups there almost as well. All ten factors came back when the model was trained again with two other seeds (`results/mofa_seed_check.csv`). The figures are in `results/figures/` and start with `mofa_`.
+The test patients were scored with the training weights, and the two factors separate the groups there almost as well. All ten factors came back when the model was trained again with two other seeds (`results/mofa_seed_check.csv`). The figures are in `results/figures/working/` and start with `mofa_`.
 
 ## DIABLO result
 
@@ -247,7 +255,7 @@ The model was then tested on the 152 test patients, which it had never seen.
 | Test accuracy, methylation only | 98.7% |
 | Test accuracy with shuffled training labels | 26.3% |
 
-The last row is a leakage check. When the training labels are mixed up at random, the model fails on the test set, as it should. So the high accuracy is not caused by test information leaking in. The figures are in `results/figures/` and start with `diablo_`.
+The last row is a leakage check. When the training labels are mixed up at random, the model fails on the test set, as it should. So the high accuracy is not caused by test information leaking in. The figures are in `results/figures/working/` and start with `diablo_`.
 
 ## MOFA+ and DIABLO side by side
 
@@ -282,7 +290,7 @@ Factor 1 and Factor 6 are the only factors with an FDR below 0.05 when tested al
 - **PFI** shows the same directions for both factors. For Factor 6 the link beyond age, grade and group is weaker for PFI (0.80 in training, 0.76 in test).
 - **The proportional hazards check fails for Factor 1** (p = 0.004). Its effect is largest in the first years, so its hazard ratio is an average over time.
 
-The Kaplan-Meier curves and the forest plot are in `results/figures/` and start with `survival_`.
+The Kaplan-Meier curves and the forest plot are in `results/figures/working/` and start with `survival_`.
 
 ## Pathway result
 
@@ -305,7 +313,7 @@ The plan expected the cell division gene sets on the IDH-wildtype side (Factor 1
 
 ## Main package versions
 
-The full list of 297 packages is in `renv.lock`. The main ones are below.
+The full list of 310 packages is in `renv.lock`. The main ones are below.
 
 | Package | Version | Used for |
 | --- | --- | --- |
@@ -322,6 +330,8 @@ The full list of 297 packages is in `renv.lock`. The main ones are below.
 | fgsea | 1.38.0 | GSEA |
 | missMethyl | 1.46.0 | Methylation pathway analysis |
 | msigdbr | 26.1.1 | Gene sets |
+| igraph, RCy3 | 2.3.4, 2.32.0 | Networks, link to Cytoscape |
+| patchwork | 1.3.2 | Multi-panel figures |
 | renv | 1.3.1 | Version locking |
 
 ## More information

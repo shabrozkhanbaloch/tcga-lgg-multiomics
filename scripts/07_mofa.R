@@ -33,11 +33,11 @@
 #                                        age and grade
 #   results/mofa_top_weights.csv         top 20 genes and CpGs per factor
 #   results/mofa_seed_check.csv          result of the check in Part 8
-#   results/figures/mofa_variance.png        variance explained
-#   results/figures/mofa_factors_group.png   factors 1 to 3, by group
-#   results/figures/mofa_scatter_f1_f2.png   factor 1 against factor 2
-#   results/figures/mofa_weights_rna_f1.png  top genes of factor 1
-#   results/figures/mofa_weights_met_f1.png  top CpGs of factor 1
+#   results/figures/working/mofa_variance.png        variance explained
+#   results/figures/working/mofa_factors_group.png   factors 1 to 3, by group
+#   results/figures/working/mofa_scatter_f1_f2.png   factor 1 against factor 2
+#   results/figures/working/mofa_weights_rna_f1.png  top genes of factor 1
+#   results/figures/working/mofa_weights_met_f1.png  top CpGs of factor 1
 #
 # How to run:
 #   Run one part at a time. Select the lines of a part and press Ctrl+Enter.
@@ -181,7 +181,7 @@ p_var <- plot_variance_explained(mofa) +
   labs(title = "MOFA+: variance explained per factor and layer")
 p_var
 
-ggsave("results/figures/mofa_variance.png", p_var, width = 6, height = 6, dpi = 300)
+ggsave("results/figures/working/mofa_variance.png", p_var, width = 6, height = 6, dpi = 300)
 
 # Check: are the factors independent of each other?
 # The plot shows the correlation between every pair of factors. Expect
@@ -233,7 +233,7 @@ p_fac <- plot_factor(mofa, factors = 1:3, color_by = "idh_group",
   labs(title = "MOFA+ factors 1 to 3 by IDH/codel group", color = "Group", fill = "Group")
 p_fac
 
-ggsave("results/figures/mofa_factors_group.png", p_fac, width = 10, height = 5, dpi = 300)
+ggsave("results/figures/working/mofa_factors_group.png", p_fac, width = 10, height = 5, dpi = 300)
 
 # Plot: factor 1 against factor 2. Each dot is a patient.
 # Expect the IDHwt patients as their own cloud on the right.
@@ -241,7 +241,7 @@ p_sc <- plot_factors(mofa, factors = c(1, 2), color_by = "idh_group", dot_size =
   labs(title = "MOFA+ factor 1 against factor 2", color = "Group", fill = "Group")
 p_sc
 
-ggsave("results/figures/mofa_scatter_f1_f2.png", p_sc, width = 8, height = 6, dpi = 300)
+ggsave("results/figures/working/mofa_scatter_f1_f2.png", p_sc, width = 8, height = 6, dpi = 300)
 
 
 # ---- Part 6: Which genes and CpGs build each factor? -------------------------
@@ -304,8 +304,8 @@ p_w_met <- plot_top_weights(mofa, view = "Methylation", factor = 1, nfeatures = 
   labs(title = "Factor 1: top 20 CpGs")
 p_w_met
 
-ggsave("results/figures/mofa_weights_rna_f1.png", p_w_rna, width = 7, height = 6, dpi = 300)
-ggsave("results/figures/mofa_weights_met_f1.png", p_w_met, width = 7, height = 6, dpi = 300)
+ggsave("results/figures/working/mofa_weights_rna_f1.png", p_w_rna, width = 7, height = 6, dpi = 300)
+ggsave("results/figures/working/mofa_weights_met_f1.png", p_w_met, width = 7, height = 6, dpi = 300)
 
 
 # ---- Part 7: Factor scores for the test patients -----------------------------
@@ -421,9 +421,9 @@ files <- c("results/mofa_train.hdf5",
            "results/mofa_factor_links.csv",
            "results/mofa_top_weights.csv",
            "results/mofa_seed_check.csv",
-           "results/figures/mofa_variance.png",
-           "results/figures/mofa_factors_group.png",
-           "results/figures/mofa_scatter_f1_f2.png",
-           "results/figures/mofa_weights_rna_f1.png",
-           "results/figures/mofa_weights_met_f1.png")
+           "results/figures/working/mofa_variance.png",
+           "results/figures/working/mofa_factors_group.png",
+           "results/figures/working/mofa_scatter_f1_f2.png",
+           "results/figures/working/mofa_weights_rna_f1.png",
+           "results/figures/working/mofa_weights_met_f1.png")
 data.frame(file = files, exists = file.exists(files))

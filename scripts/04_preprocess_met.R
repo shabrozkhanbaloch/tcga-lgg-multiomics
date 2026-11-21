@@ -19,7 +19,7 @@
 #   data/processed/met_m.rds            clean matrix of M-values: CpGs x patients
 #   data/processed/met_probe_info.rds   chromosome, position and gene per CpG
 #   results/met_probe_flow.csv          how many probes are left after each filter
-#   results/figures/met_beta_hist.png   check plot: beta values of one patient
+#   results/figures/working/met_beta_hist.png   check plot: beta values of one patient
 #
 # How to run:
 #   Run one part at a time. Select the lines of a part and press Ctrl+Enter.
@@ -158,7 +158,7 @@ p_hist <- ggplot(hist_df, aes(beta)) +
   theme_bw()
 p_hist
 
-ggsave("results/figures/met_beta_hist.png", p_hist, width = 8, height = 5, dpi = 300)
+ggsave("results/figures/working/met_beta_hist.png", p_hist, width = 8, height = 5, dpi = 300)
 
 
 # ---- Part 5: Fill in the missing values (about 2 to 5 minutes) ---------------
@@ -274,5 +274,5 @@ identical(colnames(met_m), colnames(rna_vst))
 files <- c("data/processed/met_m.rds",
            "data/processed/met_probe_info.rds",
            "results/met_probe_flow.csv",
-           "results/figures/met_beta_hist.png")
+           "results/figures/working/met_beta_hist.png")
 data.frame(file = files, exists = file.exists(files))

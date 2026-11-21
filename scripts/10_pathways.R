@@ -43,8 +43,8 @@
 #   results/pathways_gsea_position.csv    chromosome band result, Factor 3
 #   results/pathways_met_direction.csv    direction of the CpGs per factor
 #   results/pathways_gometh.csv           GO result for the top CpGs
-#   results/figures/pathways_gsea_hallmark.png   top pathways per factor
-#   results/figures/pathways_position_f3.png     chromosome bands, Factor 3
+#   results/figures/working/pathways_gsea_hallmark.png   top pathways per factor
+#   results/figures/working/pathways_position_f3.png     chromosome bands, Factor 3
 #
 # How to run:
 #   Run one part at a time. Select the lines of a part and press Ctrl+Enter.
@@ -191,7 +191,7 @@ p_hall <- ggplot(top_hall, aes(NES, label, fill = NES > 0)) +
   theme(legend.position = "bottom", axis.text.y = element_text(size = 7))
 p_hall
 
-ggsave("results/figures/pathways_gsea_hallmark.png", p_hall, width = 12, height = 7, dpi = 300)
+ggsave("results/figures/working/pathways_gsea_hallmark.png", p_hall, width = 12, height = 7, dpi = 300)
 
 
 # ---- Part 4: Factor 3 and the chromosome arms 1p and 19q ---------------------
@@ -241,7 +241,7 @@ p_pos <- ggplot(top_pos, aes(NES, pathway, fill = arm)) +
   theme_bw()
 p_pos
 
-ggsave("results/figures/pathways_position_f3.png", p_pos, width = 8, height = 6, dpi = 300)
+ggsave("results/figures/working/pathways_position_f3.png", p_pos, width = 8, height = 6, dpi = 300)
 
 
 # ---- Part 5: Methylation (the slow part, about 90 seconds) -------------------
@@ -358,6 +358,6 @@ files <- c("results/pathways_gsea_hallmark.csv",
            "results/pathways_gsea_position.csv",
            "results/pathways_met_direction.csv",
            "results/pathways_gometh.csv",
-           "results/figures/pathways_gsea_hallmark.png",
-           "results/figures/pathways_position_f3.png")
+           "results/figures/working/pathways_gsea_hallmark.png",
+           "results/figures/working/pathways_position_f3.png")
 data.frame(file = files, exists = file.exists(files))

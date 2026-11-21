@@ -38,7 +38,10 @@ install.packages(c(
   "survminer",     # nice-looking Kaplan-Meier plots
   "renv",          # locks package versions for this project
   "readxl",        # reads Excel files (for the TCGA-CDR table)
-  "msigdbr"        # gene sets for pathway analysis
+  "msigdbr",       # gene sets for pathway analysis
+  "patchwork",     # puts several plots together into one figure
+  "ggrepel",       # plot labels that do not overlap
+  "igraph"         # network math and layouts
 ))
 
 
@@ -76,7 +79,10 @@ BiocManager::install(c(
   # Pathways
   "fgsea",                 # gene set enrichment analysis (GSEA)
   "missMethyl",            # pathway analysis made for methylation data
-  "org.Hs.eg.db"           # converts between human gene ID types
+  "org.Hs.eg.db",          # converts between human gene ID types
+
+  # Networks
+  "RCy3"                   # lets R talk to the Cytoscape program
 ), update = FALSE)
 
 
@@ -106,6 +112,10 @@ library(mixOmics)
 library(fgsea)
 library(missMethyl)
 library(org.Hs.eg.db)
+library(patchwork)
+library(ggrepel)
+library(igraph)
+library(RCy3)
 
 # If you reach this line, everything is installed correctly.
 cat("All packages loaded correctly.\n")

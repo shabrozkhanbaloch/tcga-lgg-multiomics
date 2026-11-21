@@ -96,8 +96,8 @@
   <g class="dot done"><circle cx="450" cy="214" r="12"/><text x="450" y="218" class="num">10</text></g>
   <g class="dot done"><circle cx="492" cy="214" r="12"/><text x="492" y="218" class="num">11</text></g>
   <g class="dot done"><circle cx="534" cy="214" r="12"/><text x="534" y="218" class="num">12</text></g>
-  <g class="dot todo"><circle cx="576" cy="214" r="12"/><text x="576" y="218" class="num">13</text></g>
-  <text x="612" y="219" class="body">Steps 1 to 12 done · 1 step to go</text>
+  <g class="dot done"><circle cx="576" cy="214" r="12"/><text x="576" y="218" class="num">13</text></g>
+  <text x="612" y="219" class="body">All 13 steps done</text>
 
   <!-- ================= Row A: Step 2, download ================= -->
   <rect class="card" x="60" y="260" width="340" height="120" rx="16"/>
@@ -248,7 +248,7 @@
 
   <!-- ================= Row G: Step 13, report ================= -->
   <rect x="60" y="1266" width="1080" height="100" rx="16" fill="#151e33" stroke="url(#mix)" stroke-width="2"/>
-  <g class="todo"><circle cx="96" cy="1306" r="18"/><text x="96" y="1311" class="num">13</text></g>
+  <g class="done"><circle cx="96" cy="1306" r="18"/><text x="96" y="1311" class="num">13</text></g>
   <text x="126" y="1298" class="kick mixc">STEP 13 · REPORT</text>
   <text x="126" y="1321" class="title">IMRaD report</text>
   <text x="84" y="1348" class="body">Figures, limitations and package versions. Results told as biology, not just clusters.</text>

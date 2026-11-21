@@ -40,6 +40,14 @@ if (requireNamespace("data.table", quietly = TRUE)) {
 # 5) Allow slow downloads. The default limit is 60 seconds, which is too short.
 options(timeout = 3600)
 
+# 6) Make sure the output folders exist.
+#    working/  one plot per result, straight from each script. For checking.
+#    main/     the finished multi-panel figures for the report.
+#    network/  node and edge tables of the networks.
+for (folder in c("results/figures/working", "results/figures/main", "results/network")) {
+  dir.create(folder, recursive = TRUE, showWarnings = FALSE)
+}
+
 # Show which math library R is using.
 # "openblas" in the path is the fast, multi-core one.
 # "blas/libblas" is the slow, single-core one.

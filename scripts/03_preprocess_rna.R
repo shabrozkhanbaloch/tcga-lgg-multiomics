@@ -18,8 +18,8 @@
 #   data/processed/rna_vst.rds          clean matrix: genes x patients
 #   data/processed/rna_gene_info.rds    gene ID, gene name and type per gene
 #   results/rna_gene_flow.csv           how many genes are left after each filter
-#   results/figures/rna_pca_group.png   PCA colored by IDH/codel group
-#   results/figures/rna_pca_plate.png   PCA colored by lab plate (batch)
+#   results/figures/working/rna_pca_group.png   PCA colored by IDH/codel group
+#   results/figures/working/rna_pca_plate.png   PCA colored by lab plate (batch)
 #
 # How to run:
 #   Run one part at a time. Select the lines of a part and press Ctrl+Enter.
@@ -193,8 +193,8 @@ p_plate <- ggplot(pca_df, aes(PC1, PC2, color = plate)) +
 p_plate
 
 # Save both plots as image files.
-ggsave("results/figures/rna_pca_group.png", p_group, width = 8, height = 6, dpi = 300)
-ggsave("results/figures/rna_pca_plate.png", p_plate, width = 8, height = 6, dpi = 300)
+ggsave("results/figures/working/rna_pca_group.png", p_group, width = 8, height = 6, dpi = 300)
+ggsave("results/figures/working/rna_pca_plate.png", p_plate, width = 8, height = 6, dpi = 300)
 
 # A number to go with the plots: how much of PC1 and PC2 is explained by
 # group, and how much by plate? (R-squared, from 0 = nothing to 1 = all.)
@@ -219,6 +219,6 @@ round(c(
 files <- c("data/processed/rna_vst.rds",
            "data/processed/rna_gene_info.rds",
            "results/rna_gene_flow.csv",
-           "results/figures/rna_pca_group.png",
-           "results/figures/rna_pca_plate.png")
+           "results/figures/working/rna_pca_group.png",
+           "results/figures/working/rna_pca_plate.png")
 data.frame(file = files, exists = file.exists(files))
