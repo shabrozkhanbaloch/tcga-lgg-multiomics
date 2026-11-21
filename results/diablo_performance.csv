@@ -1,0 +1,8 @@
+"measure","value"
+"Test accuracy, both layers",0.987
+"Test balanced error rate (BER)",0.009
+"Test accuracy, RNA only",0.954
+"Test accuracy, Methylation only",0.987
+"Test accuracy with shuffled training labels",0.263
+"Test patients",152
+"Test patients guessed wrong",2

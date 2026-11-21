@@ -108,8 +108,8 @@ Every script starts with a header that says what it does, what it needs, and wha
 | `05_clinical.R` | 6 | Builds one clean table with group, survival, age, grade | Done |
 | `06_split_features.R` | 7 | 70/30 split, top 2,000 features and scaling from training only | Done |
 | `07_mofa.R` | 8 | MOFA+ with 10 factors, test scores from the training weights, seed check | Done |
-| `08_diablo.R` | 9 | DIABLO tuning, fit, test accuracy, and a leakage check | Written, not run yet |
-| `08b_compare.R` | 10 | Puts MOFA+ and DIABLO side by side: same axes, same features | Written, not run yet |
+| `08_diablo.R` | 9 | DIABLO tuning, fit, test accuracy, and a leakage check | Done |
+| `08b_compare.R` | 10 | Puts MOFA+ and DIABLO side by side: same axes, same features | Done |
 | `09_survival.R` | 11 | Cox regression and Kaplan-Meier, training and test | Not written |
 | `10_pathways.R` | 12 | GSEA on RNA, gometh on methylation | Not written |
 
@@ -226,6 +226,41 @@ Step 8 trained MOFA+ with 10 factors on the 356 training patients, without any l
 Two factors are shared by both layers, and they are the two that know the groups. Factor 1 separates IDH-wildtype from the two IDH-mutant groups. Factor 3 separates codel from non-codel. The other factors are smaller, are mostly seen in RNA only, and are not linked to the group. No factor is linked to gender.
 
 The test patients were scored with the training weights, and the two factors separate the groups there almost as well. All ten factors came back when the model was trained again with two other seeds (`results/mofa_seed_check.csv`). The figures are in `results/figures/` and start with `mofa_`.
+
+## DIABLO result
+
+Step 9 trained DIABLO on the 356 training patients, with the group as the label. Tuning (5-fold cross-validation, 5 repeats) chose 50 and 25 genes and 50 and 50 CpGs for components 1 and 2. The chosen features are in `results/diablo_selected_features.csv`.
+
+The model was then tested on the 152 test patients, which it had never seen.
+
+| Predicted | Actual IDHmut-codel | Actual IDHmut-non-codel | Actual IDHwt |
+| --- | --- | --- | --- |
+| IDHmut-codel | 50 | 2 | 0 |
+| IDHmut-non-codel | 0 | 72 | 0 |
+| IDHwt | 0 | 0 | 28 |
+
+| Measure | Value |
+| --- | --- |
+| Test accuracy, both layers | 98.7% (150 of 152) |
+| Test balanced error rate | 0.9% |
+| Test accuracy, RNA only | 95.4% |
+| Test accuracy, methylation only | 98.7% |
+| Test accuracy with shuffled training labels | 26.3% |
+
+The last row is a leakage check. When the training labels are mixed up at random, the model fails on the test set, as it should. So the high accuracy is not caused by test information leaking in. The figures are in `results/figures/` and start with `diablo_`.
+
+## MOFA+ and DIABLO side by side
+
+Step 10 compares the two methods. MOFA+ did not see the groups and DIABLO did, and both found the same two axes.
+
+| Pair | Correlation, training | Correlation, test | DIABLO features in the MOFA+ top 100 |
+| --- | --- | --- | --- |
+| MOFA+ Factor 1 and DIABLO component 1 (IDH-wildtype or not) | 0.94 (RNA), 0.98 (methylation) | 0.94, 0.97 | 50 of 50 genes, 42 of 50 CpGs |
+| MOFA+ Factor 3 and DIABLO component 2 (codel or not) | 0.92, 0.94 | 0.88, 0.94 | 25 of 25 genes, 50 of 50 CpGs |
+
+By chance, only 1 to 3 features would be shared.
+
+MOFA+ also found patterns that are not about the group, which DIABLO cannot show. Factor 2 explains 21.5% of the RNA layer and is not linked to the group. Factor 6 follows the tumor grade inside the groups. These factors are tested against survival in Step 11. The tables are in `results/` and start with `compare_`.
 
 ## Main package versions
 

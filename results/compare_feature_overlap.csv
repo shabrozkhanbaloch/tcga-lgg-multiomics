@@ -1,0 +1,5 @@
+"layer","mofa_factor","diablo_component","diablo_features","in_mofa_top_100","expected_by_chance"
+"RNA",1,1,50,50,2.5
+"Methylation",1,1,50,42,2.5
+"RNA",3,2,25,25,1.2
+"Methylation",3,2,50,50,2.5

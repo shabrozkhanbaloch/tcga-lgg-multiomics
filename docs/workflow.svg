@@ -92,12 +92,12 @@
   <g class="dot done"><circle cx="282" cy="214" r="12"/><text x="282" y="218" class="num">6</text></g>
   <g class="dot done"><circle cx="324" cy="214" r="12"/><text x="324" y="218" class="num">7</text></g>
   <g class="dot done"><circle cx="366" cy="214" r="12"/><text x="366" y="218" class="num">8</text></g>
-  <g class="dot todo"><circle cx="408" cy="214" r="12"/><text x="408" y="218" class="num">9</text></g>
-  <g class="dot todo"><circle cx="450" cy="214" r="12"/><text x="450" y="218" class="num">10</text></g>
+  <g class="dot done"><circle cx="408" cy="214" r="12"/><text x="408" y="218" class="num">9</text></g>
+  <g class="dot done"><circle cx="450" cy="214" r="12"/><text x="450" y="218" class="num">10</text></g>
   <g class="dot todo"><circle cx="492" cy="214" r="12"/><text x="492" y="218" class="num">11</text></g>
   <g class="dot todo"><circle cx="534" cy="214" r="12"/><text x="534" y="218" class="num">12</text></g>
   <g class="dot todo"><circle cx="576" cy="214" r="12"/><text x="576" y="218" class="num">13</text></g>
-  <text x="612" y="219" class="body">Steps 1 to 8 done · 5 steps to go</text>
+  <text x="612" y="219" class="body">Steps 1 to 10 done · 3 steps to go</text>
 
   <!-- ================= Row A: Step 2, download ================= -->
   <rect class="card" x="60" y="260" width="340" height="120" rx="16"/>
@@ -201,7 +201,7 @@
 
   <rect class="card" x="615" y="906" width="525" height="150" rx="16"/>
   <rect x="635" y="906" width="485" height="3" rx="1.5" fill="url(#mix)"/>
-  <g class="todo"><circle cx="651" cy="946" r="18"/><text x="651" y="951" class="num">9</text></g>
+  <g class="done"><circle cx="651" cy="946" r="18"/><text x="651" y="951" class="num">9</text></g>
   <text x="681" y="936" class="kick mixc">STEP 9 · WITH LABELS (SUPERVISED)</text>
   <text x="681" y="964" class="big">DIABLO</text>
   <text x="639" y="1000" class="ask">Can both layers predict the three groups?</text>
@@ -218,7 +218,7 @@
   <!-- ================= Row F: Steps 10, 11, 12, explain ================= -->
   <rect class="card" x="60" y="1096" width="340" height="130" rx="16"/>
   <rect x="80" y="1096" width="300" height="3" rx="1.5" fill="url(#mix)"/>
-  <g class="todo"><circle cx="96" cy="1136" r="18"/><text x="96" y="1141" class="num">10</text></g>
+  <g class="done"><circle cx="96" cy="1136" r="18"/><text x="96" y="1141" class="num">10</text></g>
   <text x="126" y="1128" class="kick mixc">STEP 10 · COMPARE</text>
   <text x="126" y="1151" class="title">Do the methods agree?</text>
   <text x="84" y="1183" class="body">Do MOFA+ and DIABLO point to</text>

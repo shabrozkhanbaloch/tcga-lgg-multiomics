@@ -6,7 +6,7 @@ This file is for anyone who takes over or continues this project. It says where 
 
 ## Status in one line
 
-The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7). MOFA+ is done as well (Step 8): two shared factors separate the three groups. The scripts for DIABLO (Step 9) and the comparison (Step 10) are written and tested, but the owner has not run them yet.
+The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7). MOFA+ is done as well (Step 8): two shared factors separate the three groups. DIABLO is done too (Step 9, test accuracy 98.7%), and so is the comparison (Step 10): both methods found the same two axes. The next step is the survival analysis (Step 11).
 
 ## Progress by step
 
@@ -21,8 +21,8 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 | 6 | Clean the clinical table | Done | 508 patients: IDHmut-codel 166, IDHmut-non-codel 248, IDHwt 94. 123 deaths |
 | 7 | Train/test split and top 2,000 features | Done | 356 training (116 / 174 / 66) and 152 test (50 / 74 / 28) patients. 2,000 genes and 2,000 CpGs, scaled with training numbers |
 | 8 | MOFA+ | Done | 10 factors. Factor 1 (IDH-wildtype or not) and Factor 3 (codel or not) are shared by both layers. Test scores saved in `mofa_factors.rds` |
-| 9 | DIABLO | Script ready | `08_diablo.R` is written and passed a test run (about 30 seconds) |
-| 10 | Compare MOFA+ and DIABLO | Script ready | `08b_compare.R` is written and passed a test run (a few seconds) |
+| 9 | DIABLO | Done | 150 of 152 test patients in the right group (98.7%). 26.3% with shuffled labels, so no sign of leakage |
+| 10 | Compare MOFA+ and DIABLO | Done | Factor 1 matches component 1, Factor 3 matches component 2 (0.88 to 0.98). Factors 2, 4 and 6 are not about the group |
 | 11 | Survival analysis | Not started | |
 | 12 | Pathway analysis | Not started | |
 | 13 | IMRaD write-up | Not started | |
@@ -59,6 +59,7 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 26. Step 8 was finished. The owner ran `07_mofa.R`. The outputs were checked: 11 files, factor scores for 356 training and 152 test patients with no missing values, the saved model file gives the same scores as the saved table, and all numbers are the same as in the test run.
 27. `scripts/08_diablo.R` (Step 9) was written and tested with its output sent to a temporary folder. In the test, tuning chose 50 and 25 genes and 50 and 50 CpGs, and the model put 150 of 152 test patients in the right group (accuracy 0.987). With shuffled training labels the accuracy fell to 0.26, so the high result is not caused by leakage. The first test showed that the tuning gave a different answer on every run; this was fixed (see "Things to know").
 28. `scripts/08b_compare.R` (Step 10) was written and tested the same way. In the test, MOFA+ Factor 1 matched DIABLO component 1 and Factor 3 matched component 2 (correlations 0.92 to 0.98 in training, 0.88 to 0.97 in test), and almost all features kept by DIABLO were in the MOFA+ top 100.
+29. Steps 9 and 10 were finished. The owner ran `08_diablo.R` and `08b_compare.R`. Part 5 of the DIABLO script first stopped with an error, because MOFA2 was still loaded and hides `predict()`; the script now calls `stats::predict()`. The outputs were checked: 16 files, the same patients and order as the split, and all numbers the same as in the test runs.
 
 ## How the project is worked on
 
@@ -142,8 +143,8 @@ These come from the plan and must appear in the Discussion section.
 
 ## Next steps
 
-1. Run `scripts/08_diablo.R` in RStudio (Parts 1 to 8), then `scripts/08b_compare.R` (Parts 1 to 7).
-2. Write and run `scripts/09_survival.R` (Step 11). The factor scores for training and test are in `data/processed/mofa_factors.rds`.
+1. Write and run `scripts/09_survival.R` (Step 11). The factor scores for training and test are in `data/processed/mofa_factors.rds`.
+2. Write and run `scripts/10_pathways.R` (Step 12).
 3. After each step, update the status tables in this file and in `README.md`, and the progress marks in `docs/workflow.svg`.
 
 ## Where things are
