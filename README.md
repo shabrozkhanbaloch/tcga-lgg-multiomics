@@ -110,7 +110,7 @@ Every script starts with a header that says what it does, what it needs, and wha
 | `07_mofa.R` | 8 | MOFA+ with 10 factors, test scores from the training weights, seed check | Done |
 | `08_diablo.R` | 9 | DIABLO tuning, fit, test accuracy, and a leakage check | Done |
 | `08b_compare.R` | 10 | Puts MOFA+ and DIABLO side by side: same axes, same features | Done |
-| `09_survival.R` | 11 | Cox regression and Kaplan-Meier, training and test, OS and PFI | Written, not run yet |
+| `09_survival.R` | 11 | Cox regression and Kaplan-Meier, training and test, OS and PFI | Done |
 | `10_pathways.R` | 12 | GSEA on RNA, gometh on methylation | Not written |
 
 Plan step 13 (the write-up) does not have a script. It is a document in `report/`.
@@ -261,6 +261,28 @@ Step 10 compares the two methods. MOFA+ did not see the groups and DIABLO did, a
 By chance, only 1 to 3 features would be shared.
 
 MOFA+ also found patterns that are not about the group, which DIABLO cannot show. Factor 2 explains 21.5% of the RNA layer and is not linked to the group. Factor 6 follows the tumor grade inside the groups. These factors are tested against survival in Step 11. The tables are in `results/` and start with `compare_`.
+
+## Survival result
+
+Step 11 tests every MOFA+ factor against overall survival (OS) with Cox regression. Hazard ratios are per one standard deviation of the factor. The training set has 86 deaths and the test set has 37. The full table, with all ten factors and with PFI, is `results/survival_cox.csv`.
+
+| Factor | Model | Training HR (95% CI) | Test HR (95% CI) |
+| --- | --- | --- | --- |
+| 1 | Factor alone | 2.24 (1.85 to 2.70) | 2.31 (1.64 to 3.24) |
+| 1 | With age and grade | 1.87 (1.54 to 2.27) | 1.90 (1.31 to 2.75) |
+| 1 | With age, grade and group | 2.18 (1.14 to 4.20) | 0.86 (0.33 to 2.22) |
+| 6 | Factor alone | 0.51 (0.41 to 0.62) | 0.48 (0.35 to 0.66) |
+| 6 | With age and grade | 0.61 (0.49 to 0.77) | 0.59 (0.41 to 0.85) |
+| 6 | With age, grade and group | 0.63 (0.50 to 0.81) | 0.67 (0.47 to 0.95) |
+
+Factor 1 and Factor 6 are the only factors with an FDR below 0.05 when tested alone, and both come back in the test patients.
+
+- **Factor 1** (IDH-wildtype or not) is strongly linked to worse survival. Once the IDH/codel group is in the model, it adds nothing in the test set. It carries the same information as the group.
+- **Factor 6** is linked to better survival and is not about the group. It keeps its link after age, grade and group are taken into account, with the same size in training and test. In the test set alone this is not firm (p = 0.026, FDR 0.22), because there are only 37 deaths.
+- **PFI** shows the same directions for both factors. For Factor 6 the link beyond age, grade and group is weaker for PFI (0.80 in training, 0.76 in test).
+- **The proportional hazards check fails for Factor 1** (p = 0.004). Its effect is largest in the first years, so its hazard ratio is an average over time.
+
+The Kaplan-Meier curves and the forest plot are in `results/figures/` and start with `survival_`.
 
 ## Main package versions
 

@@ -6,7 +6,7 @@ This file is for anyone who takes over or continues this project. It says where 
 
 ## Status in one line
 
-The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7). MOFA+ is done as well (Step 8): two shared factors separate the three groups. DIABLO is done too (Step 9, test accuracy 98.7%), and so is the comparison (Step 10): both methods found the same two axes. The script for the survival analysis (Step 11) is written and tested, but the owner has not run it yet.
+The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7). MOFA+ is done as well (Step 8): two shared factors separate the three groups. DIABLO is done too (Step 9, test accuracy 98.7%), and so is the comparison (Step 10): both methods found the same two axes. The survival analysis is done (Step 11): Factor 1 and Factor 6 are linked to survival in training and test. The next step is the pathway analysis (Step 12).
 
 ## Progress by step
 
@@ -23,7 +23,7 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 | 8 | MOFA+ | Done | 10 factors. Factor 1 (IDH-wildtype or not) and Factor 3 (codel or not) are shared by both layers. Test scores saved in `mofa_factors.rds` |
 | 9 | DIABLO | Done | 150 of 152 test patients in the right group (98.7%). 26.3% with shuffled labels, so no sign of leakage |
 | 10 | Compare MOFA+ and DIABLO | Done | Factor 1 matches component 1, Factor 3 matches component 2 (0.88 to 0.98). Factors 2, 4 and 6 are not about the group |
-| 11 | Survival analysis | Script ready | `09_survival.R` is written and passed a test run (about 10 seconds) |
+| 11 | Survival analysis | Done | Factor 1: HR 2.24 (training), 2.31 (test), but nothing beyond the group. Factor 6: HR 0.51 and 0.48, and 0.63 and 0.67 after age, grade and group |
 | 12 | Pathway analysis | Not started | |
 | 13 | IMRaD write-up | Not started | |
 
@@ -61,6 +61,7 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 28. `scripts/08b_compare.R` (Step 10) was written and tested the same way. In the test, MOFA+ Factor 1 matched DIABLO component 1 and Factor 3 matched component 2 (correlations 0.92 to 0.98 in training, 0.88 to 0.97 in test), and almost all features kept by DIABLO were in the MOFA+ top 100.
 29. Steps 9 and 10 were finished. The owner ran `08_diablo.R` and `08b_compare.R`. Part 5 of the DIABLO script first stopped with an error, because MOFA2 was still loaded and hides `predict()`; the script now calls `stats::predict()`. The outputs were checked: 16 files, the same patients and order as the split, and all numbers the same as in the test runs.
 30. `scripts/09_survival.R` (Step 11) was written and tested with its output sent to a temporary folder. In the test, Factor 1 and Factor 6 were linked to overall survival in training (hazard ratio 2.24 and 0.51 per standard deviation) and in test (2.31 and 0.48). With age, grade and group in the model, Factor 6 kept its link (0.63 in training, 0.67 in test) and Factor 1 did not (0.86 in test). The proportional hazards check failed for Factor 1 (p = 0.004).
+31. Step 11 was finished. The owner ran `09_survival.R`. The outputs were checked: 8 files, 120 rows in the Cox table, and all numbers the same as in the test run.
 
 ## How the project is worked on
 

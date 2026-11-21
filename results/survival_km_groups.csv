@@ -1,0 +1,9 @@
+"set","factor","half","patients","deaths"
+"train","Factor1","Low",178,25
+"train","Factor1","High",178,61
+"train","Factor6","Low",178,59
+"train","Factor6","High",178,27
+"test","Factor1","Low",60,12
+"test","Factor1","High",92,25
+"test","Factor6","Low",77,25
+"test","Factor6","High",75,12

@@ -1,0 +1,9 @@
+"model","term","chisq","df","p"
+"Factor1 + age + grade","Factor1",8.53,1,0.0035
+"Factor1 + age + grade","age",2.25,1,0.13
+"Factor1 + age + grade","grade",1.53,1,0.22
+"Factor1 + age + grade","GLOBAL",11.83,3,0.008
+"Factor6 + age + grade","Factor6",0.01,1,0.94
+"Factor6 + age + grade","age",6.12,1,0.013
+"Factor6 + age + grade","grade",0.04,1,0.84
+"Factor6 + age + grade","GLOBAL",6.19,3,0.1

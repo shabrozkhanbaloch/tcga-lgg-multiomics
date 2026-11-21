@@ -1,0 +1,121 @@
+"endpoint","set","model","factor","HR","lower","upper","p","FDR"
+"OS","train","factor alone","Factor1",2.236,1.85,2.703,9.02e-17,9.02e-16
+"OS","train","factor alone","Factor2",0.763,0.6,0.971,0.028,0.0842
+"OS","train","factor alone","Factor3",1.241,1.017,1.514,0.0337,0.0842
+"OS","train","factor alone","Factor4",1.159,0.941,1.427,0.166,0.237
+"OS","train","factor alone","Factor5",1.076,0.862,1.342,0.518,0.647
+"OS","train","factor alone","Factor6",0.506,0.414,0.619,3.48e-11,1.74e-10
+"OS","train","factor alone","Factor7",1.038,0.839,1.285,0.729,0.809
+"OS","train","factor alone","Factor8",1.166,0.952,1.428,0.138,0.23
+"OS","train","factor alone","Factor9",0.801,0.637,1.006,0.0559,0.112
+"OS","train","factor alone","Factor10",1.018,0.814,1.272,0.877,0.877
+"OS","train","+ age + grade","Factor1",1.87,1.538,2.273,3.51e-10,3.51e-09
+"OS","train","+ age + grade","Factor2",0.727,0.559,0.944,0.0168,0.0559
+"OS","train","+ age + grade","Factor3",0.841,0.671,1.054,0.133,0.266
+"OS","train","+ age + grade","Factor4",0.906,0.732,1.123,0.368,0.461
+"OS","train","+ age + grade","Factor5",1.117,0.897,1.389,0.323,0.461
+"OS","train","+ age + grade","Factor6",0.615,0.488,0.774,3.65e-05,0.000182
+"OS","train","+ age + grade","Factor7",1.014,0.821,1.25,0.9,0.9
+"OS","train","+ age + grade","Factor8",1.152,0.945,1.402,0.161,0.268
+"OS","train","+ age + grade","Factor9",0.778,0.619,0.977,0.0307,0.0768
+"OS","train","+ age + grade","Factor10",0.939,0.747,1.181,0.592,0.657
+"OS","train","+ age + grade + group","Factor1",2.184,1.136,4.198,0.0191,0.0654
+"OS","train","+ age + grade + group","Factor2",0.854,0.657,1.11,0.238,0.397
+"OS","train","+ age + grade + group","Factor3",1.861,1.076,3.219,0.0262,0.0654
+"OS","train","+ age + grade + group","Factor4",0.959,0.795,1.156,0.66,0.733
+"OS","train","+ age + grade + group","Factor5",1.098,0.88,1.37,0.408,0.51
+"OS","train","+ age + grade + group","Factor6",0.632,0.495,0.808,0.000243,0.00243
+"OS","train","+ age + grade + group","Factor7",1.002,0.828,1.213,0.982,0.982
+"OS","train","+ age + grade + group","Factor8",1.168,0.969,1.41,0.104,0.207
+"OS","train","+ age + grade + group","Factor9",0.764,0.607,0.963,0.0227,0.0654
+"OS","train","+ age + grade + group","Factor10",0.888,0.699,1.128,0.329,0.47
+"OS","test","factor alone","Factor1",2.306,1.641,3.24,1.49e-06,1.49e-05
+"OS","test","factor alone","Factor2",0.611,0.425,0.88,0.00803,0.0268
+"OS","test","factor alone","Factor3",0.882,0.617,1.261,0.492,0.547
+"OS","test","factor alone","Factor4",0.863,0.58,1.285,0.468,0.547
+"OS","test","factor alone","Factor5",0.801,0.563,1.141,0.219,0.365
+"OS","test","factor alone","Factor6",0.48,0.348,0.661,7.27e-06,3.63e-05
+"OS","test","factor alone","Factor7",1.127,0.82,1.549,0.463,0.547
+"OS","test","factor alone","Factor8",1.016,0.714,1.444,0.931,0.931
+"OS","test","factor alone","Factor9",0.701,0.492,0.997,0.0481,0.12
+"OS","test","factor alone","Factor10",1.303,0.961,1.766,0.0885,0.177
+"OS","test","+ age + grade","Factor1",1.899,1.312,2.747,0.000667,0.00667
+"OS","test","+ age + grade","Factor2",0.677,0.471,0.973,0.035,0.0875
+"OS","test","+ age + grade","Factor3",0.687,0.443,1.065,0.0932,0.186
+"OS","test","+ age + grade","Factor4",0.887,0.611,1.287,0.527,0.585
+"OS","test","+ age + grade","Factor5",0.859,0.597,1.235,0.411,0.555
+"OS","test","+ age + grade","Factor6",0.592,0.413,0.85,0.00444,0.0222
+"OS","test","+ age + grade","Factor7",1.12,0.838,1.496,0.444,0.555
+"OS","test","+ age + grade","Factor8",1.091,0.77,1.547,0.623,0.623
+"OS","test","+ age + grade","Factor9",0.663,0.463,0.949,0.0247,0.0823
+"OS","test","+ age + grade","Factor10",1.238,0.895,1.714,0.197,0.328
+"OS","test","+ age + grade + group","Factor1",0.858,0.332,2.22,0.752,0.924
+"OS","test","+ age + grade + group","Factor2",0.853,0.62,1.175,0.331,0.473
+"OS","test","+ age + grade + group","Factor3",1.821,0.694,4.781,0.224,0.473
+"OS","test","+ age + grade + group","Factor4",0.809,0.547,1.197,0.289,0.473
+"OS","test","+ age + grade + group","Factor5",0.821,0.577,1.168,0.272,0.473
+"OS","test","+ age + grade + group","Factor6",0.668,0.469,0.952,0.0255,0.222
+"OS","test","+ age + grade + group","Factor7",1.013,0.781,1.314,0.924,0.924
+"OS","test","+ age + grade + group","Factor8",1.028,0.684,1.547,0.894,0.924
+"OS","test","+ age + grade + group","Factor9",0.699,0.493,0.991,0.0444,0.222
+"OS","test","+ age + grade + group","Factor10",1.243,0.888,1.739,0.204,0.473
+"PFI","train","factor alone","Factor1",2.021,1.723,2.371,5.76e-18,5.76e-17
+"PFI","train","factor alone","Factor2",0.849,0.704,1.025,0.0877,0.219
+"PFI","train","factor alone","Factor3",0.961,0.814,1.134,0.637,0.796
+"PFI","train","factor alone","Factor4",1.113,0.927,1.336,0.253,0.505
+"PFI","train","factor alone","Factor5",1.031,0.862,1.234,0.735,0.817
+"PFI","train","factor alone","Factor6",0.638,0.535,0.761,5.64e-07,2.82e-06
+"PFI","train","factor alone","Factor7",1.014,0.845,1.216,0.884,0.884
+"PFI","train","factor alone","Factor8",1.085,0.916,1.285,0.343,0.571
+"PFI","train","factor alone","Factor9",0.846,0.707,1.014,0.0698,0.219
+"PFI","train","factor alone","Factor10",1.056,0.889,1.253,0.537,0.766
+"PFI","train","+ age + grade","Factor1",1.857,1.576,2.187,1.33e-13,1.33e-12
+"PFI","train","+ age + grade","Factor2",0.838,0.689,1.02,0.0777,0.155
+"PFI","train","+ age + grade","Factor3",0.75,0.622,0.906,0.00283,0.00943
+"PFI","train","+ age + grade","Factor4",1.029,0.856,1.238,0.76,0.844
+"PFI","train","+ age + grade","Factor5",1.042,0.873,1.244,0.649,0.844
+"PFI","train","+ age + grade","Factor6",0.687,0.566,0.834,0.000151,0.000754
+"PFI","train","+ age + grade","Factor7",0.996,0.831,1.193,0.966,0.966
+"PFI","train","+ age + grade","Factor8",1.084,0.913,1.287,0.358,0.597
+"PFI","train","+ age + grade","Factor9",0.82,0.685,0.981,0.0303,0.0757
+"PFI","train","+ age + grade","Factor10",1.034,0.87,1.23,0.702,0.844
+"PFI","train","+ age + grade + group","Factor1",1.2,0.686,2.101,0.523,0.872
+"PFI","train","+ age + grade + group","Factor2",0.995,0.829,1.193,0.955,0.955
+"PFI","train","+ age + grade + group","Factor3",1.018,0.634,1.634,0.941,0.955
+"PFI","train","+ age + grade + group","Factor4",1.103,0.941,1.293,0.226,0.566
+"PFI","train","+ age + grade + group","Factor5",0.968,0.812,1.154,0.718,0.898
+"PFI","train","+ age + grade + group","Factor6",0.802,0.653,0.986,0.036,0.233
+"PFI","train","+ age + grade + group","Factor7",0.916,0.771,1.088,0.316,0.632
+"PFI","train","+ age + grade + group","Factor8",1.156,0.984,1.36,0.0786,0.262
+"PFI","train","+ age + grade + group","Factor9",0.839,0.705,0.997,0.0466,0.233
+"PFI","train","+ age + grade + group","Factor10",1.045,0.878,1.243,0.622,0.888
+"PFI","test","factor alone","Factor1",1.854,1.445,2.378,1.18e-06,1.18e-05
+"PFI","test","factor alone","Factor2",0.623,0.472,0.823,0.000858,0.00429
+"PFI","test","factor alone","Factor3",1.012,0.785,1.305,0.926,0.937
+"PFI","test","factor alone","Factor4",0.988,0.739,1.321,0.937,0.937
+"PFI","test","factor alone","Factor5",0.813,0.616,1.072,0.142,0.356
+"PFI","test","factor alone","Factor6",0.701,0.548,0.896,0.0046,0.0153
+"PFI","test","factor alone","Factor7",1.049,0.818,1.345,0.705,0.937
+"PFI","test","factor alone","Factor8",1.073,0.814,1.414,0.617,0.937
+"PFI","test","factor alone","Factor9",0.954,0.739,1.231,0.718,0.937
+"PFI","test","factor alone","Factor10",0.975,0.769,1.236,0.832,0.937
+"PFI","test","+ age + grade","Factor1",1.776,1.358,2.323,2.75e-05,0.000275
+"PFI","test","+ age + grade","Factor2",0.649,0.49,0.86,0.00263,0.0131
+"PFI","test","+ age + grade","Factor3",0.957,0.713,1.283,0.768,0.818
+"PFI","test","+ age + grade","Factor4",0.967,0.725,1.29,0.818,0.818
+"PFI","test","+ age + grade","Factor5",0.835,0.635,1.099,0.199,0.497
+"PFI","test","+ age + grade","Factor6",0.752,0.559,1.013,0.0607,0.202
+"PFI","test","+ age + grade","Factor7",1.043,0.815,1.334,0.741,0.818
+"PFI","test","+ age + grade","Factor8",1.083,0.829,1.415,0.56,0.818
+"PFI","test","+ age + grade","Factor9",0.956,0.739,1.238,0.735,0.818
+"PFI","test","+ age + grade","Factor10",0.933,0.729,1.195,0.585,0.818
+"PFI","test","+ age + grade + group","Factor1",0.707,0.349,1.432,0.336,0.672
+"PFI","test","+ age + grade + group","Factor2",0.691,0.534,0.895,0.00511,0.0511
+"PFI","test","+ age + grade + group","Factor3",1.04,0.516,2.096,0.913,0.934
+"PFI","test","+ age + grade + group","Factor4",0.883,0.659,1.183,0.405,0.676
+"PFI","test","+ age + grade + group","Factor5",0.925,0.707,1.211,0.571,0.816
+"PFI","test","+ age + grade + group","Factor6",0.762,0.555,1.045,0.092,0.46
+"PFI","test","+ age + grade + group","Factor7",0.867,0.677,1.11,0.257,0.642
+"PFI","test","+ age + grade + group","Factor8",1.212,0.886,1.66,0.229,0.642
+"PFI","test","+ age + grade + group","Factor9",0.966,0.756,1.233,0.779,0.934
+"PFI","test","+ age + grade + group","Factor10",0.99,0.774,1.266,0.934,0.934
