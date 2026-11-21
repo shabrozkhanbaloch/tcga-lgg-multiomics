@@ -107,7 +107,7 @@ Every script starts with a header that says what it does, what it needs, and wha
 | `04_preprocess_met.R` | 5 | Probe filters, KNN imputation, M-values | Done |
 | `05_clinical.R` | 6 | Builds one clean table with group, survival, age, grade | Done |
 | `06_split_features.R` | 7 | 70/30 split, top 2,000 features and scaling from training only | Done |
-| `07_mofa.R` | 8 | MOFA+ with 10 factors | Not written |
+| `07_mofa.R` | 8 | MOFA+ with 10 factors, test scores from the training weights, seed check | Written, not run yet |
 | `08_diablo.R` | 9 | DIABLO tuning, fit, and test accuracy | Not written |
 | `09_survival.R` | 11 | Cox regression and Kaplan-Meier, training and test | Not written |
 | `10_pathways.R` | 12 | GSEA on RNA, gometh on methylation | Not written |

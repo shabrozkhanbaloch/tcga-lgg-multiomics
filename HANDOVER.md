@@ -6,7 +6,7 @@ This file is for anyone who takes over or continues this project. It says where 
 
 ## Status in one line
 
-The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7 are done). The next step is MOFA+ (Step 8).
+The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7 are done). The script for Step 8 (MOFA+) is written and tested, but the owner has not run it yet.
 
 ## Progress by step
 
@@ -20,7 +20,7 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 | 5 | Methylation preprocessing | Done | 399,449 CpGs × 515 patients, M-values, no missing values |
 | 6 | Clean the clinical table | Done | 508 patients: IDHmut-codel 166, IDHmut-non-codel 248, IDHwt 94. 123 deaths |
 | 7 | Train/test split and top 2,000 features | Done | 356 training (116 / 174 / 66) and 152 test (50 / 74 / 28) patients. 2,000 genes and 2,000 CpGs, scaled with training numbers |
-| 8 | MOFA+ | Not started | |
+| 8 | MOFA+ | Script ready | `07_mofa.R` is written and passed a test run (about 2 minutes) |
 | 9 | DIABLO | Not started | |
 | 10 | Compare MOFA+ and DIABLO | Not started | |
 | 11 | Survival analysis | Not started | |
@@ -55,6 +55,7 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 22. Step 6 was finished. The owner ran `05_clinical.R`. The outputs were checked: 508 patients, no duplicates, all present in both data layers. One patient with the grade "[Discrepancy]" has the grade set to missing.
 23. `scripts/06_split_features.R` (Step 7) was written and tested with its output sent to a temporary folder. The first test showed that 11 chrY genes and 89 chrX genes were among the top 2,000 RNA genes. The owner decided to leave chrX and chrY genes out of the RNA feature selection (see "Changes from the original plan"). After that change, no selected feature in either layer is linked to gender (largest R-squared 0.04).
 24. Step 7 was finished. The owner ran `06_split_features.R`. The outputs were checked: 356 training and 152 test patients with no overlap, the same split when it is built again from seed 2026, 2,000 features per layer with none on chrX or chrY, training means of 0 and sds of 1, and no missing values.
+25. `scripts/07_mofa.R` (Step 8) was written and tested with its output sent to a temporary folder. The Python part of MOFA2 was set up on this computer during the test (see "Things to know"). In the test, Factor 1 and Factor 3 were shared by both layers and separated the groups (R-squared 0.90 and 0.83 in training, 0.84 and 0.83 in test), and all ten factors came back with two other seeds.
 
 ## How the project is worked on
 
@@ -89,6 +90,9 @@ The original plan is the document "TCGA-LGG Multi-omics Mini Project: Locked Pla
 | Step 5 repairs false zeros after KNN imputation | `impute.knn()` filled 1,552 of 943,694 missing cells with exactly 0. They are replaced with the average of the probe. Details are in "Things to know" |
 | Step 5 saves a probe table, a probe count table, and the beta histogram | The plan only drew the histogram on screen |
 | Step 4 saves the PCA plots, a gene count table, and adds an R-squared number to the batch check | The plan only drew the plot on screen. With 19 plates, colors alone are hard to judge, so a number is added |
+| Step 8 uses `convergence_mode = "medium"`, sets no data options by hand, and saves tables and figures | "medium" is stricter than the default and still fast. The plan only drew the plots on screen |
+| Step 8 checks the test-score formula on the training patients and compares the group separation in training and test | The plan gave the formula without a check |
+| Step 8 runs the model with two more seeds inside the script | The plan asked for this check but had no code for it |
 | The project folder is `TCGA-LGG multi-omics`, not `tcga-lgg-multiomics` | The folder already existed. The RStudio project file inside it uses the planned name |
 
 ## Computer
@@ -112,6 +116,8 @@ The original plan is the document "TCGA-LGG Multi-omics Mini Project: Locked Pla
 - **Three patients have no IDH/codel group.** They stay in the data after Step 3 and are removed in Step 6.
 - **`df.rds`, `results.rds`, and `MANIFEST.txt` in the project folder** were written by TCGAbiolinks during the download. They are not used by the scripts and are not in git.
 - **The download step cannot be sped up by the CPU.** Its speed depends on the internet connection and the GDC server.
+- **MOFA2 needs Python, and sets it up by itself.** The first call of `run_mofa(use_basilisk = TRUE)` builds Python 3.12 and installs `mofapy2` in `~/.cache/R/basilisk/`. This took about 8 minutes and was done on 21 Nov 2026, so later runs start at once. On a new computer, expect that wait once.
+- **MOFA+ warns that Factors 1 and 2 follow the average level of the features.** This is expected here. IDH-mutant tumors have more methylation across the genome (G-CIMP), and Factor 1 is that pattern.
 - **The GPU is not needed yet.** Only MOFA+ can use it, and the model here is small enough to train on the CPU in a few minutes.
 - **VS Code shows a false error on the R scripts.** Its R extension still looks in the old R 4.3 package folder. This does not affect the scripts or RStudio.
 - **The folder name has a space in it.** This has caused no problem so far. Paths inside the scripts are relative to the project folder, so they are not affected.
@@ -128,7 +134,7 @@ These come from the plan and must appear in the Discussion section.
 
 ## Next steps
 
-1. Write and run `scripts/07_mofa.R` (Step 8 of the plan). It reads `data/processed/split.rds`.
+1. Run `scripts/07_mofa.R` in RStudio (Parts 1 to 10). It reads `data/processed/split.rds`.
 2. Write and run `scripts/08_diablo.R` (Step 9).
 3. After each step, update the status tables in this file and in `README.md`, and the progress marks in `docs/workflow.svg`.
 
