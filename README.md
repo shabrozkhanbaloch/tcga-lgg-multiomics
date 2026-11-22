@@ -4,6 +4,15 @@ This project joins two kinds of data from the same brain tumor patients, RNA-seq
 
 All code is in R and is run step by step in RStudio.
 
+## Authors
+
+| Author | GitHub | Role |
+| --- | --- | --- |
+| Shabroz Baloch | [@shabrozkhanbaloch](https://github.com/shabrozkhanbaloch) | Analysis, code and report |
+| Muhammad Aammar Tufail | [@AammarTufail](https://github.com/AammarTufail) | Teaching and guidance |
+
+To cite this project, use the "Cite this repository" button on GitHub. It reads the file `CITATION.cff`.
+
 ## The question
 
 > In lower grade glioma, what patterns are shared between RNA and methylation, do these patterns separate the IDH/codel groups, and are they linked to survival?
@@ -51,6 +60,7 @@ These choices are fixed for the whole project.
 TCGA-LGG multi-omics/
 ├── README.md                    this file
 ├── HANDOVER.md                  current status and how to continue the work
+├── CITATION.cff                 the authors and how to cite this project
 ├── tcga-lgg-multiomics.Rproj    open this file to start RStudio in the project
 ├── renv.lock                    exact version of every R package
 ├── renv/                        private package library for this project

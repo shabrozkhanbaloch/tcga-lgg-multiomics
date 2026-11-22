@@ -1,0 +1,21 @@
+# This file tells GitHub how to cite this project.
+# GitHub reads it and shows a "Cite this repository" button on the repo page.
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+type: software
+title: "Shared RNA and methylation patterns in lower grade glioma: a multi-omics analysis of TCGA-LGG"
+authors:
+  - family-names: "Baloch"
+    given-names: "Shabroz"
+    alias: "shabrozkhanbaloch"
+  - family-names: "Tufail"
+    given-names: "Muhammad Aammar"
+    alias: "AammarTufail"
+repository-code: "https://github.com/shabrozkhanbaloch/tcga-lgg-multiomics"
+date-released: "2026-11-22"
+keywords:
+  - "multi-omics"
+  - "lower grade glioma"
+  - "TCGA"
+  - "MOFA+"
+  - "DIABLO"

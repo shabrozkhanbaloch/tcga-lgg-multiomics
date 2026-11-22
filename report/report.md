@@ -1,5 +1,7 @@
 # Shared RNA and methylation patterns in lower grade glioma: a multi-omics analysis of TCGA-LGG
 
+**Shabroz Baloch and Muhammad Aammar Tufail**
+
 21 November 2026
 
 ## Summary
