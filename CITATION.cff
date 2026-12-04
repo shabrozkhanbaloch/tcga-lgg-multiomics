@@ -1,9 +1,12 @@
 # This file tells GitHub how to cite this project.
 # GitHub reads it and shows a "Cite this repository" button on the repo page.
 cff-version: 1.2.0
-message: "If you use this project, please cite it as below."
+message: "If you use this code, please cite it as below. Please also cite the processed data (see references)."
 type: software
 title: "Shared RNA and methylation patterns in lower grade glioma: a multi-omics analysis of TCGA-LGG"
+version: "1.0.0"
+date-released: "2026-12-04"
+license: MIT
 authors:
   - family-names: "Baloch"
     given-names: "Shabroz Khan"
@@ -11,15 +14,24 @@ authors:
   - family-names: "Tufail"
     given-names: "Muhammad Aammar"
     alias: "AammarTufail"
+    affiliation: "Codanics"
 repository-code: "https://github.com/shabrozkhanbaloch/tcga-lgg-multiomics"
-identifiers:
-  - type: doi
-    value: "10.5281/zenodo.24845847"
-    description: "The processed data on Zenodo"
-date-released: "2026-11-22"
 keywords:
   - "multi-omics"
   - "lower grade glioma"
   - "TCGA"
   - "MOFA+"
   - "DIABLO"
+references:
+  - type: data
+    title: "Processed data for \"Shared RNA and methylation patterns in lower grade glioma: a multi-omics analysis of TCGA-LGG\""
+    authors:
+      - family-names: "Baloch"
+        given-names: "Shabroz Khan"
+      - family-names: "Tufail"
+        given-names: "Muhammad Aammar"
+    doi: "10.5281/zenodo.24845847"
+    publisher:
+      name: "Zenodo"
+    year: 2026
+    version: "1.0.0"

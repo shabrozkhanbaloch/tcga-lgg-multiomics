@@ -63,6 +63,7 @@ TCGA-LGG multi-omics/
 ├── README.md                    this file
 ├── HANDOVER.md                  current status and how to continue the work
 ├── CITATION.cff                 the authors and how to cite this project
+├── .zenodo.json                 what Zenodo writes about the code when it archives a release
 ├── LICENSE                      the licence of the code (MIT)
 ├── zenodo/                      the Zenodo data record: files to upload, and the upload guide
 ├── tcga-lgg-multiomics.Rproj    open this file to start RStudio in the project
