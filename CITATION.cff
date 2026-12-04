@@ -6,7 +6,7 @@ type: software
 title: "Shared RNA and methylation patterns in lower grade glioma: a multi-omics analysis of TCGA-LGG"
 authors:
   - family-names: "Baloch"
-    given-names: "Shabroz"
+    given-names: "Shabroz Khan"
     alias: "shabrozkhanbaloch"
   - family-names: "Tufail"
     given-names: "Muhammad Aammar"

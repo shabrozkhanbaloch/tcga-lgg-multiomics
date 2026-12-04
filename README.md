@@ -8,7 +8,7 @@ All code is in R and is run step by step in RStudio.
 
 | Author | GitHub | Role |
 | --- | --- | --- |
-| Shabroz Baloch | [@shabrozkhanbaloch](https://github.com/shabrozkhanbaloch) | Analysis, code and report |
+| Shabroz Khan Baloch | [@shabrozkhanbaloch](https://github.com/shabrozkhanbaloch) | Analysis, code and report |
 | Muhammad Aammar Tufail | [@AammarTufail](https://github.com/AammarTufail) | Teaching and guidance |
 
 To cite this project, use the "Cite this repository" button on GitHub. It reads the file `CITATION.cff`.
@@ -61,6 +61,8 @@ TCGA-LGG multi-omics/
 ├── README.md                    this file
 ├── HANDOVER.md                  current status and how to continue the work
 ├── CITATION.cff                 the authors and how to cite this project
+├── LICENSE                      the licence of the code (MIT)
+├── zenodo/                      the Zenodo data record: files to upload, and the upload guide
 ├── tcga-lgg-multiomics.Rproj    open this file to start RStudio in the project
 ├── renv.lock                    exact version of every R package
 ├── renv/                        private package library for this project
@@ -107,6 +109,28 @@ sudo apt install r-base-dev libcurl4-openssl-dev libssl-dev libxml2-dev \
 
 Each script is split into parts. Select the lines of one part and press Ctrl+Enter. After each part there are check lines that say which result to expect.
 
+## Run the analysis again from the processed data
+
+There are two ways to run this project.
+
+| Way | Start at | What you need |
+| --- | --- | --- |
+| Short way | `06_split_features.R` | The processed data from Zenodo (2.7 GB) |
+| Full way | `01_download.R` | The raw data from the GDC (11 GB, a long download) |
+
+The short way gives the same data to everyone, so it is the best way to check the results.
+
+1. Do steps 1 and 2 of "How to start" above.
+2. Download the six input files from the Zenodo record (DOI: to be added after the upload) and put them into `data/processed/`. They are `rna_vst.rds`, `met_m.rds`, `meta.rds`, `rna_gene_info.rds`, `met_probe_info.rds` and `rna_matched.rds`.
+3. Check the files: copy `MD5SUMS.txt` from the Zenodo record into the same folder and run `md5sum -c --ignore-missing MD5SUMS.txt` there in a terminal. The six input files should say "OK".
+4. Run the scripts `06` to `12` in number order.
+
+Part 6 of `11_network.R` needs the program Cytoscape. It only makes two extra pictures and can be left out. All tables and all main figures are made without it.
+
+The same steps, with more detail and with ways to check the results, are in `zenodo/upload/README.md`. That file is also the README of the Zenodo record.
+
+The folder `zenodo/upload/` holds the text files of the Zenodo record: its README, the checksums, and `gdc_manifest.tsv`, the list of all 1,068 raw GDC files (data release 46.0) that the processed data was made from. The data files of the record are in the same folder on the owner's computer, but they are too large for git. `zenodo/UPLOAD_GUIDE.md` says how to upload the record.
+
 ## Scripts
 
 Every script starts with a header that says what it does, what it needs, and what it produces.
@@ -142,6 +166,8 @@ Plan step 13 (the write-up) does not have a script. It is the document `report/r
 | Clinical table | GDC | `GDCquery_clinic()` |
 | IDH/codel groups | TCGA glioma subtype table | `TCGAquery_subtype("lgg")` |
 | Survival (TCGA-CDR) | Liu et al. 2018, *Cell*, Supplementary Table S1 | Direct download from the GDC in `01_download.R` |
+
+The data was downloaded on 21 November 2026 from GDC data release 46.0 (released 10 August 2026).
 
 The data is public and has no access restrictions. Raw data is not edited by hand. Every change is made by a script, so the whole analysis can be run again from the start.
 
@@ -419,6 +445,10 @@ This project stands on free and open tools. Thanks to the people who build and m
 | References | [Crossref](https://www.crossref.org) | Checking the references of the report |
 
 The papers behind the main methods are cited in `report/report.md`. The exact version of every package is in `renv.lock`.
+
+## Licence
+
+The code is shared under the MIT licence (see `LICENSE`). The documents, figures and processed data are shared under the Creative Commons Attribution 4.0 licence (CC BY 4.0).
 
 ## More information
 

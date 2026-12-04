@@ -1,12 +1,14 @@
 # Project Handover
 
-Last updated: 21 November 2026
+Last updated: 4 December 2026
 
 This file is for anyone who takes over or continues this project. It says where the work stands, what was decided, and what to do next. Read `README.md` first for the project goal and folder layout.
 
 ## Status in one line
 
 The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7). MOFA+ is done as well (Step 8): two shared factors separate the three groups. DIABLO is done too (Step 9, test accuracy 98.7%), and so is the comparison (Step 10): both methods found the same two axes. The survival analysis is done (Step 11): Factor 1 and Factor 6 are linked to survival in training and test. All 13 steps of the plan are finished, and so are three add-ons: networks with Cytoscape (`11_network.R`), six publication-style figures (`12_figures.R`), and a guide to all results (`results/README.md`). The report is `report/report.md`. The 14 references in the report were checked against the Crossref database on 21 Nov 2026.
+
+**Open work (4 Dec 2026): sharing the project.** The repository was made public on 4 December 2026, with the licence and the instructions for running the analysis again from the processed data. The data record for Zenodo is ready in `zenodo/upload/` but is not uploaded yet, so the project has no DOI of its own yet. See "Next steps".
 
 ## Progress by step
 
@@ -80,6 +82,10 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 44. The figures were embedded in `README.md` and in `results/README.md`, which before only named the files. The documents were rendered with the GitHub markdown service to check that the images appear.
 45. An Acknowledgements section was added to `README.md` and to the report: thanks to the owner's teacher, Dr Aammar Tufail of Codanics, and his one-year course Bioinformatics Ka Chilla (40 topics); the standard TCGA data statement; the public data resources; and every tool used, in the order of the work. The tool list was checked against the `library()` and `::` calls in the scripts.
 46. Muhammad Aammar Tufail (GitHub: `AammarTufail`) was added as co-author. An Authors table was added to `README.md`, the author line was added under the title of the report, and a `CITATION.cff` file was added so that GitHub shows a "Cite this repository" button. The commit of this change names him with a `Co-authored-by` line, which puts him in the contributors list of the repository. To give him access to the private repository, the owner must invite him under Settings, Collaborators.
+47. The data record for Zenodo was prepared in the folder `zenodo/`: six input files and three result files (2.7 GB, copies from `data/processed/`), a README for the record, `MD5SUMS.txt`, and `gdc_manifest.tsv`. The manifest lists all 1,068 raw GDC files (data release 46.0) with ID, md5 and size; it was built from the downloaded files, and its checksums agree with the ones the GDC gave. A `LICENSE` file (MIT) and a README section "Run the analysis again from the processed data" were added. The `.rds` files in `zenodo/` are not in git (the `*.rds` rule); the text files are.
+48. The short way was tested on 27 November 2026. A fresh clone of the repository got only the six input files, and the scripts `06` to `12` were run from the shell (without Part 6 of `11_network.R`, which needs Cytoscape). It took 7 minutes. All 32 result tables came out the same as the saved ones, byte for byte. The MOFA+ scores and the DIABLO scores agree to 13 decimal places, and all 152 test predictions are the same. Three pictures differ in small details (the place of jittered points and of labels), because that placement is random. Limits of this test: it ran on the same computer with the packages already installed, so `renv::restore()` on a new computer was not tested.
+49. On 29 November 2026 the Zenodo folder was put in order. The 12 files to upload are now in `zenodo/upload/`, so that "upload everything in this folder" is the whole rule. The README of the record was rewritten: which files a reader needs, how to run the analysis again step by step (what to install, where to put the files, which scripts in which order, how long each takes), and three ways to check the results. Every command and R snippet in it was run. A new file `zenodo/UPLOAD_GUIDE.md` (not uploaded) tells the owner what to upload, what not, and what to enter in each field of the Zenodo form, with text to copy. The field names were checked against the Zenodo help pages; the help pages do not cover "Related works", "Version" and "Languages", so those names are from memory.
+50. On 4 December 2026 the owner's name was written in full, "Shabroz Khan Baloch", as on the owner's LUAD record on Zenodo, in `README.md`, `CITATION.cff`, `LICENSE`, the report and the Zenodo README. The co-author gave permission to make the repository public. Before that, the whole git history was checked: no passwords, tokens or keys, no personal email address (every commit uses the GitHub noreply address), and no data files. All changes since 22 November were committed, pushed, and the repository was made public. The DOI the owner first gave (10.5281/zenodo.24509337) belongs to the LUAD project, not to this one.
 
 ## How the project is worked on
 
@@ -91,7 +97,7 @@ These are the working rules agreed for this project.
 - **Everything is documented.** When a step is finished, the status tables in this file and in `README.md` are updated, and so is the workflow diagram `docs/workflow.svg`. A comment at the top of that file explains how to change the progress marks.
 - **Raw data is never edited by hand.** All changes are made by scripts.
 - **Work is saved in git.** Scripts, documents, and `renv.lock` are committed. Data files (`data/`, `*.rds`, `*.hdf5`) are not, because they are large and the scripts can rebuild them. The rules are in `.gitignore`.
-- **The repository is on GitHub.** It is private: `https://github.com/shabrozkhanbaloch/tcga-lgg-multiomics`. After each finished step, the work is committed and pushed to the `main` branch.
+- **The repository is on GitHub.** It was private until 4 December 2026 and is public now: `https://github.com/shabrozkhanbaloch/tcga-lgg-multiomics`. After each finished step, the work is committed and pushed to the `main` branch.
 
 ## Changes from the original plan
 
@@ -186,6 +192,33 @@ These come from the plan and must appear in the Discussion section.
 - The results are associations, not causes.
 
 ## Next steps
+
+### Sharing the project (started on 27 November 2026, not finished)
+
+The plan is the same as for the owner's LUAD project: the processed data goes to Zenodo, the code stays on GitHub, and a reader clones the code, downloads the data, and runs the scripts `06` to `12`. The scripts need no change for this; the test in log item 48 used the code as it is on GitHub.
+
+What is done:
+
+- The repository is public (4 December 2026), with `LICENSE` (MIT) and the README section "Run the analysis again from the processed data".
+- The folder `zenodo/upload/` holds the 12 files to upload (2.7 GB): six input files, three result files, `README.md`, `MD5SUMS.txt`, `gdc_manifest.tsv`. Only the text files are in git.
+- The short way was tested in a fresh clone and gave the same tables (log item 48).
+
+What is left, in this order:
+
+1. **Upload the data to Zenodo (the owner does this, with their own account).** Follow `zenodo/UPLOAD_GUIDE.md`. It says what to upload and what to enter in each field.
+2. **Reserve the DOI before publishing** (Step 3 of the guide) and write it into `zenodo/upload/README.md` (the line with `10.5281/zenodo.XXXXXXX`) before that file is uploaded for the last time. After publishing, write the DOI into `README.md` (the text now says "DOI: to be added after the upload"), `CITATION.cff`, the report and this file, add a DOI badge to `README.md`, then commit and push. Treat the files of a published record as final; a real change needs a new version.
+3. **Give the code a DOI too.** The owner connects Zenodo to GitHub once (on Zenodo: the GitHub page of the account settings, then switch this repository on). Then a release `v1.0.0` is made on GitHub, and Zenodo archives it as a record of type "Software" with its own DOI. Link the data record and the code record to each other under "Related works".
+4. **The LUAD project.** Its data record is 10.5281/zenodo.24509337 (24 November 2026). Its code should get its own Zenodo record in the same way as in point 3.
+
+Optional improvements:
+
+- `renv::status()` reports one small difference: the lock file has KernSmooth 2.23-22, the library has 2.23-27. Run `renv::snapshot()` to bring the lock file up to date. No result depends on it.
+- `11_network.R` stops with an error at Part 6 when it is run from a terminal and Cytoscape is not open. Everything needed is saved before that, and the README of the record says so. The script could skip Part 6 by itself when Cytoscape is not found.
+- Test `renv::restore()` on a second computer. The test so far used the packages that were already installed.
+- Fix the random placement in three pictures (`geom_jitter` in `12_figures.R`, label placement in `11_network.R` and `07_mofa.R`) with a seed, so that the pictures also come out the same on every run. The numbers are not affected.
+- The files `df.rds` and `results.rds` in the project root (made on 21 November) are not read by any script and are not in git. Check what they are before deleting them. `MANIFEST.txt` there is the last download list written by TCGAbiolinks (33 files only); the full list is `zenodo/gdc_manifest.tsv`.
+
+### The report
 
 1. Read the Discussion of the report with a critical eye. The statements about known marker genes are background knowledge, not results of this analysis, and have no reference yet.
 2. Possible follow-up work is listed in section 4.5 of the report.
