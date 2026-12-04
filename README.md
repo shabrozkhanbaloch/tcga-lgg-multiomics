@@ -1,5 +1,7 @@
 # TCGA-LGG Multi-omics Mini Project
 
+[![Data DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24845847.svg)](https://doi.org/10.5281/zenodo.24845847)
+
 This project joins two kinds of data from the same brain tumor patients, RNA-seq and DNA methylation, and asks what patterns they share. It uses public data from TCGA lower grade glioma (LGG).
 
 All code is in R and is run step by step in RStudio.
@@ -121,7 +123,7 @@ There are two ways to run this project.
 The short way gives the same data to everyone, so it is the best way to check the results.
 
 1. Do steps 1 and 2 of "How to start" above.
-2. Download the six input files from the Zenodo record (DOI: to be added after the upload) and put them into `data/processed/`. They are `rna_vst.rds`, `met_m.rds`, `meta.rds`, `rna_gene_info.rds`, `met_probe_info.rds` and `rna_matched.rds`.
+2. Download the six input files from the Zenodo record [10.5281/zenodo.24845847](https://doi.org/10.5281/zenodo.24845847) and put them into `data/processed/`. They are `rna_vst.rds`, `met_m.rds`, `meta.rds`, `rna_gene_info.rds`, `met_probe_info.rds` and `rna_matched.rds`.
 3. Check the files: copy `MD5SUMS.txt` from the Zenodo record into the same folder and run `md5sum -c --ignore-missing MD5SUMS.txt` there in a terminal. The six input files should say "OK".
 4. Run the scripts `06` to `12` in number order.
 

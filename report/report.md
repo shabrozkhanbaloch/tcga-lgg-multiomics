@@ -317,6 +317,10 @@ The results agree with the TCGA analyses of lower grade glioma, which found that
 3. Test whether Factor 6 predicts survival better than *MKI67* alone. The two are correlated (r = −0.46), so the factor carries more than this one marker, but whether the extra part matters for survival was not tested.
 4. Look for CpGs that lie in the promoter of the genes they are linked to, to find direct links between methylation and expression.
 
+## Data and code availability
+
+The processed data are on Zenodo: https://doi.org/10.5281/zenodo.24845847. The code is on GitHub: https://github.com/shabrozkhanbaloch/tcga-lgg-multiomics. With the two, the analysis can be run again from the feature selection to the final figures; the README of the Zenodo record gives the steps. The raw data are open access at the Genomic Data Commons (project TCGA-LGG, data release 46.0).
+
 ## Acknowledgements
 
 Special thanks to my teacher, Dr Aammar Tufail, who runs Codanics (https://codanics.com). I learned bioinformatics in his one-year course Bioinformatics Ka Chilla, which covers 40 topics, and the skills used in this project come from that course.

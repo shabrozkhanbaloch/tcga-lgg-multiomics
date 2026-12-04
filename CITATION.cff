@@ -12,6 +12,10 @@ authors:
     given-names: "Muhammad Aammar"
     alias: "AammarTufail"
 repository-code: "https://github.com/shabrozkhanbaloch/tcga-lgg-multiomics"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24845847"
+    description: "The processed data on Zenodo"
 date-released: "2026-11-22"
 keywords:
   - "multi-omics"

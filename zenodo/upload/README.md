@@ -2,7 +2,7 @@
 
 Shabroz Khan Baloch and Muhammad Aammar Tufail
 
-- DOI of this record: 10.5281/zenodo.XXXXXXX
+- DOI of this record: 10.5281/zenodo.24845847
 - Code: https://github.com/shabrozkhanbaloch/tcga-lgg-multiomics
 
 This record holds the processed data of the project. With these files and the code, you can run the analysis again on your own computer, from the feature selection to the final figures. You do not need to download or clean the raw data.
