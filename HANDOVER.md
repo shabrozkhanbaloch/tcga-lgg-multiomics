@@ -1,6 +1,6 @@
 # Project Handover
 
-Last updated: 4 December 2026
+Last updated: 5 December 2026
 
 This file is for anyone who takes over or continues this project. It says where the work stands, what was decided, and what to do next. Read `README.md` first for the project goal and folder layout.
 
@@ -8,7 +8,7 @@ This file is for anyone who takes over or continues this project. It says where 
 
 The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7). MOFA+ is done as well (Step 8): two shared factors separate the three groups. DIABLO is done too (Step 9, test accuracy 98.7%), and so is the comparison (Step 10): both methods found the same two axes. The survival analysis is done (Step 11): Factor 1 and Factor 6 are linked to survival in training and test. All 13 steps of the plan are finished, and so are three add-ons: networks with Cytoscape (`11_network.R`), six publication-style figures (`12_figures.R`), and a guide to all results (`results/README.md`). The report is `report/report.md`. The 14 references in the report were checked against the Crossref database on 21 Nov 2026.
 
-**Sharing the project (4 Dec 2026).** The repository is public, and the processed data is published on Zenodo: https://doi.org/10.5281/zenodo.24845847. What is still open is a DOI for the code (see "Next steps").
+**Sharing the project (5 Dec 2026).** The repository is public, and the processed data is published on Zenodo: https://doi.org/10.5281/zenodo.24845847. The GitHub release `v1.0.0` exists, but Zenodo has not archived it, so the code has no DOI yet. The reason is that the Zenodo webhook is missing on the repository (log item 54). See "Next steps", point 3.
 
 ## Progress by step
 
@@ -89,6 +89,7 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 51. The owner reserved the DOI of the data record on Zenodo: 10.5281/zenodo.24845847. It was written into `zenodo/upload/README.md` (to be uploaded again before publishing), into `README.md` (with a DOI badge), `CITATION.cff`, and a new section "Data and code availability" in the report.
 52. The data record was published on Zenodo on 4 December 2026: https://doi.org/10.5281/zenodo.24845847, version 1.0.0, open access, CC BY 4.0. Creators: Shabroz Khan Baloch, and Muhammad Aammar Tufail with the role Supervisor (affiliation Codanics). Related works: "Is supplemented by" the GitHub repository, "Is derived from" the GDC project TCGA-LGG. The record was checked through the Zenodo API after publishing: the DOI opens the record, and the md5 of all 12 files matches the files in `zenodo/upload/`.
 53. On 4 December 2026 the owner switched on this repository in the GitHub page of Zenodo. A file `.zenodo.json` was added; Zenodo reads it when it archives a GitHub release (type software, both authors, MIT licence, keywords, and the link "Is supplement to" the data record). `CITATION.cff` was brought up to date: version 1.0.0, MIT licence, and the data record moved from `identifiers` (which would have said that the code has the data DOI) to `references`. Then the release `v1.0.0` was made on GitHub.
+54. Zenodo did not archive the release `v1.0.0`. A search of Zenodo for 10 minutes found no software record linked to this repository or to the data DOI. (One record with the same repository name was found, but it belongs to another GitHub user and has nothing to do with this project.) The list of webhooks of the repository on GitHub is empty: when a repository is switched on in Zenodo, Zenodo adds a webhook, and without it Zenodo never hears of a release. Likely cause: the Zenodo list of repositories was out of date, because the repository was private until the same day.
 
 ## How the project is worked on
 
@@ -210,7 +211,14 @@ What is left, in this order:
 
 1. **Done: the data record is published** (10.5281/zenodo.24845847, log item 52). Its files are final; a real change needs a new version on Zenodo. The metadata (title, description, keywords) can still be edited. The keyword "DNA methylation" is missing there and could be added.
 2. **Done: the DOI is in `README.md` (badge), `CITATION.cff`, the report and the Zenodo README.**
-3. **Code DOI: the release `v1.0.0` is made (log item 53).** When Zenodo has archived it, write the code DOI into `README.md` (a second badge), `CITATION.cff` (`identifiers`), the report, and the related works of the data record on Zenodo ("Is supplemented by", the code DOI). For a later code version, make a new GitHub release; Zenodo then makes a new version of the code record by itself.
+3. **Code DOI: not done yet (log items 53 and 54).** Do these steps in order:
+   1. The owner opens the GitHub page of Zenodo, clicks **Sync now**, waits a minute, finds `shabrozkhanbaloch/tcga-lgg-multiomics` (not the LUAD repository) and switches it on. If it already shows on, switch it off and on again.
+   2. Check that the webhook is there: `gh api repos/shabrozkhanbaloch/tcga-lgg-multiomics/hooks` must list a hook whose URL points to zenodo.org.
+   3. Delete the release `v1.0.0` on GitHub (keep the tag) and create it again with the same tag, title and notes (`gh release delete v1.0.0 --yes`, then `gh release create v1.0.0 ...`; the notes are on the release page now, copy them first with `gh release view v1.0.0`). Zenodo reacts only to a release that is published after the switch is on.
+   4. Find the new record: search Zenodo for software records whose related works contain `shabrozkhanbaloch`. Check title, both authors, MIT licence and the link to the data record (all come from `.zenodo.json`).
+   5. Write the code DOI into `README.md` (a second badge), `CITATION.cff` (`identifiers`), the report (section "Data and code availability"), and this file. Then commit and push.
+   6. The owner edits the data record on Zenodo and adds a related work: "Is supplemented by", the code DOI, resource type Software. Then publishes the change (only the metadata changes, not the files).
+   For a later code version, make a new GitHub release; Zenodo then makes a new version of the code record by itself.
 4. **The LUAD project.** Its data record is 10.5281/zenodo.24509337 (24 November 2026). Its code should get its own Zenodo record in the same way as in point 3.
 
 Optional improvements:
