@@ -10,9 +10,9 @@
 
 **Methods.** RNA-seq and 450k methylation data of 508 TCGA-LGG patients were split into a training set (356) and a test set (152). The 2,000 most variable genes and CpGs were chosen from the training set. MOFA+ (unsupervised) and DIABLO (supervised) were trained on the training set. Factors were tested against survival with Cox regression and explained with gene set enrichment analysis.
 
-**Results.** MOFA+ found two factors shared by both layers. Without seeing any labels, they separated the three IDH/codel groups: Factor 1 split IDH-wildtype from IDH-mutant tumors, and Factor 3 split codel from non-codel tumors. DIABLO found the same two axes and put 150 of 152 test patients in the right group (98.7%). Factor 1 was linked to worse survival, but not beyond what the group already tells. A third factor, Factor 6, was not about the group. It marked tumors with less cell division and was linked to better survival in training (hazard ratio 0.51) and in test (0.48).
+**Results.** MOFA+ found two factors shared by both layers. Without seeing any labels, they separated the three IDH/codel groups: Factor 1 split IDH-wildtype from IDH-mutant tumors, and Factor 3 split codel from non-codel tumors. DIABLO found the same two axes and put 150 of 152 test patients in the right group (98.7%). Factor 1 was linked to worse survival, but the data could not separate it from the group, because the two carry nearly the same information. A third factor, Factor 6, was not about the group. High scores went with less cell division, and with better survival in training (hazard ratio 0.51) and in test (0.48). After adjusting for age, grade and group, the hazard ratios were 0.63 and 0.67; in the test set alone this was not significant after correction for the ten factors (FDR 0.22).
 
-**Conclusion.** The largest patterns shared by RNA and methylation in LGG are the IDH mutation and the 1p/19q codeletion. An unsupervised method finds them on its own, and it also finds a cell division pattern that the group labels do not describe.
+**Conclusion.** The largest patterns shared by RNA and methylation in LGG are the IDH mutation and the 1p/19q codeletion. An unsupervised method finds them on its own, and it also finds a cell division pattern that the group labels do not describe. Whether this pattern predicts survival beyond the known factors needs confirmation in other data.
 
 ## 1. Introduction
 
@@ -20,7 +20,7 @@ Lower grade gliomas (LGG) are brain tumors of WHO grade 2 and 3. They grow more 
 
 Two DNA changes explain much of this difference and are now part of the diagnosis [1, 2].
 
-- **IDH mutation.** Tumors with a mutation in the gene *IDH1* or *IDH2* have a better outlook than tumors without one (IDH-wildtype). The mutant enzyme makes a molecule that blocks the removal of methyl marks from DNA. As a result, IDH-mutant tumors gain methylation at thousands of CpG sites. This pattern is called G-CIMP [3].
+- **IDH mutation.** Tumors with a mutation in the gene *IDH1* or *IDH2* have a better outlook than tumors without one (IDH-wildtype). The mutant enzyme makes a molecule that blocks the removal of methyl marks from DNA. As a result, IDH-mutant tumors gain methylation at thousands of CpG sites. This pattern is called the glioma CpG island methylator phenotype (G-CIMP) [3].
 - **1p/19q codeletion.** Some IDH-mutant tumors have also lost one copy of the short arm of chromosome 1 (1p) and of the long arm of chromosome 19 (19q). These "codel" tumors have the best outlook.
 
 Together they give three groups: IDH-mutant codel, IDH-mutant non-codel, and IDH-wildtype.
@@ -66,7 +66,7 @@ Three steps were applied to the raw counts.
 2. Genes with 10 or more reads in at least 10% of the patients were kept (16,587).
 3. The counts were normalized and variance-stabilized with `vst()` from DESeq2 [6].
 
-Batch effects were checked with a principal component analysis, colored by the laboratory plate (19 plates, taken from the sample barcode).
+Batch effects were checked with a principal component analysis, colored by the laboratory plate (19 plates, taken from the sample barcode). For the first two components, the share explained by the group and by the plate was measured as the R² of a linear model.
 
 ### 2.4 Methylation preprocessing
 
@@ -75,7 +75,7 @@ Five steps were applied to the beta values.
 1. CpG probes were kept (names starting with "cg": 482,421 of 485,577).
 2. Probes with missing values in more than 20% of the patients were removed (408,743 left). The GDC pipeline sets unreliable values to missing, so this step removes probes on SNPs, cross-reactive probes, and probes with weak signal.
 3. Probes on chromosomes X and Y were removed (399,449 left), using the hg38 positions stored with the data.
-4. The remaining missing values (0.46%) were filled in with k-nearest-neighbor imputation (`impute.knn()`, k = 10). The function filled 1,552 of 943,694 cells, in 106 probes, with exactly 0. These cells were replaced with the mean of their probe.
+4. The remaining missing values (0.46%, or 943,694 cells) were filled in with k-nearest-neighbor imputation (`impute.knn()`, k = 10). Of these cells, 1,552 (in 106 probes) came back as exactly 0; they were replaced with the mean of their probe.
 5. Beta values were limited to the range 0.001 to 0.999 and converted to M-values, M = log2(beta / (1 − beta)).
 
 ### 2.5 Training and test sets, feature selection, scaling
@@ -86,7 +86,7 @@ Features were chosen from the training patients only: the 2,000 genes and the 2,
 
 ### 2.6 MOFA+
 
-MOFA+ [7] was run with the MOFA2 package on the training patients, with two views (RNA and methylation), 10 factors, Gaussian likelihoods, convergence mode "medium", and no extra scaling of the views.
+MOFA+ [7] was run with the MOFA2 package on the training patients, with two views (RNA and methylation), 10 factors, Gaussian likelihoods, convergence mode "medium", and no extra scaling of the views. A factor was called shared if it explained at least 1% of the variance in both layers, and RNA-only or methylation-only if it reached 1% in one layer only.
 
 MOFA+ has no function to score new patients. Factor scores of the test patients were computed from the training weights by least squares: Z = X′W(W′W)⁻¹, where W holds the weights of all 4,000 features and X the scaled test data. The formula was checked on the training patients.
 
@@ -104,9 +104,9 @@ The two methods were compared in three ways: the link of each MOFA+ factor with 
 
 ### 2.8 Survival and pathway analysis
 
-**Survival.** The main endpoint was overall survival (OS); the progression-free interval (PFI) was used as a check. Each of the ten factors was scaled to standard deviation 1 (with training numbers) and tested with Cox regression in three models: the factor alone; with age and grade; and with age, grade and IDH/codel group. P values were corrected over the ten factors with the Benjamini-Hochberg method (FDR). The proportional hazards assumption was tested with `cox.zph()`. For Kaplan-Meier curves, patients were split at the median factor score of the training set. Every analysis was repeated in the test patients with the training weights, the training scaling and the training cut-off.
+**Survival.** The main endpoint was overall survival (OS); the progression-free interval (PFI) was used as a check. Each of the ten factors was scaled to standard deviation 1 (with training numbers) and tested with Cox regression in three models: the factor alone; with age and grade; and with age, grade and IDH/codel group. P values were corrected over the ten factors with the Benjamini-Hochberg method (FDR). Hazard ratios (HR) are given per one standard deviation of the factor. The proportional hazards assumption was tested with `cox.zph()`. The median follow-up was estimated with the reverse Kaplan-Meier method. For Kaplan-Meier curves, patients were split at the median factor score of the training set. Every analysis was repeated in the test patients with the training weights, the training scaling and the training cut-off.
 
-**Pathways.** All 16,585 uniquely named genes that passed the expression filter were ranked by their correlation with a factor across the training patients. Gene set enrichment analysis (GSEA) was run with fgsea [10] on the 50 Hallmark gene sets of MSigDB [11], and for Factor 3 also on the chromosome band gene sets (MSigDB collection C1). For methylation, the 500 CpGs with the largest weights of a factor were tested for Gene Ontology terms with `gometh()` from missMethyl [12], against all 399,449 CpGs as background.
+**Pathways.** All 16,585 uniquely named genes that passed the expression filter were ranked by their correlation with a factor across the training patients. Gene set enrichment analysis (GSEA) was run with fgsea [10] on the 50 Hallmark gene sets of MSigDB [11], and for Factor 3 also on the chromosome band gene sets (MSigDB collection C1). The result for each gene set is a normalized enrichment score (NES): positive when the genes of the set go up with the factor, negative when they go down. For Factor 6, the Pearson correlation of the score with the expression of the cell division marker *MKI67* was also measured, in all patients and inside each group, and the share of the score explained by grade inside the groups was measured as the gain in R² when grade was added to a linear model that already held the group. For methylation, the 500 CpGs with the largest weights of a factor were tested for Gene Ontology terms with `gometh()` from missMethyl [12], against all 399,449 CpGs as background.
 
 **Networks.** Two networks were built. The first joins the genes and CpGs chosen by DIABLO: a gene and a CpG were linked if their correlation across the training patients was 0.6 or more in absolute value and the link was among the three strongest of that gene or of that CpG. The second takes the 80 genes with the largest Factor 6 weights and links them with protein associations from the STRING database (version 12.5, combined score 0.7 or more) [13]; STRING's own test was used to compare the number of links with the number expected for a random gene set of the same size. Both networks were laid out with a force-directed layout and can be opened in Cytoscape [14].
 
@@ -131,7 +131,7 @@ The two methods were compared in three ways: the link of each MOFA+ factor with 
 
 ### 3.1 Patients and data
 
-The final set had 508 patients (Figure 1, Table 1). The median age was 41 years (range 14 to 87), and 281 patients (55%) were male. There were 123 deaths and 190 progression events. The median follow-up time was 2.3 years.
+The final set had 508 patients (Figure 1, Table 1). The median age was 41 years (range 14 to 87), and 281 patients (55%) were male. There were 123 deaths and 190 progression events. The median follow-up time was 2.3 years (reverse Kaplan-Meier).
 
 ![Figure 1](../results/figures/main/Figure1_patient_flow.png)
 
@@ -152,13 +152,13 @@ After preprocessing, the RNA matrix had 16,587 genes and the methylation matrix 
 
 ### 3.2 MOFA+ found two factors shared by both layers
 
-The ten factors together explained 63.8% of the variance in the RNA layer and 59.4% in the methylation layer (Figure 2a).
+The ten factors together explained 63.8% of the variance in the RNA layer and 59.4% in the methylation layer (Figure 2a). The values of single factors can add up to more than these totals, because MOFA+ does not force the factors to be uncorrelated.
 
 Two factors explained at least 1% of the variance in both layers. Factor 1 explained 13.3% of RNA and 49.0% of methylation. Factor 3 explained 6.4% and 5.9%. Seven factors were seen in RNA only; the largest, Factor 2, explained 21.5% of RNA and 0.3% of methylation. One factor (Factor 8) was seen in methylation only.
 
-The IDH/codel group explained 90% of Factor 1 and 83% of Factor 3, and less than 10% of every other factor (Figure 2c, Table 2). IDH-wildtype tumors had high Factor 1 scores, and both IDH-mutant groups had low scores (Figure 2b). Codel tumors had high Factor 3 scores, and non-codel tumors had low scores. No factor was linked to sex (R² at most 0.01).
+The IDH/codel group explained 90% of Factor 1 and 83% of Factor 3, and less than 10% of every other factor (Kruskal-Wallis p = 3.5 × 10⁻³⁸ and 8.1 × 10⁻⁶² for Factors 1 and 3; Figure 2c, Table 2). IDH-wildtype tumors had high Factor 1 scores, and both IDH-mutant groups had low scores (Figure 2b). Codel tumors had high Factor 3 scores, and non-codel tumors had low scores. The genes and CpGs with the largest weights of the two factors showed the same split by group (Figure 2d). No factor was linked to sex (R² at most 0.01).
 
-In the test patients, scored with the training weights, the group explained 84% of Factor 1 and 83% of Factor 3. All ten factors were found again with both other seeds (correlation 1.00 after rounding).
+In the test patients, scored with the training weights, the group explained 84% of Factor 1 and 83% of Factor 3. All ten factors were found again with both other seeds (every correlation 1.00 at two decimals).
 
 ![Figure 2](../results/figures/main/Figure2_mofa.png)
 
@@ -203,7 +203,7 @@ In the test set, 150 of 152 patients were put in the right group (accuracy 98.7%
 
 Factor 1 followed DIABLO component 1, and Factor 3 followed component 2, in the training and in the test patients (Figure 3d, e; Table 4). All other factors had correlations below 0.4 with both components in training.
 
-Almost every feature kept by DIABLO was among the 100 features with the largest weights of the matching MOFA+ factor. By chance, 1 to 3 would be expected. The genes chosen by both methods for the first axis included *AQP5*, *RBP1*, *EMP3*, *PDPN*, *CHI3L1* and *IGFBP2*.
+Almost every feature kept by DIABLO was among the 100 features with the largest weights of the matching MOFA+ factor. By chance, 1 to 3 would be expected. The genes chosen by both methods for the first axis included *AQP5*, *RBP1*, *EMP3*, *PDPN*, *CHI3L1* and *IGFBP2*. The features with the largest loadings on component 1 are shown in Figure 3f.
 
 **Table 4. Agreement between MOFA+ factors and DIABLO components.**
 
@@ -214,7 +214,7 @@ Almost every feature kept by DIABLO was among the 100 features with the largest 
 
 ### 3.5 Two factors were linked to survival
 
-Tested alone, two of the ten factors were linked to overall survival with an FDR below 0.05 in the training set: Factor 1 and Factor 6 (Table 5). Both links were found again in the test set, with the same direction and a similar size (Figure 4).
+Tested alone, two of the ten factors were linked to overall survival with an FDR below 0.05 in the training set: Factor 1 and Factor 6 (Table 5, Figure 4e). Both links were found again in the test set, with the same direction and a similar size (Figure 4).
 
 **Table 5. Hazard ratios for overall survival, per one standard deviation of the factor, with 95% confidence intervals.** Training: 356 patients, 86 deaths. Test: 152 patients, 37 deaths.
 
@@ -224,12 +224,12 @@ Tested alone, two of the ten factors were linked to overall survival with an FDR
 | 1 | With age and grade | 1.87 (1.54 to 2.27) | 3.5 × 10⁻⁹ | 1.90 (1.31 to 2.75) | 0.007 |
 | 1 | With age, grade and group | 2.18 (1.14 to 4.20) | 0.065 | 0.86 (0.33 to 2.22) | 0.92 |
 | 6 | Factor alone | 0.51 (0.41 to 0.62) | 1.7 × 10⁻¹⁰ | 0.48 (0.35 to 0.66) | 3.6 × 10⁻⁵ |
-| 6 | With age and grade | 0.61 (0.49 to 0.77) | 0.0002 | 0.59 (0.41 to 0.85) | 0.022 |
+| 6 | With age and grade | 0.62 (0.49 to 0.77) | 0.0002 | 0.59 (0.41 to 0.85) | 0.022 |
 | 6 | With age, grade and group | 0.63 (0.50 to 0.81) | 0.002 | 0.67 (0.47 to 0.95) | 0.22 |
 
 With the IDH/codel group in the model, Factor 1 gave different results in the two sets (2.18 in training, 0.86 in test), with wide confidence intervals. Factor 6 kept a hazard ratio of 0.63 in training and 0.67 in test. In the test set, the unadjusted p value of that last result was 0.026 and its FDR over the ten factors was 0.22.
 
-The proportional hazards test gave p = 0.004 for Factor 1 (with age and grade), and p = 0.94 for Factor 6.
+The proportional hazards test gave p = 0.004 for Factor 1 (with age and grade; global test p = 0.008), and p = 0.94 for Factor 6. In the Factor 6 model, the age term failed the test (p = 0.013).
 
 For the progression-free interval, the hazard ratios of the factors alone were 2.02 (training) and 1.85 (test) for Factor 1, and 0.64 and 0.70 for Factor 6. With age, grade and group, Factor 6 had hazard ratios of 0.80 (0.65 to 0.99) in training and 0.76 (0.55 to 1.05) in test.
 
@@ -239,15 +239,13 @@ For the progression-free interval, the hazard ratios of the factors alone were 2
 
 ### 3.6 The biology behind the factors
 
-**Factor 1** was linked to 31 of the 50 Hallmark gene sets (Figure 5a). The strongest were interferon gamma response (NES 2.96), epithelial mesenchymal transition (2.85), interferon alpha response (2.74) and inflammatory response (2.48). The two cell division sets, E2F targets and G2M checkpoint, were not linked to Factor 1 (adjusted p 1.00 and 0.98). In the methylation layer, all 500 CpGs with the largest Factor 1 weights had a negative weight. The median methylation (beta value) of these CpGs was 0.73 in IDH-mutant codel, 0.71 in IDH-mutant non-codel and 0.05 in IDH-wildtype tumors (Figure 5d).
+**Factor 1** was linked to 31 of the 50 Hallmark gene sets (Figure 5a). Among the strongest (smallest adjusted p) were interferon gamma response (NES 2.96), epithelial mesenchymal transition (2.85), allograft rejection (2.59), inflammatory response (2.48) and interferon alpha response (2.74). The two cell division sets, E2F targets and G2M checkpoint, were not linked to Factor 1 (adjusted p 1.00 and 0.98). In the methylation layer, all 500 CpGs with the largest Factor 1 weights had a negative weight. Across all 508 patients, the median methylation (beta value) of these CpGs was 0.73 in IDH-mutant codel, 0.71 in IDH-mutant non-codel and 0.05 in IDH-wildtype tumors (Figure 5d). The Gene Ontology test found no term for these CpGs.
 
 **Factor 3** went down with the genes on chromosome arms 1p and 19q (Figure 5b). In the GSEA with chromosome band gene sets, the strongest results were 19q13 (NES −3.45) and 1p36 (−3.57). All nine bands found on 1p, and the one band found on 19q, went down. Of the 29 other bands that were found, 26 went up. The top CpGs of Factor 3 were enriched for three Gene Ontology terms about development (animal organ morphogenesis, gastrulation, embryonic morphogenesis; FDR 0.007 to 0.050).
 
-**Factor 6** went down most strongly with E2F targets (NES −3.69) and G2M checkpoint (−3.58), and also with MYC targets (−2.42). Within the IDH/codel groups, tumor grade explained 14% of Factor 6. The Factor 6 score was negatively correlated with the expression of the cell division marker *MKI67* (r = −0.46 in training and −0.47 in test; Figure 5c), and the correlation was negative inside each group (−0.52, −0.40 and −0.54 in training). No Gene Ontology term was found for its top CpGs.
+**Factor 6** went down most strongly with E2F targets (NES −3.69) and G2M checkpoint (−3.58), and also with MYC targets (−2.42). It also went down with epithelial mesenchymal transition (−2.54) and interferon gamma response (−2.21), so a high score also means less mesenchymal and immune signal. Within the IDH/codel groups, tumor grade explained 14% of Factor 6. The Factor 6 score was negatively correlated with the expression of the cell division marker *MKI67* (r = −0.46 in training and −0.47 in test; Figure 5c), and the correlation was negative inside each group (−0.52, −0.40 and −0.54 in training). No Gene Ontology term was found for its top CpGs.
 
 **Factor 2** went down with immune gene sets (interferon gamma response, NES −3.39) and cell division sets (E2F targets, −3.12).
-
-For Factor 1 and Factor 6, the Gene Ontology test on the top CpGs found no term with an FDR below 0.05.
 
 ![Figure 5](../results/figures/main/Figure5_biology.png)
 
@@ -255,27 +253,27 @@ For Factor 1 and Factor 6, the Gene Ontology test on the top CpGs found no term 
 
 ### 3.7 Networks
 
-**DIABLO features.** The network of the 75 genes and 100 CpGs chosen by DIABLO had 383 links between 149 features; 311 links were negative correlations and 72 were positive (Figure 6a). The features formed two separate clusters with no link between them. The larger cluster held the features of component 1, with *AQP5* (50 links), *RAB34* (41) and *EMP3* (23) as the most connected genes. The smaller cluster held the features of component 2, around *TRIM67* (32 links). No CpG in the network was located in or next to a gene of the network.
+**DIABLO features.** The network of the 75 genes and 100 CpGs chosen by DIABLO had 383 links between 149 features; 311 links were negative correlations and 72 were positive (Figure 6a). The features formed two main clusters with no link between them, plus one small group of three features. The larger cluster held the features of component 1, with *AQP5* (50 links), *RAB34* (41) and *EMP3* (23) as the most connected genes. The smaller cluster held the features of component 2, around *TRIM67* (32 links). No CpG in the network was located in or next to a gene of the network.
 
 **Factor 6 genes.** Of the 80 genes with the largest Factor 6 weights, 50 had a negative weight and 30 a positive weight. STRING reported 694 links among these genes, against 26 expected for a random set of this size (p = 10⁻⁶⁴). Of the 50 genes with a negative weight, 47 were part of one connected cluster that included *CDK1*, *CDC20*, *AURKB*, *BUB1* and *TOP2A* (Figure 6b). Nine of the 30 genes with a positive weight had links; seven of them formed a small cluster of synaptic genes (*GRIA2*, *GRID2*, *CACNG2*, *SHISA6*, *GABBR1*, *NRXN1*, *LRRTM4*).
 
 ![Figure 6](../results/figures/main/Figure6_networks.png)
 
-**Figure 6. Networks.** **a,** Genes (circles) and CpGs (squares) chosen by DIABLO. A line joins a gene and a CpG with an absolute correlation of 0.6 or more that is among the three strongest links of either one (solid: negative correlation; dotted: positive). Color: the group in which the feature is highest. Node size: number of links. **b,** The 80 genes with the largest Factor 6 weights that have at least one link in the STRING protein network (score 0.7 or more). Color: Factor 6 weight. Node size: number of links. In both panels the layout is force-directed, and only closeness carries meaning.
+**Figure 6. Networks.** **a,** Genes (circles) and CpGs (squares) chosen by DIABLO. A line joins a gene and a CpG with an absolute correlation of 0.6 or more that is among the three strongest links of either one (solid: negative correlation; dotted: positive). Color: the group in which the feature is highest. Node size: number of links. **b,** The 56 of the 80 genes with the largest Factor 6 weights that have at least one link in the STRING protein network (score 0.7 or more). Color: Factor 6 weight. Node size: number of links. In both panels the layout is force-directed, and only closeness carries meaning.
 
 ## 4. Discussion
 
 ### 4.1 What the results mean
 
-**The two largest shared patterns in LGG are the two changes used for diagnosis.** MOFA+ was given RNA and methylation data and nothing else. The two factors it found in both layers were the IDH status (Factor 1) and the 1p/19q codeletion (Factor 3). This answers the first two parts of the question: there are shared patterns, and they separate the three groups almost fully.
+The two largest shared patterns in LGG are the two changes used for diagnosis. MOFA+ was given RNA and methylation data and nothing else. The two factors it found in both layers were the IDH status (Factor 1) and the 1p/19q codeletion (Factor 3). This answers the first two parts of the question: there are shared patterns, and they separate the three groups almost fully.
 
-**Factor 1 is the G-CIMP pattern.** It explains half of the variance in the methylation layer, and all of its top CpGs are less methylated in IDH-wildtype tumors, which is the same as more methylated in IDH-mutant tumors. This is what the known mechanism predicts: the IDH mutation acts on methylation first [3]. On the RNA side, IDH-wildtype tumors showed more inflammation and a more mesenchymal state. The genes that both methods picked, such as *CHI3L1*, *EMP3*, *PDPN* and *IGFBP2*, are known markers of aggressive, glioblastoma-like tumors.
+Factor 1 is the G-CIMP pattern. It explains half of the variance in the methylation layer, and all of its top CpGs are less methylated in IDH-wildtype tumors, which is the same as more methylated in IDH-mutant tumors. This is what the known mechanism predicts: the IDH mutation acts on methylation first [3]. On the RNA side, IDH-wildtype tumors showed more inflammation and a more mesenchymal state. Among the genes that both methods picked, *CHI3L1* (YKL-40) is a marker of the mesenchymal subtype of glioblastoma [15]; *EMP3*, *PDPN* and *IGFBP2* were also much higher in IDH-wildtype tumors in this data.
 
-**Factor 3 is the codeletion, seen in the RNA.** The genes on 1p and 19q are expressed less in tumors with a high Factor 3 score, as expected when one copy of these arms is missing. MOFA+ did not know the groups or the position of any gene, so this is a strong sign that the factor is real biology and not noise.
+Factor 3 is the codeletion, seen in the RNA. The genes on 1p and 19q are expressed less in tumors with a high Factor 3 score, as expected when one copy of these arms is missing. MOFA+ did not know the groups or the position of any gene, so the factor reflects the codeletion itself.
 
-**Factor 6 is cell division, and it is not described by the groups.** A high score marks tumors that divide less. Three independent lines point the same way: the cell division gene sets go down with it, its genes form one dense cell division cluster in the STRING protein network (27 times more links than expected by chance), and its score goes down with *MKI67*, the marker that pathologists use to judge how fast a tumor divides. The genes that go up with Factor 6 include a small cluster of synaptic genes, which would fit a tumor that keeps more of a normal brain-like state, but this was not tested further. It follows the tumor grade inside the groups, and it is linked to better survival in the training and in the test set. This answers the third part of the question in a way that the group labels could not: how fast the tumor divides carries information about survival on top of age, grade and IDH/codel group. The evidence for "on top of" is strong in the training set (FDR 0.002) and has the same size in the test set, but the test set alone, with 37 deaths, is too small to confirm it.
+Factor 6 is mainly cell division, and the groups do not describe it. A high score marks tumors that divide less. Three views of the same RNA data agree on this: the cell division gene sets go down with it, its genes form one dense cell division cluster in the STRING protein network (27 times more links than expected by chance), and its score goes down with *MKI67*, the marker that pathologists use to judge how fast a tumor divides. A high score also goes with less mesenchymal and immune signal, so part of the factor may reflect the mix of cells in the sample (section 4.4). The genes that go up with Factor 6 include a small cluster of synaptic genes, which would fit a tumor that keeps more of a normal brain-like state, but this was not tested further. Factor 6 follows the tumor grade inside the groups, and it is linked to better survival in the training and in the test set. After adjusting for age, grade and group, the link remained clear in the training set (hazard ratio 0.63, FDR 0.002) and had a similar size in the test set (0.67), but there it was not significant after correction for the ten factors (p = 0.026, FDR 0.22). For the progression-free interval, the adjusted result was not significant in either set. Because Factor 6 was singled out in the training set, the uncorrected test p value is a fair check of this one factor; still, with 37 deaths the test set is too small to confirm it. Grade, with only two levels, is also a coarse measure that partly reflects cell division, so part of the link may be grade that the variable does not capture. The link of Factor 6 with survival beyond age, grade and group is therefore suggestive, not confirmed.
 
-**Factor 1 predicts survival, but adds nothing to the group.** This is not a failure. Factor 1 and the group are nearly the same information (R² 0.90), so one cannot improve on the other. The unstable result when both are in one model (2.18 in training, 0.86 in test) is what such overlap produces.
+Factor 1 predicts survival, but the data cannot separate it from the group. The two carry nearly the same information (R² 0.90). With both in one model, the result was unstable (2.18 in training, 0.86 in test) and the confidence intervals were wide, which is what such overlap produces. This does not show that Factor 1 has no effect of its own; the data cannot tell the two apart.
 
 ### 4.2 MOFA+ and DIABLO
 
@@ -286,33 +284,35 @@ The two methods answer different questions, and here they agree where they can.
 | Uses the group labels | No | Yes |
 | What it found | Two shared factors that match the groups, and eight more that do not | Two components that match the groups |
 | Main output | Variance explained per layer | 175 marker features and a test accuracy of 98.7% |
-| Network view | Factor 6 genes form one protein cluster | Features form two separate clusters, one per component |
+| Network view | Factor 6 genes form one protein cluster | Features form two main clusters, one per component |
 | What it cannot do | Predict a group directly | Find anything the labels do not describe |
 
-The two axes of DIABLO were the two shared factors of MOFA+ (correlations 0.88 to 0.98), and nearly all DIABLO features were among the top MOFA+ features. A gene or CpG chosen by both methods, one with and one without labels, is a stronger candidate marker than one chosen by either alone. What MOFA+ added was Factor 6, which DIABLO could not have found because cell division is not one of the labels.
+The two axes of DIABLO were the two shared factors of MOFA+ (correlations 0.88 to 0.98), and nearly all DIABLO features were among the top MOFA+ features. A gene or CpG chosen by both methods, one with and one without labels, is a stronger candidate marker than one chosen by either alone. What MOFA+ added was a factor led by cell division (Factor 6), which DIABLO could not have found because cell division is not one of the labels. Cell division genes also load on Factor 2, together with immune genes.
 
-The very high accuracy of DIABLO is expected, not suspicious. These three groups are defined by large DNA changes with strong effects on both layers. The shuffled-label check (26.3%) shows that the pipeline does not leak test information. It should also be said that the labels themselves come from DNA tests, so predicting them from RNA and methylation has little direct clinical use; the value of the model is the short list of features it selects.
+The high accuracy of DIABLO is expected, because these three groups are defined by large DNA changes with strong effects on both layers. The shuffled-label check (26.3%) shows that the model needs the real labels and that the test labels did not leak into the predictions. It does not cover the steps that were run on all patients before the split (section 4.4). The labels themselves come from DNA tests, so predicting them from RNA and methylation has little direct clinical use; the value of the model is the short list of features it selects.
 
 ### 4.3 Agreement with earlier work
 
-The results agree with the TCGA analyses of lower grade glioma, which found that IDH status and 1p/19q codeletion, and not the microscopic appearance, define the main molecular classes [1, 2], and with the description of G-CIMP in IDH-mutant gliomas [3]. One expectation set before the analysis was not met: cell division gene sets were expected to be higher on the IDH-wildtype side. In this data they were not linked to the IDH factor at all and formed a separate factor.
+The results agree with the TCGA analyses of lower grade glioma, which found that IDH status and 1p/19q codeletion, and not the microscopic appearance, define the main molecular classes [1, 2], and with the description of G-CIMP in IDH-mutant gliomas [3]. One expectation set before the analysis was not met: cell division gene sets were expected to be higher on the IDH-wildtype side. In this data they were not linked to the IDH factor at all; they loaded mainly on Factor 6, and partly on Factor 2.
 
-**The links between genes and CpGs are not local switches.** In the DIABLO network, no CpG lies in or next to a gene of the same network. The genes and CpGs move together because both follow the IDH and codel status of the tumor, not because a given CpG controls a given gene. The network describes co-variation, and should not be read as a map of regulation.
+In the DIABLO network, no CpG lies in or next to a gene of the same network. The genes and CpGs move together because both follow the IDH and codel status of the tumor. The network shows co-variation only; it does not show which CpG controls which gene.
 
 ### 4.4 Limitations
 
 - **One dataset.** All patients come from TCGA. The results were checked on a held-out test set, but not on data from another source.
 - **A small data leak before the split.** The variance-stabilizing transformation and the imputation were run on all patients before the split. Feature selection, scaling and all models used the training set only.
 - **Few deaths.** There were 86 deaths in the training set and 37 in the test set, and the median follow-up was 2.3 years. Confidence intervals are wide, most of all in the test set and in models with the group.
-- **The Cox assumption does not hold for Factor 1.** Its effect is largest in the first years and smaller later (p = 0.004), so its hazard ratio is an average over the follow-up time.
-- **Tumor purity.** Tumor samples also hold normal and immune cells. The immune and inflammation signals of Factors 1 and 2 may partly reflect how many such cells were in the sample, and not only the state of the tumor cells.
+- **The Cox assumption does not hold for Factor 1.** The proportional hazards test failed (p = 0.004; global test p = 0.008), so its hazard ratio is an average over the follow-up time. The age term of the Factor 6 model also failed the test (p = 0.013).
+- **Many tests.** P values were corrected over the ten factors within each model, endpoint and data set, but not across the three models and the two endpoints.
+- **Tumor purity.** Tumor samples also hold normal and immune cells. The immune and inflammation signals of Factors 1, 2 and 6 may partly reflect how many such cells were in the sample, and not only the state of the tumor cells.
 - **The methylation layer gave a direction but no pathway.** The Gene Ontology test found no term for Factors 1 and 6. For Factor 1 this fits a change that is spread over the whole genome, but it means the methylation side of the factors is described less well than the RNA side.
 - **Top 2,000 features.** Seven of the ten factors were seen in RNA only. This may partly reflect the choice of the most variable CpGs, which are dominated by the IDH pattern.
-- **Associations, not causes.** The data show that patterns occur together. They do not show that methylation changed expression, or that a factor causes better or worse survival.
+- **An older classification.** The groups follow the TCGA labels. Under the 2021 WHO classification [16], many IDH-wildtype tumors that TCGA called lower grade glioma would now be classed as glioblastoma, which fits their short survival here.
+- **Observational data.** The data show that patterns occur together. They do not show that methylation changed expression, or that a factor causes better or worse survival.
 
 ### 4.5 Next steps
 
-1. Test Factor 6 in another glioma dataset with RNA and survival data, such as CGGA, to see whether its link with survival beyond the group holds.
+1. Test Factor 6 in another glioma dataset with RNA and survival data, such as the Chinese Glioma Genome Atlas (CGGA), to see whether its link with survival beyond the group holds.
 2. Estimate tumor purity for each sample and repeat the analysis with purity taken into account.
 3. Test whether Factor 6 predicts survival better than *MKI67* alone. The two are correlated (r = −0.46), so the factor carries more than this one marker, but whether the extra part matters for survival was not tested.
 4. Look for CpGs that lie in the promoter of the genes they are linked to, to find direct links between methylation and expression.
@@ -343,17 +343,19 @@ This work used free and open software: R, RStudio and Bioconductor; TCGAbiolinks
 10. Korotkevich G, Sukhov V, Budin N, et al. Fast gene set enrichment analysis. *bioRxiv*. 2016. doi:10.1101/060012
 11. Liberzon A, Birger C, Thorvaldsdóttir H, et al. The Molecular Signatures Database hallmark gene set collection. *Cell Systems*. 2015;1(6):417-425. doi:10.1016/j.cels.2015.12.004
 12. Phipson B, Maksimovic J, Oshlack A. missMethyl: an R package for analyzing data from Illumina's HumanMethylation450 platform. *Bioinformatics*. 2016;32(2):286-288. doi:10.1093/bioinformatics/btv560
-13. Szklarczyk D, Kirsch R, Koutrouli M, et al. The STRING database in 2023: protein-protein association networks and functional enrichment analyses for any sequenced genome of interest. *Nucleic Acids Research*. 2023;51(D1):D638-D646. doi:10.1093/nar/gkac1000
+13. Szklarczyk D, Nastou K, Koutrouli M, et al. The STRING database in 2025: protein networks with directionality of regulation. *Nucleic Acids Research*. 2025;53(D1):D730-D737. doi:10.1093/nar/gkae1113
 14. Shannon P, Markiel A, Ozier O, et al. Cytoscape: a software environment for integrated models of biomolecular interaction networks. *Genome Research*. 2003;13(11):2498-2504. doi:10.1101/gr.1239303
+15. Verhaak RG, Hoadley KA, Purdom E, et al. Integrated genomic analysis identifies clinically relevant subtypes of glioblastoma characterized by abnormalities in PDGFRA, IDH1, EGFR, and NF1. *Cancer Cell*. 2010;17(1):98-110. doi:10.1016/j.ccr.2009.12.020
+16. Louis DN, Perry A, Wesseling P, et al. The 2021 WHO classification of tumors of the central nervous system: a summary. *Neuro-Oncology*. 2021;23(8):1231-1251. doi:10.1093/neuonc/noab106
 
 ## Where the numbers come from
 
-Every number in this report is in a table made by the scripts.
+Almost every number in this report is in a table made by the scripts. A few come from short checks on the saved data and are not stored in a table: the overall median age and the median follow-up, the PCA R² values (printed by `03_preprocess_rna.R`), the correlation of the RNA and methylation scores of DIABLO (printed by `08_diablo.R`), the STRING p value (printed by `11_network.R`), the *MKI67* correlations, and the median beta values of Figure 5d.
 
 | Section | Tables in `results/` | Script |
 | --- | --- | --- |
 | 3.1 | `patient_flow.csv`, `clinical_summary.csv`, `split_summary.csv`, `rna_gene_flow.csv`, `met_probe_flow.csv` | `02` to `06` |
-| 3.2 | `mofa_variance_explained.csv`, `mofa_factor_links.csv`, `mofa_seed_check.csv` | `07_mofa.R` |
+| 3.2 | `mofa_variance_explained.csv`, `mofa_factor_links.csv`, `mofa_seed_check.csv`, `compare_factor_group.csv` | `07_mofa.R`, `08b_compare.R` |
 | 3.3 | `diablo_tuning.csv`, `diablo_confusion_test.csv`, `diablo_performance.csv`, `diablo_selected_features.csv` | `08_diablo.R` |
 | 3.4 | `compare_correlation.csv`, `compare_feature_overlap.csv`, `compare_other_factors.csv` | `08b_compare.R` |
 | 3.5 | `survival_cox.csv`, `survival_ph_check.csv`, `survival_km_groups.csv` | `09_survival.R` |

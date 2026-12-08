@@ -1,12 +1,12 @@
 # Project Handover
 
-Last updated: 8 December 2026
+Last updated: 9 December 2026
 
 This file is for anyone who takes over or continues this project. It says where the work stands, what was decided, and what to do next. Read `README.md` first for the project goal and folder layout.
 
 ## Status in one line
 
-The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7). MOFA+ is done as well (Step 8): two shared factors separate the three groups. DIABLO is done too (Step 9, test accuracy 98.7%), and so is the comparison (Step 10): both methods found the same two axes. The survival analysis is done (Step 11): Factor 1 and Factor 6 are linked to survival in training and test. All 13 steps of the plan are finished, and so are three add-ons: networks with Cytoscape (`11_network.R`), six publication-style figures (`12_figures.R`), and a guide to all results (`results/README.md`). The report is `report/report.md`. The 14 references in the report were checked against the Crossref database on 21 Nov 2026.
+The data is downloaded, cleaned, split into 356 training and 152 test patients, and cut down to 2,000 features per layer (Steps 0 to 7). MOFA+ is done as well (Step 8): two shared factors separate the three groups. DIABLO is done too (Step 9, test accuracy 98.7%), and so is the comparison (Step 10): both methods found the same two axes. The survival analysis is done (Step 11): Factor 1 and Factor 6 are linked to survival in training and test. All 13 steps of the plan are finished, and so are three add-ons: networks with Cytoscape (`11_network.R`), six publication-style figures (`12_figures.R`), and a guide to all results (`results/README.md`). The report is `report/report.md`. The references in the report were checked against the Crossref database (14 on 21 Nov 2026; the three new or changed ones on 8 Dec 2026).
 
 **Sharing the project (5 Dec 2026).** The repository is public, and the processed data is published on Zenodo: https://doi.org/10.5281/zenodo.24845847. The GitHub release `v1.0.0` exists, but Zenodo has not archived it, so the code has no DOI yet. The reason is that the Zenodo webhook is missing on the repository (log item 54). See "Next steps", point 3.
 
@@ -93,6 +93,7 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 55. On 8 December 2026 reference 10 of the report (fgsea, Korotkevich et al.) was corrected after a reference check flagged the year. Crossref registers this preprint with the year 2016 (the year of its first version), while the report gave 2021, the year of version 3. The reference now gives 2016 and no longer names a version, so that it matches the registered record. Title, first author and DOI (10.1101/060012) were already correct.
 56. A small PDF of the report was made: `report/report.pdf`, 14 pages, A4, 917 KB (the limit asked for was 1 MB). How it was made: the six figures were shrunk to 1,350 pixels wide; `pandoc` turned `report/report.md` into HTML with a simple print style; Google Chrome (headless) printed the HTML to PDF; Ghostscript stored the pictures as JPEG. The text stays sharp, because it is real text and not a picture. If the report changes, the PDF must be made again in the same way.
 57. At the owner's request, Muhammad Aammar Tufail was taken out of the author line at the top of the report, which now names only Shabroz Khan Baloch. He is still thanked in the Acknowledgements of the report. The PDF was made again in the same way (14 pages, 917 KB). Elsewhere he is still named as co-author: `README.md` (Authors), `CITATION.cff`, `.zenodo.json`, `LICENSE`, and the Zenodo data record (as Supervisor).
+58. The report was audited in two ways and corrected. (1) Against Wikipedia's guideline "Signs of AI writing": no AI vocabulary, em dashes, curly quotes, hidden characters or tool leftovers were found; the "not X, but Y" sentences and the bold thesis sentences in the Discussion were rewritten in plain form. (2) A scientific check of about 280 numbers against the CSV tables found no real mismatch. The wording was made more careful where the evidence is weaker: the link of Factor 6 with survival beyond age, grade and group is now called suggestive, not confirmed (test FDR 0.22; PFI not significant after adjustment); Factor 1 is described as not separable from the group, rather than adding nothing; the three lines of evidence for Factor 6 are called views of the same RNA data, not independent; Factor 6 also goes with less mesenchymal and immune signal; cell division genes also load on Factor 2; the shuffled-label check is described for what it can and cannot show. Small fixes: allograft rejection added to the strongest Factor 1 sets; the DIABLO network has two main clusters plus a group of three; the Factor 6 HR with age and grade is 0.62 (0.615); G-CIMP, NES, HR and CGGA are defined; methods added for the follow-up (reverse Kaplan-Meier), the PCA R², grade inside the groups and the MKI67 correlation; the 1% rule for shared factors; Kruskal-Wallis p values; missing figure panel references (2d, 3f, 4e). Two limitations were added (many tests; the 2021 WHO classification). References: STRING is now cited with its 2025 paper, which describes version 12.5 (was the 2023 paper, version 12.0); new [15] Verhaak 2010 for CHI3L1 as a mesenchymal marker, which also closes the old open item about the marker sentence; new [16] Louis 2021 (WHO classification). All three were checked on Crossref. The note "every number is in a table" now lists the few numbers that are not. The PDF was made again (15 pages, 927 KB).
 
 ## How the project is worked on
 
@@ -234,7 +235,7 @@ Optional improvements:
 
 ### The report
 
-1. Read the Discussion of the report with a critical eye. The statements about known marker genes are background knowledge, not results of this analysis, and have no reference yet.
+1. Done (log item 58): the marker gene sentence now has a reference, and the Discussion was audited.
 2. Possible follow-up work is listed in section 4.5 of the report.
 
 ## Where things are
