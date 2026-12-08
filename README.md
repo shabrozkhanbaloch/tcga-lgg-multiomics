@@ -156,7 +156,7 @@ Every script starts with a header that says what it does, what it needs, and wha
 | `11_network.R` | Add-on | Two networks (DIABLO genes and CpGs; Factor 6 genes in STRING), sent to Cytoscape | Done |
 | `12_figures.R` | Add-on | Draws the six main figures in one publication style, from the saved tables | Done |
 
-Plan step 13 (the write-up) does not have a script. It is the document `report/report.md`, which is written.
+Plan step 13 (the write-up) does not have a script. It is the document `report/report.md`, which is written. A PDF copy of it, `report/report.pdf` (14 pages, under 1 MB), is for sharing.
 
 **To understand the results, read `results/README.md`.** It explains every figure and every table for a reader who has not followed the analysis.
 
