@@ -1,6 +1,6 @@
 # Project Handover
 
-Last updated: 5 December 2026
+Last updated: 8 December 2026
 
 This file is for anyone who takes over or continues this project. It says where the work stands, what was decided, and what to do next. Read `README.md` first for the project goal and folder layout.
 
@@ -90,6 +90,7 @@ The data is downloaded, cleaned, split into 356 training and 152 test patients, 
 52. The data record was published on Zenodo on 4 December 2026: https://doi.org/10.5281/zenodo.24845847, version 1.0.0, open access, CC BY 4.0. Creators: Shabroz Khan Baloch, and Muhammad Aammar Tufail with the role Supervisor (affiliation Codanics). Related works: "Is supplemented by" the GitHub repository, "Is derived from" the GDC project TCGA-LGG. The record was checked through the Zenodo API after publishing: the DOI opens the record, and the md5 of all 12 files matches the files in `zenodo/upload/`.
 53. On 4 December 2026 the owner switched on this repository in the GitHub page of Zenodo. A file `.zenodo.json` was added; Zenodo reads it when it archives a GitHub release (type software, both authors, MIT licence, keywords, and the link "Is supplement to" the data record). `CITATION.cff` was brought up to date: version 1.0.0, MIT licence, and the data record moved from `identifiers` (which would have said that the code has the data DOI) to `references`. Then the release `v1.0.0` was made on GitHub.
 54. Zenodo did not archive the release `v1.0.0`. A search of Zenodo for 10 minutes found no software record linked to this repository or to the data DOI. (One record with the same repository name was found, but it belongs to another GitHub user and has nothing to do with this project.) The list of webhooks of the repository on GitHub is empty: when a repository is switched on in Zenodo, Zenodo adds a webhook, and without it Zenodo never hears of a release. Likely cause: the Zenodo list of repositories was out of date, because the repository was private until the same day.
+55. On 8 December 2026 reference 10 of the report (fgsea, Korotkevich et al.) was corrected after a reference check flagged the year. Crossref registers this preprint with the year 2016 (the year of its first version), while the report gave 2021, the year of version 3. The reference now gives 2016 and no longer names a version, so that it matches the registered record. Title, first author and DOI (10.1101/060012) were already correct.
 
 ## How the project is worked on
 
